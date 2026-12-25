@@ -34,12 +34,12 @@ The time is the median on GitHub's free computers, which have four processor cor
 ## How it works
 
 ```mermaid
-flowchart LR
-    alert["<b>Alert</b><br/>from Splunk"] --> code["<b>1. Code</b><br/>finds the written reasons,<br/>rules out what can't be true"]
-    code -- a reason is left --> reads["<b>2. The AI reads</b><br/>Does this text cover<br/>everything that happened?"]
-    code -- no reason is left --> searches
-    reads -- yes --> closed["Closed"]
-    reads -- no --> searches["<b>3. The AI investigates</b><br/>searches the logs,<br/>writes a report"]
+flowchart TD
+    alert["Alert"] --> code["<b>1. Code</b><br/>rules out what<br/>can't be true"]
+    code -- a reason is left --> reads["<b>2. The AI</b><br/>reads it"]
+    code -- no reason is left --> searches["<b>3. The AI</b><br/>investigates"]
+    reads -- it covers everything --> closed["Closed"]
+    reads -- it doesn't --> searches
     searches --> person["<b>A person</b><br/>decides"]
 ```
 
