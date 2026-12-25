@@ -2,8 +2,12 @@
       <li><a href="{{ link(case.id) }}"{% if this and case.id == this.id %} aria-current="page"{% endif %}>
         <time datetime="{{ case.first.isoformat() }}">{{ case.first.strftime("%H:%M") }}</time>
         <span>{{ case.title or case.alert.rule }}</span>
-        <small>{{ case.first.strftime("%a %d %b") }}, {{ case.computer }}{% if case.person %}. <b>You said {{ case.person.says }}</b>{% endif %}</small>
+        <small>{{ case.first.strftime("%a %d %b") }}, {{ case.computer }}{% if case.person %}. <b>You said: {{ case.person.says }}</b>{% endif %}</small>
       </a></li>
+{%- endmacro -%}
+{%- macro count(cases, one, many) -%}
+  {% if cases | length > 1 %}{{ cases | length }} {{ many }}{% else %}{{ "One" if cases else "No" }} {{ one }}{% endif %}
+  {%- for case in cases %}{{ ": " if loop.first else ", " }}<a href="{{ link(case.id) }}">{{ case.title }}</a>{% endfor %}.
 {%- endmacro -%}
 <!doctype html>
 <html lang="en">
@@ -32,7 +36,9 @@
   <h1>{{ closed | length }} of {{ (waiting + closed) | length }} alerts are closed. {{ waiting | length }} need a person.</h1>
   <p>For every alert, the program looks for a reason that somebody at the company has written down: what a computer is for, or a planned change. Code rules out what can't be true, and an AI reads the rest. If the reason covers everything that happened, the alert is closed. Otherwise a person gets a report.</p>
   {% if known %}
-  <p>These alerts were recorded on a test network, so the right answers are known. {{ "No attack was" if not missed else (missed | length ~ " attacks were") if missed | length > 1 else "One attack was" }} closed by mistake, and {{ "no harmless alert was" if not left else (left | length ~ " harmless alerts were") if left | length > 1 else "one harmless alert was" }} left to a person.</p>
+  <p>These alerts were recorded on a test network, so the right answers are known.</p>
+  <p>{{ count(missed, "attack was closed by mistake", "attacks were closed by mistake") }}</p>
+  <p>{{ count(left, "harmless alert was left to a person", "harmless alerts were left to a person") }}</p>
   {% endif %}
   <p>Choose an alert to see why.{% if known %} <a href="https://github.com/Dsagar12345/ai-soc-analyst">The code and the recordings are on GitHub.</a>{% endif %}</p>
 {% else %}
