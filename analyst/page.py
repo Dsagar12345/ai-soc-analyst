@@ -94,4 +94,4 @@ if __name__ == "__main__":
     if args.export:
         export(args.alerts, args.export)
     else:
-        uvicorn.run(make_app(args.alerts), host="127.0.0.1", port=8080)
+        uvicorn.run(make_app(args.alerts), host="127.0.0.1", port=8080, use_colors=False)     # Command Prompt shows colours as odd characters
