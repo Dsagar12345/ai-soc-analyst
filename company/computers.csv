@@ -1,0 +1,29 @@
+address,name,used by,about
+10.10.10.10,DC01,a program,"Domain controller. Everybody signs in here, and it writes the logs."
+10.10.10.20,LOG01,a program,Splunk.
+10.10.10.41,IT-PC-07,people,Harpreet Gill's PC. Every change to the domain is made from here.
+10.10.10.42,SALES-PC-03,people,Rohan Mehta's PC.
+10.10.10.43,IT-PC-08,people,Nikhil Kulkarni's PC.
+10.10.10.50,VULN01,a program,"Vulnerability scanner. On Fridays at 10:00 it signs in as svc_scanner and asks for a ticket to every service account, svc_payroll included, to find weak passwords."
+10.10.10.51,MON01,a program,"Monitoring. Every few minutes, svc_monitor asks for tickets to svc_sql, svc_web and svc_backup, to see whether they still answer."
+10.10.10.52,REP01,a program,"Makes the weekly sales report on Mondays at 11:00. svc_report collects the numbers from svc_sql, svc_web and svc_backup."
+10.10.10.55,SCAN-2F,a program,"Paper scanner on the second floor. Every few minutes, old.scanner signs in and saves the scanned pages on DC01. It is so old that Windows can't check its password first."
+10.10.10.60,SYNC01,a program,"Copies accounts and passwords from the domain to Microsoft 365 every few minutes, as svc_dirsync."
+10.10.10.70,VPN01,people,VPN. Everybody who works from home comes in through this address.
+10.10.10.71,TS01,people,Terminal server. Many people work on it at the same time.
+10.10.10.90,TRAIN-01,people,Shared PC in the training room.
+10.10.10.101,ACC-PC-01,people,Asha Verma's PC.
+10.10.10.102,HR-PC-01,people,Priya Nair's PC.
+10.10.10.103,SALES-PC-01,people,Karan Malhotra's PC.
+10.10.10.104,ACC-PC-02,people,Neha Joshi's PC.
+10.10.10.105,DISP-PC-01,people,Imran Sheikh's PC.
+10.10.10.106,PUR-PC-01,people,Divya Rao's PC.
+10.10.10.107,PROD-PC-01,people,Suresh Iyer's PC.
+10.10.10.108,HR-PC-02,people,Meera Pillai's PC.
+10.10.10.109,DISP-PC-02,people,Arjun Singh's PC.
+10.10.10.110,PROD-PC-02,people,Vikram Desai's PC.
+10.10.10.111,SALES-PC-02,people,Farah Khan's PC.
+10.10.10.112,ACC-PC-03,people,Ananya Das's PC.
+10.10.10.113,PUR-PC-02,people,Lakshmi Menon's PC.
+10.10.10.114,PROD-PC-03,people,Sana Qureshi's PC.
+10.10.10.115,DISP-PC-03,people,Tenzin Dorje's PC.

@@ -1,0 +1,10 @@
+number,status,start,end,asked by,systems,text
+CHG-2041,approved,2027-01-13 08:00,2027-01-13 12:00,Harpreet Gill,"DC01, VPN01","New passwords for everybody. The old ones stop working on Wednesday morning, so expect people to type the old one once or twice before they remember, most of all those at home."
+CHG-2042,approved,2027-01-14 10:00,2027-01-14 11:00,Harpreet Gill,"DC01, TS01","Windows updates on DC01. It restarts once, and for a few minutes nobody can sign in. The people on the terminal server will notice it first."
+CHG-2043,approved,2027-01-15 09:00,2027-01-15 12:00,Harpreet Gill,IT-PC-07,"I am away from Friday evening until the end of the month. Nikhil stands in for me, so I make him a domain admin on Friday morning."
+CHG-2044,approved,2027-01-14 14:00,2027-01-14 18:00,Harpreet Gill,"DC01, DC02","Second domain controller, DC02, at 10.10.10.11. Once it has joined, it copies everything from DC01, passwords included, and keeps doing so."
+CHG-2045,approved,2027-01-12 15:00,2027-01-12 17:00,Nikhil Kulkarni,SCAN-2F,"The paper scanner moves to the other end of the second floor and gets a new address there, 10.10.10.56. I test it in the afternoon."
+CHG-2046,approved,2027-01-11 09:00,2027-01-11 12:00,Priya Nair,TRAIN-01,"Six new colleagues start on Monday: Aarav, Isha, Kabir, Maya, Rehan and Zoya. In the morning they sign in for the first time, on the PC in the training room."
+CHG-2047,rejected,2027-01-14 12:00,2027-01-14 13:00,Tenzin Dorje,DISP-PC-03,"I want to be a domain admin, so that I can install the label printer myself. Harpreet: no, Nikhil installs it for you."
+CHG-2048,approved,2027-01-12 10:00,2027-01-12 11:00,Harpreet Gill,IT-PC-07,"The backup has to read the new file share as well, so svc_backup becomes a member of Backup Operators."
+CHG-2049,waiting for approval,2027-02-08 09:00,2027-02-12 18:00,Harpreet Gill,all,"Penetration test. The company SecureOps tries to break into our network and tells us what they found."

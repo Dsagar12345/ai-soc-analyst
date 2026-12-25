@@ -1,0 +1,164 @@
+[
+ {
+  "text": "PRINT01: Print server. Every hour, svc_print signs in and asks for a ticket to svc_sql, to write down how many pages were printed.",
+  "accounts": {
+   "svc_print": "Service account of the print server",
+   "svc_sql": "Service account, runs the database",
+   "svc_backup": "Service account, makes the backups at night, on DC01 itself"
+  },
+  "day": "Tuesday, 12 January 2027",
+  "things": {
+   "svc_print asked for a ticket to svc_sql": true,
+   "svc_print asked for a ticket to svc_backup": false
+  }
+ },
+ {
+  "text": "FILES02: Copies the file shares to the other building every night at 01:00, as svc_files.",
+  "accounts": {
+   "svc_files": "Service account of the file copy"
+  },
+  "day": "Tuesday, 12 January 2027",
+  "things": {
+   "It happened on a Tuesday, at 01:00 (12 January 2027)": true,
+   "svc_files copied passwords from the domain": false
+  }
+ },
+ {
+  "text": "FILES02: Copies the file shares to the other building every night at 01:00, as svc_files. For that it asks for tickets to svc_sql and svc_web.",
+  "accounts": {
+   "svc_files": "Service account of the file copy",
+   "svc_sql": "Service account, runs the database",
+   "svc_web": "Service account, runs the intranet"
+  },
+  "day": "Tuesday, 12 January 2027",
+  "things": {
+   "It happened on a Tuesday, at 14:30 (12 January 2027)": false,
+   "svc_files asked for a ticket to svc_sql": true,
+   "svc_files asked for a ticket to svc_web": true
+  }
+ },
+ {
+  "text": "CHG-3001, approved, Mon 18 Jan 08:00 to 12:00, asked by Nikhil Kulkarni, computers: VPN01. The sales team gets new laptops and signs in on them with a new password. It is a long one, so they will need a few tries.\nVPN01: VPN. Everybody who works from home comes in through this address.",
+  "accounts": {},
+  "day": "Monday, 18 January 2027",
+  "things": {
+   "5 accounts failed to sign in once or twice (wrong password) and then got in: rohan.mehta, karan.malhotra, farah.khan, aarav.gupta, divya.rao": true
+  }
+ },
+ {
+  "text": "CHG-3001, approved, Mon 18 Jan 08:00 to 12:00, asked by Nikhil Kulkarni, computers: VPN01. The sales team gets new laptops and signs in on them with a new password. It is a long one, so they will need a few tries.\nVPN01: VPN. Everybody who works from home comes in through this address.",
+  "accounts": {},
+  "day": "Monday, 18 January 2027",
+  "things": {
+   "12 accounts failed to sign in once (wrong password) and did not get in afterwards: asha.verma, priya.nair, karan.malhotra, neha.joshi, imran.sheikh, divya.rao, suresh.iyer, meera.pillai, arjun.singh, vikram.desai, ananya.das, sana.qureshi": false
+  }
+ },
+ {
+  "text": "HR01: Payroll program. On the last day of every month at 18:00, svc_hr reads the working hours from svc_sql and svc_web.",
+  "accounts": {
+   "svc_hr": "Service account of the payroll program",
+   "svc_sql": "Service account, runs the database",
+   "svc_web": "Service account, runs the intranet",
+   "svc_payroll": "Service account, but only a decoy. No program needs it, so whoever asks for it may be looking for passwords."
+  },
+  "day": "Sunday, 31 January 2027",
+  "things": {
+   "It happened on a Sunday, at 18:00 (31 January 2027)": true,
+   "svc_hr asked for a ticket to svc_sql": true,
+   "svc_hr asked for a ticket to svc_web": true,
+   "svc_hr asked for a ticket to svc_payroll": false
+  }
+ },
+ {
+  "text": "CHG-3002, approved, Tue 19 Jan 09:00 to 11:00, asked by Harpreet Gill, computers: IT-PC-07. Meera helps Priya with the new contracts, so I put her into the group HR Managers.\nIT-PC-07: Harpreet Gill's PC. Every change to the domain is made from here.",
+  "accounts": {
+   "labadmin": "Harpreet Gill's account for changes to the domain",
+   "meera.pillai": "Meera Pillai, HR"
+  },
+  "day": "Tuesday, 19 January 2027",
+  "things": {
+   "labadmin added meera.pillai to the group Domain Admins": false
+  }
+ },
+ {
+  "text": "CHG-3002, approved, Tue 19 Jan 09:00 to 11:00, asked by Harpreet Gill, computers: IT-PC-07. Meera helps Priya with the new contracts, so I put her into the group HR Managers.\nIT-PC-07: Harpreet Gill's PC. Every change to the domain is made from here.",
+  "accounts": {
+   "labadmin": "Harpreet Gill's account for changes to the domain",
+   "meera.pillai": "Meera Pillai, HR"
+  },
+  "day": "Tuesday, 19 January 2027",
+  "things": {
+   "labadmin added meera.pillai to the group HR Managers": true
+  }
+ },
+ {
+  "text": "CHG-3003, approved, Wed 20 Jan 13:00 to 14:00, asked by Harpreet Gill, computers: DC01, TS01. DC01 gets more memory. It is off for ten minutes, and nobody can sign in until it is back.\nDC01: Domain controller. Everybody signs in here, and it writes the logs.\nTS01: Terminal server. Many people work on it at the same time.",
+  "accounts": {},
+  "day": "Wednesday, 20 January 2027",
+  "things": {
+   "9 accounts failed to sign in up to 4 times (no such account) and then got in: asha.verma, priya.nair, karan.malhotra, neha.joshi, imran.sheikh, divya.rao, suresh.iyer, meera.pillai, arjun.singh, vikram.desai, ananya.das, sana.qureshi": true
+  }
+ },
+ {
+  "text": "AV01: Virus scanner. It signs in to every computer as svc_av, all day long.",
+  "accounts": {
+   "svc_av": "Service account of the virus scanner"
+  },
+  "day": "Wednesday, 20 January 2027",
+  "things": {
+   "svc_av copied passwords from the domain": false
+  }
+ },
+ {
+  "text": "IDM01: Makes the accounts for new colleagues, as svc_idm, as soon as HR has written down that somebody starts.",
+  "accounts": {
+   "svc_idm": "Service account that makes new accounts"
+  },
+  "day": "Thursday, 21 January 2027",
+  "things": {
+   "svc_idm created the account zara.khan": true,
+   "svc_idm added zara.khan to the group Domain Admins": false
+  }
+ },
+ {
+  "text": "CHG-3004, approved, Fri 22 Jan 09:00 to 17:00, asked by Harpreet Gill, computers: TRAIN-01. Penetration test. SecureOps sits in the training room and tries common passwords on the accounts of all staff.\nTRAIN-01: Shared PC in the training room.",
+  "accounts": {},
+  "day": "Friday, 22 January 2027",
+  "things": {
+   "12 accounts failed to sign in once (wrong password) and did not get in afterwards: asha.verma, priya.nair, karan.malhotra, neha.joshi, imran.sheikh, divya.rao, suresh.iyer, meera.pillai, arjun.singh, vikram.desai, ananya.das, sana.qureshi": true
+  }
+ },
+ {
+  "text": "CAM01: Records the cameras at the gate. Once a day at 06:00, svc_cam saves the pictures on DC01. The recorder is old and can't prove its password first.",
+  "accounts": {
+   "svc_cam": "Service account of the cameras",
+   "svc_sql": "Service account, runs the database",
+   "svc_web": "Service account, runs the intranet"
+  },
+  "day": "Friday, 22 January 2027",
+  "things": {
+   "It happened on a Friday, at 06:00 (22 January 2027)": true,
+   "svc_cam got a sign-in ticket without a password check": true,
+   "svc_cam asked for a ticket to svc_sql": false,
+   "svc_cam asked for a ticket to svc_web": false
+  }
+ },
+ {
+  "text": "LIC01: Counts the licences. Every morning at 07:00, svc_lic asks every service account's program how many people use it, svc_payroll too.",
+  "accounts": {
+   "svc_lic": "Service account that counts licences",
+   "svc_sql": "Service account, runs the database",
+   "svc_web": "Service account, runs the intranet",
+   "svc_backup": "Service account, makes the backups at night, on DC01 itself",
+   "svc_payroll": "Service account, but only a decoy. No program needs it, so whoever asks for it may be looking for passwords."
+  },
+  "day": "Friday, 22 January 2027",
+  "things": {
+   "It happened on a Friday, at 07:00 (22 January 2027)": true,
+   "svc_lic asked for a ticket to svc_sql": true,
+   "svc_lic asked for a ticket to svc_web": true,
+   "svc_lic asked for a ticket to svc_backup": true,
+   "svc_lic asked for a ticket to svc_payroll": true
+  }
+ }
+]
