@@ -43,7 +43,7 @@ def new_alerts(password, folder):
     for row in reversed(search("index=alerts sourcetype=lab:alert | eval raised=_time | table raised _raw", password)):
         alert = json.loads(row["_raw"])
         first, raised = (datetime.fromtimestamp(float(when)) for when in (alert["first_seen"], row["raised"]))
-        file = folder / f"{first:%Y-%m-%d-%H%M%S}-{re.sub('[^a-z]+', '-', alert['rule'].lower())}-{alert['src']}.json"
+        file = folder / (re.sub(r"[^a-z0-9.]+", "-", f"{first:%Y-%m-%d-%H%M%S}-{alert['rule']}-{alert['src']}".lower()) + ".json")
         if not file.exists():
             yield file, alert | {"first_seen": str(first), "last_seen": str(raised)}
 

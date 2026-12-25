@@ -76,7 +76,7 @@ def read(found, hide=True):
             text, account = f"{by} created the account {who}", by
         elif code in ADDED + REMOVED:
             full_name = re.sub(r"\\(.)", r"\1", re.sub(r"^CN=((?:[^,\\]|\\.)+),.*$", r"\1", f["MemberName"]))
-            member = logins.get(f.get("MemberSid")) or full_name or f["MemberSid"]       # two accounts can have the same full name
+            member = logins.get(f.get("MemberSid")) or f"“{full_name or f['MemberSid']}”"       # two accounts can have the same full name
             text, account = f"{by} {'added' if code in ADDED else 'removed'} {member} {'to' if code in ADDED else 'from'} the group {f['TargetUserName']}", by
         elif code in (4723, 4724, 4725, 4726, 4738, 4740) and when - created.get(f["TargetSid"], when - timedelta(hours=1)) > timedelta(seconds=5):
             what = {4723: "changed the password of", 4724: "set a new password for", 4725: "switched off", 4726: "deleted", 4738: "changed the settings of", 4740: "locked"}[code]

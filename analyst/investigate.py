@@ -1,9 +1,9 @@
 """Finds out what happened, for the person who takes over. The AI chooses by itself what to look up."""
 from . import model
-from .explain import times
+from .explain import statements, times
 from .tools import TOOLS, Tools
 
-ROUNDS = 3      # how often the AI can ask before it has to write its report
+ROUNDS, QUESTIONS = 3, 6        # how often the AI can ask before it has to write its report, and how much at once
 
 JOB = """You are a security analyst in a small company. An alert has come in, and nothing that the company has written down explains it. So it may be an attack, and a person will take it over from you. Find out what they need to know:
 - What happened, and which account was used for it?
@@ -36,6 +36,7 @@ def investigate(alert, tried, company, events, warn=True, chat=model.chat, **opt
     facts = [f"Alert: {alert['rule']}\nTime: {first:%A %Y-%m-%d, %H:%M:%S} to {last:%H:%M:%S}\nAddress: {alert['src']}\nAccount: {alert['account'] or 'none'}\nWhat the rule says: {alert['detail']}",
              f"What the company has written down about {alert['src']}:\n{tools.ask('search_company', {'word': alert['src']})}",
              f"What could have explained the alert, but does not:\n{why_not}",
+             "In short:\n" + "\n".join(f"- {thing}" for thing in statements(alert, events)),
              f"What {alert['src']} did, from the logs:\n{tools.ask('search_logs', {'word': alert['src']})}"]
     messages = [{"role": "system", "content": JOB + (WARNING if warn else "")}, {"role": "user", "content": "\n\n".join(facts)}]
     questions = []
@@ -44,6 +45,7 @@ def investigate(alert, tried, company, events, warn=True, chat=model.chat, **opt
         messages.append(answer)
         if not answer.get("tool_calls"):
             break
+        answer["tool_calls"] = answer["tool_calls"][:QUESTIONS]
         for call in answer["tool_calls"]:
             name, inputs = call["function"]["name"], call["function"]["arguments"]
             found = tools.ask(name, inputs)

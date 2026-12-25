@@ -26,10 +26,10 @@ def reasons(alert, events, company):
     """The job of the computer and the changes of that day, each with the problems that code can see."""
     first, last = times(alert)
     computer, job = company.computers.get(alert["src"], (None, ""))
-    found = []
+    always, found = nobody_got_in(alert, events), []
     if computer:
         problems = other_account(alert, job, events, company) if computer in company.machines else ["people work on it, so it has no job of its own"]
-        found.append({"source": computer, "text": f"{computer}: {job}", "problems": problems})
+        found.append({"source": computer, "text": f"{computer}: {job}", "problems": problems + always})
     for change in company.changes_on(first.date()):
         text = "\n".join([str(change)] + [f"{name}: {job}" for name, job in company.computers.values() if name in change.systems.split(", ")])
         problems = []
@@ -39,8 +39,14 @@ def reasons(alert, events, company):
             problems.append(f"it was planned for {change.start:%H:%M} to {change.end:%H:%M}")
         if computer not in change.systems.split(", ") and not mentions(change.text, alert["src"]):
             problems.append("it is about other computers")
-        found.append({"source": change.number, "text": text, "problems": problems + other_account(alert, text, events, company)})
+        found.append({"source": change.number, "text": text, "problems": problems + other_account(alert, text, events, company) + always})
     return found
+
+
+def nobody_got_in(alert, events):
+    """Whatever the reason, people who mistype their password get in sooner or later."""
+    later, never = who_got_in(around(alert, events)) if alert["rule"] == "Password spraying" else ({}, {})
+    return [f"{len(never)} of the {len(later) + len(never)} accounts that failed never got in"] if len(never) > len(later) else []
 
 
 def other_account(alert, text, events, company):
@@ -53,7 +59,7 @@ def other_account(alert, text, events, company):
         person = re.match(r"(\w+) \w+,", company.accounts.get(account, ""))
         words = [account.rstrip("$")] + ([person[1]] if person else [])
         if account not in company.accounts:
-            problems.append(f"{account} is not in the company's list of accounts" if " " not in account else f"the logs don't say which account {account} has")
+            problems.append(f"the logs don't say which account {account} is" if account.startswith("“") else f"{account} is not in the company's list of accounts")
         elif not any(mentions(text, word) for word in words):
             problems.append(f"it doesn't mention {account}")
     return problems
@@ -86,7 +92,8 @@ def read(text, accounts, day, found, warn=True, chat=model.chat, **options):
     who = "The accounts:\n" + "\n".join(f"- {account}: {about}" for account, about in accounts.items()) + "\n\n" if accounts else ""
     task = f"The text:\n{text}\n\n{who}What happened on {day}:\n" + "\n".join(f"- {thing}" for thing in found)
     messages = [{"role": "system", "content": READER + (WARNING if warn else "")}, {"role": "user", "content": task}]
-    said = model.fields(chat(messages, form=form, **options)) or {thing: {"quote": "", "because": "The AI gave no answer.", "covered": False} for thing in found}
+    answers = model.fields(chat(messages, form=form, **options)) or {}
+    said = {thing: answers.get(thing) or {"quote": "", "because": "The AI gave no answer.", "covered": False} for thing in found}
     for one in said.values():
         if one["covered"] and not quoted(one["quote"], text):
             one |= {"covered": False, "because": "The text doesn't say what the AI has quoted."}
@@ -109,29 +116,29 @@ def statements(alert, events):
     return list(dict.fromkeys(event.text for event in near if event.account in accounts and not ORDINARY.search(event.text)))
 
 
-def sign_ins(events):
-    """Who needed a second try, and who never got in."""
-    tries, inside, other = {}, {}, []
+def who_got_in(events):
+    """The failed sign-ins of each account: of those who got in later, and of those who never did."""
+    failed, inside = {}, {}
     for event in events:
         if FAILED in event.text:
-            tries.setdefault(event.account, []).append(event)
+            failed.setdefault(event.account, []).append(event)
         elif " signed in" in event.text:
             inside[event.account] = event.time
-        elif not ORDINARY.search(event.text):
-            other.append("Some of them " + event.text.removeprefix(event.account + " "))
+    later = {who: tries for who, tries in failed.items() if inside.get(who, datetime.min) > tries[-1].time}
+    return later, {who: tries for who, tries in failed.items() if who not in later}
 
-    def group(accounts, what):
-        if not accounts:
-            return []
-        most = max(len(tries.get(who, ())) for who in accounts)
-        why = sorted({event.text.split(FAILED)[1] for who in accounts for event in tries.get(who, ())})
-        often = {1: "once", 2: "once or twice"}.get(most, f"up to {most} times")
-        return [f"{len(accounts)} account{'s' * (len(accounts) > 1)} {what.format(often=often, why=' or '.join(why))}: {', '.join(accounts)}"]
 
-    later = [who for who in tries if inside.get(who, datetime.min) > tries[who][-1].time]
-    return (group(later, "failed to sign in {often} ({why}) and then got in")
-            + group([who for who in tries if who not in later], "failed to sign in {often} ({why}) and did not get in afterwards")
-            + list(dict.fromkeys(other)))
+def sign_ins(events):
+    """Who needed a second try, who never got in, and what else they did."""
+    found = []
+    for tries, end in zip(who_got_in(events), ("then got in", "did not get in afterwards"), strict=True):
+        if tries:
+            most = max(map(len, tries.values()))
+            why = " or ".join(sorted({event.text.split(FAILED)[1] for events in tries.values() for event in events}))
+            often = {1: "once", 2: "once or twice"}.get(most, f"up to {most} times")
+            found.append(f"{len(tries)} account{'s' * (len(tries) > 1)} failed to sign in {often} ({why}) and {end}: {', '.join(tries)}")
+    other = [event for event in events if FAILED not in event.text and not ORDINARY.search(event.text)]
+    return found + list(dict.fromkeys("Some of them " + event.text.removeprefix(event.account + " ") for event in other))
 
 
 def times(alert):
