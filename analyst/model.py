@@ -7,18 +7,33 @@ from functools import cache
 
 ADDRESS = os.environ.get("OLLAMA_ADDRESS", "http://127.0.0.1:11434")
 MODEL = os.environ.get("MODEL", "gemma4:e4b")
+PATIENCE = 900          # how many seconds one answer may take
 local = urllib.request.build_opener(urllib.request.ProxyHandler({}))      # never through a proxy
 
 
 def call(path, body):
     request = urllib.request.Request(ADDRESS + path, json.dumps(body).encode(), {"Content-Type": "application/json"})
-    with local.open(request, timeout=1800) as answer:
+    with local.open(request, timeout=PATIENCE) as answer:
         return json.load(answer)
 
 
 @cache
 def can(model):
-    return call("/api/show", {"model": model})["capabilities"]
+    """What the model can do. Every run starts with this question, so it also says what is missing."""
+    try:
+        return call("/api/show", {"model": model})["capabilities"]
+    except urllib.error.HTTPError as error:
+        raise OSError(f"Ollama doesn't have {model} yet. To download it: ollama pull {model}" if error.code == 404 else str(error)) from error
+    except OSError as error:
+        raise OSError("Ollama doesn't answer. Is it installed and running?") from error
+
+
+def say(body):
+    """The answer of the model, or an empty one if it takes too long. Then nothing is closed."""
+    try:
+        return call("/api/chat", body)["message"]
+    except TimeoutError:
+        return {"role": "assistant", "content": ""}
 
 
 def fields(answer):
@@ -42,9 +57,9 @@ def chat(messages, tools=None, form=None, model=MODEL, think=False):
     if form:
         body["format"] = form
     try:
-        return call("/api/chat", body)["message"]
+        return say(body)
     except urllib.error.HTTPError as error:
         if error.code != 400 or not (tools and form):
             raise
         del body["tools"]           # some models can't fill in a form while they have tools
-        return call("/api/chat", body)["message"]
+        return say(body)

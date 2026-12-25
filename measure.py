@@ -34,7 +34,6 @@ parser.add_argument("--to", type=pathlib.Path, default=pathlib.Path("results"))
 args = parser.parse_args()
 
 
-
 def ask_once(alert, events, company, **options):
     """What most people would try first: all the facts in one message, and one question."""
     start, first = time.time(), alert["first_seen"][:10]
@@ -44,7 +43,7 @@ def ask_once(alert, events, company, **options):
                                f"\n\nPlanned changes for this day:\n{look_up.planned_changes(first)}\n\nThe logs of {alert['src']}:\n{look_up.search_logs(alert['src'])}")
     form = {"type": "object", "required": ["because", "verdict"], "properties": {"because": {"type": "string"}, "verdict": {"type": "string", "enum": ["attack", "harmless"]}}}
     messages = [{"role": "system", "content": "You are a security analyst. Decide whether this alert is an attack or harmless."}, {"role": "user", "content": task}]
-    answer = json.loads(model.chat(messages, form=form, **options)["content"])
+    answer = model.fields(model.chat(messages, form=form, **options)) or {"because": "The AI gave no answer.", "verdict": "attack"}
     return {"alert": alert, "closed_by": "the AI" if answer["verdict"] == "harmless" else None, "reasons": [], "report": answer, "seconds": time.time() - start}
 
 
@@ -60,6 +59,10 @@ def practice_reading(**options):
 
 
 options = {"model": args.model, "think": args.think}
+try:
+    model.can(args.model)
+except OSError as error:
+    sys.exit(str(error))
 if args.reading:
     sys.exit(practice_reading(**options))
 

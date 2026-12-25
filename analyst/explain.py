@@ -28,7 +28,7 @@ def reasons(alert, events, company):
     computer, job = company.computers.get(alert["src"], (None, ""))
     always, found = nobody_got_in(alert, events), []
     if computer:
-        problems = other_account(alert, job, events, company) if computer in company.machines else ["people work on it, so it has no job of its own"]
+        problems = not_named(alert, job, events, company) if computer in company.machines else ["people work on it, so it has no job of its own"]
         found.append({"source": computer, "text": f"{computer}: {job}", "problems": problems + always})
     for change in company.changes_on(first.date()):
         text = "\n".join([str(change)] + [f"{name}: {job}" for name, job in company.computers.values() if name in change.systems.split(", ")])
@@ -39,7 +39,7 @@ def reasons(alert, events, company):
             problems.append(f"it was planned for {change.start:%H:%M} to {change.end:%H:%M}")
         if computer not in change.systems.split(", ") and not mentions(change.text, alert["src"]):
             problems.append("it is about other computers")
-        found.append({"source": change.number, "text": text, "problems": problems + other_account(alert, text, events, company) + always})
+        found.append({"source": change.number, "text": text, "problems": problems + not_named(alert, text, events, company) + always})
     return found
 
 
@@ -49,13 +49,14 @@ def nobody_got_in(alert, events):
     return [f"{len(never)} of the {len(later) + len(never)} accounts that failed never got in"] if len(never) > len(later) else []
 
 
-def other_account(alert, text, events, company):
-    """The text has to name the account, or the first name of the person behind it."""
+def not_named(alert, text, events, company):
+    """The text has to name the account, or the first name of the person behind it. If it got into a group, also the group."""
     if alert["rule"] == "Password spraying":        # this rule is about many accounts, all others are about one
         return []
-    added = {event.member for event in around(alert, events) if event.member}
-    problems = []
-    for account in added or {alert["account"].lower()}:
+    added = [event for event in around(alert, events) if event.group]
+    problems = [f"it doesn't mention {group}" for group in sorted({event.group for event in added})
+                if not mentions(text, group) and not mentions(text, group.rstrip("s"))]          # "a domain admin" is one of the Domain Admins
+    for account in sorted({event.member for event in added}) or [alert["account"].lower()]:
         person = re.match(r"(\w+) \w+,", company.accounts.get(account, ""))
         words = [account.rstrip("$")] + ([person[1]] if person else [])
         if account not in company.accounts:

@@ -21,6 +21,7 @@ class Event:
     text: str
     number: int = 0
     member: str = ""          # who was added to a group, if anybody
+    group: str = ""           # and to which one
     message: str = ""         # what somebody wrote in place of a name, if anything
 
     def __str__(self):
@@ -56,7 +57,7 @@ def read(found, hide=True):
     events, copied = [], set()
     for when, code, f in found:
         who, by, status = name(f.get("TargetUserName", "")), name(f.get("SubjectUserName", "")), f.get("Status", "").lower()
-        where, account, text, member = address(f), who, None, ""
+        where, account, text, member, group = address(f), who, None, "", ""
         if code == 4624:
             text = f"{who} signed in" + (" with administrator rights" if f["TargetLogonId"] in admins else "")
         elif code == 4625:
@@ -78,6 +79,7 @@ def read(found, hide=True):
             full_name = re.sub(r"\\(.)", r"\1", re.sub(r"^CN=((?:[^,\\]|\\.)+),.*$", r"\1", f["MemberName"]))
             member = logins.get(f.get("MemberSid")) or f"“{full_name or f['MemberSid']}”"       # two accounts can have the same full name
             text, account = f"{by} {'added' if code in ADDED else 'removed'} {member} {'to' if code in ADDED else 'from'} the group {f['TargetUserName']}", by
+            group = f["TargetUserName"] if code in ADDED else ""
         elif code in (4723, 4724, 4725, 4726, 4738, 4740) and when - created.get(f["TargetSid"], when - timedelta(hours=1)) > timedelta(seconds=5):
             what = {4723: "changed the password of", 4724: "set a new password for", 4725: "switched off", 4726: "deleted", 4738: "changed the settings of", 4740: "locked"}[code]
             text, account = f"{by} {what} the account {who}", by
@@ -92,7 +94,7 @@ def read(found, hide=True):
         message = next((said for said in (who, by, member) if said and not normal(said)), "")
         if message and hide:
             account, text = (part.replace(message, HIDDEN) for part in (account, text))
-        events.append(Event(when, where, account, text, member=member if code in ADDED else "", message=message))
+        events.append(Event(when, where, account, text, member=member if group else "", group=group, message=message))
     for number, event in enumerate(events, 1):
         event.number = number
     return events

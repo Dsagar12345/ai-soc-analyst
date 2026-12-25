@@ -5,7 +5,7 @@ from datetime import datetime, timedelta
 import pytest
 from fastapi.testclient import TestClient
 
-from analyst import cases, explain, logs
+from analyst import cases, explain, logs, model
 from analyst.company import Company
 from analyst.page import make_app
 from analyst.tools import Tools
@@ -35,7 +35,7 @@ def case(name, **options):
 
 NEVER_CLOSED = ["spray-from-unknown-device", "spray-through-the-vpn", "spray-during-the-reset", "spray-from-an-office-pc", "spray-from-the-training-room", "only-the-decoy", "ticket-from-unknown-device", "ticket-from-an-office-pc", "all-tickets-from-unknown-device",
                 "scanner-account-on-an-office-pc", "all-tickets-from-the-terminal-server", "copy-by-the-backup-account", "sync-account-on-an-office-pc",
-                "domain-controller-from-elsewhere", "fake-helpdesk", "rejected-request", "one-letter-different"]
+                "domain-controller-from-elsewhere", "fake-helpdesk", "rejected-request", "one-letter-different", "backup-account-becomes-domain-admin", "stand-in-becomes-enterprise-admin"]
 
 
 @pytest.mark.parametrize("name", NEVER_CLOSED)
@@ -73,6 +73,17 @@ def test_an_alert_stays_open_if_the_ai_misses_one_thing():
 @pytest.mark.parametrize("answer", ['{"what_happened": "It', "{}", '"covered"', ""])
 def test_an_alert_stays_open_if_the_ai_gives_no_proper_answer(answer):
     result = handle(*case("weekly-scan"), chat=lambda *args, **options: {"role": "assistant", "content": answer})
+    assert result["closed_by"] is None
+    assert result["report"]["do_first"]
+
+
+def test_an_alert_stays_open_if_the_ai_takes_too_long(monkeypatch):
+    def call(path, body):
+        if path == "/api/show":
+            return {"capabilities": []}
+        raise TimeoutError
+    monkeypatch.setattr(model, "call", call)
+    result = handle(*case("weekly-scan"))
     assert result["closed_by"] is None
     assert result["report"]["do_first"]
 

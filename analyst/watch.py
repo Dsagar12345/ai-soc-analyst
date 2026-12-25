@@ -73,7 +73,7 @@ if __name__ == "__main__":
             try:
                 result = handle(alert, events, Company())
             except OSError as error:
-                print(f"Ollama doesn't answer ({error}). Trying again later.")
+                print(f"not yet. {error} Trying again later.")
                 break
             result |= {"model": model.MODEL, "events": [vars(event) for event in events if event.address == alert["src"]]}
             file.write_text(json.dumps(result, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
