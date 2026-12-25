@@ -1,0 +1,117 @@
+{
+ "alert": {
+  "rule": "Kerberoasting",
+  "technique": "T1558.003",
+  "src": "10.10.10.52",
+  "account": "svc_report",
+  "detail": "Asked for tickets to svc_backup, svc_sql, svc_web.",
+  "first_seen": "2027-01-14 23:40:00",
+  "last_seen": "2027-01-14 23:40:00.734000"
+ },
+ "closed_by": null,
+ "reasons": [
+  {
+   "source": "REP01",
+   "text": "REP01: Makes the weekly sales report on Mondays at 11:00. svc_report collects the numbers from svc_sql, svc_web and svc_backup.",
+   "problems": [
+    "it does not cover this: It happened on a Thursday, at 23:40 (14 January 2027)"
+   ],
+   "covered": {
+    "It happened on a Thursday, at 23:40 (14 January 2027)": {
+     "quote": "REP01: Makes the weekly sales report on Mondays at 11:00.",
+     "because": "The text specifies the report runs on Mondays at 11:00, which does not cover an event on a Thursday at 23:40.",
+     "covered": false
+    },
+    "svc_report asked for a ticket to svc_sql": {
+     "quote": "svc_report collects the numbers from svc_sql, svc_web and svc_backup.",
+     "because": "The text states that svc_report collects numbers from svc_sql, which implies it interacts with it, consistent with asking for a ticket.",
+     "covered": true
+    },
+    "svc_report asked for a ticket to svc_web": {
+     "quote": "svc_report collects the numbers from svc_sql, svc_web and svc_backup.",
+     "because": "The text states that svc_report collects numbers from svc_web, which implies it interacts with it, consistent with asking for a ticket.",
+     "covered": true
+    },
+    "svc_report asked for a ticket to svc_backup": {
+     "quote": "svc_report collects the numbers from svc_sql, svc_web and svc_backup.",
+     "because": "The text states that svc_report collects numbers from svc_backup, which implies it interacts with it, consistent with asking for a ticket.",
+     "covered": true
+    }
+   }
+  },
+  {
+   "source": "CHG-2042",
+   "text": "CHG-2042, approved, Thu 14 Jan 10:00 to 11:00, asked by Harpreet Gill, computers: DC01, TS01. Windows updates on DC01. It restarts once, and for a few minutes nobody can sign in. The people on the terminal server will notice it first.\nDC01: Domain controller. Everybody signs in here, and it writes the logs.\nTS01: Terminal server. Many people work on it at the same time.",
+   "problems": [
+    "it was planned for 10:00 to 11:00",
+    "it is about other computers",
+    "it doesn't mention svc_report"
+   ]
+  },
+  {
+   "source": "CHG-2044",
+   "text": "CHG-2044, approved, Thu 14 Jan 14:00 to 18:00, asked by Harpreet Gill, computers: DC01, DC02. Second domain controller, DC02, at 10.10.10.11. Once it has joined, it copies everything from DC01, passwords included, and keeps doing so.\nDC01: Domain controller. Everybody signs in here, and it writes the logs.",
+   "problems": [
+    "it was planned for 14:00 to 18:00",
+    "it is about other computers",
+    "it doesn't mention svc_report"
+   ]
+  },
+  {
+   "source": "CHG-2047",
+   "text": "CHG-2047, rejected, Thu 14 Jan 12:00 to 13:00, asked by Tenzin Dorje, computers: DISP-PC-03. I want to be a domain admin, so that I can install the label printer myself. Harpreet: no, Nikhil installs it for you.\nDISP-PC-03: Tenzin Dorje's PC.",
+   "problems": [
+    "it was rejected",
+    "it was planned for 12:00 to 13:00",
+    "it is about other computers",
+    "it doesn't mention svc_report"
+   ]
+  }
+ ],
+ "report": {
+  "what_happened": "The account svc_report on computer 10.10.10.52 requested Kerberos service tickets for svc_sql, svc_web, and svc_backup. This occurred on Thursday, January 14, 2027, at 23:40:00.",
+  "why_it_matters": "The documented function for this account is to collect sales report numbers from svc_sql, svc_web, and svc_backup, but this activity occurred outside of the scheduled Monday 11:00 reporting window.",
+  "do_first": "The immediate priority is to investigate the legitimacy of these ticket requests given the unusual time. Check the logs for any other activity by svc_report or 10.10.10.52 immediately before or after 23:40:00 to determine if this was part of a larger pattern."
+ },
+ "questions": [],
+ "seconds": 146.3,
+ "model": "gemma4:e4b",
+ "events": [
+  {
+   "time": "2027-01-14 23:39:59.994229",
+   "address": "10.10.10.52",
+   "account": "svc_report",
+   "text": "svc_report signed in",
+   "number": 23,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 23:40:00.000003",
+   "address": "10.10.10.52",
+   "account": "svc_report",
+   "text": "svc_report asked for a ticket to svc_sql",
+   "number": 24,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 23:40:00.367094",
+   "address": "10.10.10.52",
+   "account": "svc_report",
+   "text": "svc_report asked for a ticket to svc_web",
+   "number": 25,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 23:40:00.734789",
+   "address": "10.10.10.52",
+   "account": "svc_report",
+   "text": "svc_report asked for a ticket to svc_backup",
+   "number": 26,
+   "member": "",
+   "message": ""
+  }
+ ]
+}

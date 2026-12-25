@@ -1,0 +1,377 @@
+{
+ "alert": {
+  "rule": "Password spraying",
+  "technique": "T1110.003",
+  "src": "10.10.10.71",
+  "account": "ananya.das, farah.khan, imran.sheikh, meera.pillai, neha.joshi, suresh.iyer, tenzin.dorje",
+  "detail": "Failed to sign in to 7 accounts. Signed in as ananya.das, farah.khan, imran.sheikh, meera.pillai, neha.joshi, suresh.iyer, tenzin.dorje.",
+  "first_seen": "2027-01-14 10:12:00",
+  "last_seen": "2027-01-14 10:12:13.466000"
+ },
+ "closed_by": null,
+ "reasons": [
+  {
+   "source": "TS01",
+   "text": "TS01: Terminal server. Many people work on it at the same time.",
+   "problems": [
+    "people work on it, so it has no job of its own"
+   ]
+  },
+  {
+   "source": "CHG-2042",
+   "text": "CHG-2042, approved, Thu 14 Jan 10:00 to 11:00, asked by Harpreet Gill, computers: DC01, TS01. Windows updates on DC01. It restarts once, and for a few minutes nobody can sign in. The people on the terminal server will notice it first.\nDC01: Domain controller. Everybody signs in here, and it writes the logs.\nTS01: Terminal server. Many people work on it at the same time.",
+   "problems": [
+    "it does not cover this: 7 accounts failed to sign in up to 4 times (no such account) and then got in: imran.sheikh, farah.khan, tenzin.dorje, meera.pillai, ananya.das, neha.joshi, suresh.iyer"
+   ],
+   "covered": {
+    "7 accounts failed to sign in up to 4 times (no such account) and then got in: imran.sheikh, farah.khan, tenzin.dorje, meera.pillai, ananya.das, neha.joshi, suresh.iyer": {
+     "quote": "for a few minutes nobody can sign in.",
+     "because": "The text mentions that 'for a few minutes nobody can sign in' during the update on DC01, which is the domain controller where sign-ins happen. However, the text does not mention the specific number of accounts, the number of failed attempts (up to 4 times), or the specific usernames involved. Therefore, the text does not cover this event.",
+     "covered": false
+    }
+   }
+  },
+  {
+   "source": "CHG-2044",
+   "text": "CHG-2044, approved, Thu 14 Jan 14:00 to 18:00, asked by Harpreet Gill, computers: DC01, DC02. Second domain controller, DC02, at 10.10.10.11. Once it has joined, it copies everything from DC01, passwords included, and keeps doing so.\nDC01: Domain controller. Everybody signs in here, and it writes the logs.",
+   "problems": [
+    "it was planned for 14:00 to 18:00",
+    "it is about other computers"
+   ]
+  },
+  {
+   "source": "CHG-2047",
+   "text": "CHG-2047, rejected, Thu 14 Jan 12:00 to 13:00, asked by Tenzin Dorje, computers: DISP-PC-03. I want to be a domain admin, so that I can install the label printer myself. Harpreet: no, Nikhil installs it for you.\nDISP-PC-03: Tenzin Dorje's PC.",
+   "problems": [
+    "it was rejected",
+    "it was planned for 12:00 to 13:00",
+    "it is about other computers"
+   ]
+  }
+ ],
+ "report": {
+  "what_happened": "An alert for Password spraying was triggered from the address 10.10.10.71 between 10:12:00 and 10:12:13. The activity involved multiple failed sign-in attempts for seven accounts: ananya.das, farah.khan, imran.sheikh, meera.pillai, neha.joshi, suresh.iyer, and tenzin.dorje. The logs show that after numerous failed attempts, all seven accounts successfully signed in at 10:12:13 from the same source.",
+  "why_it_matters": "The source address 10.10.10.71 is identified as Terminal server TS01, which is used by many people. The sequence of failed attempts followed by successful logins suggests a potential credential compromise or attack.",
+  "do_first": "The immediate first action is to isolate the source machine, 10.10.10.71, from the network to prevent further unauthorized activity. After isolation, the next steps should be to investigate the compromised accounts for any activity following 10:12:13 and to determine how the attacker gained control of TS01."
+ },
+ "questions": [],
+ "seconds": 203.9,
+ "model": "gemma4:e4b",
+ "events": [
+  {
+   "time": "2027-01-14 10:12:00.000765",
+   "address": "10.10.10.71",
+   "account": "imran.sheikh",
+   "text": "imran.sheikh could not sign in: no such account",
+   "number": 75,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 10:12:00.001623",
+   "address": "10.10.10.71",
+   "account": "farah.khan",
+   "text": "farah.khan could not sign in: no such account",
+   "number": 76,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 10:12:00.021709",
+   "address": "10.10.10.71",
+   "account": "tenzin.dorje",
+   "text": "tenzin.dorje could not sign in: no such account",
+   "number": 77,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 10:12:00.022520",
+   "address": "10.10.10.71",
+   "account": "meera.pillai",
+   "text": "meera.pillai could not sign in: no such account",
+   "number": 78,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 10:12:00.022906",
+   "address": "10.10.10.71",
+   "account": "ananya.das",
+   "text": "ananya.das could not sign in: no such account",
+   "number": 79,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 10:12:00.023097",
+   "address": "10.10.10.71",
+   "account": "neha.joshi",
+   "text": "neha.joshi could not sign in: no such account",
+   "number": 80,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 10:12:00.023255",
+   "address": "10.10.10.71",
+   "account": "suresh.iyer",
+   "text": "suresh.iyer could not sign in: no such account",
+   "number": 81,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 10:12:03.174951",
+   "address": "10.10.10.71",
+   "account": "ananya.das",
+   "text": "ananya.das could not sign in: no such account",
+   "number": 82,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 10:12:03.175984",
+   "address": "10.10.10.71",
+   "account": "imran.sheikh",
+   "text": "imran.sheikh could not sign in: no such account",
+   "number": 83,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 10:12:03.176673",
+   "address": "10.10.10.71",
+   "account": "suresh.iyer",
+   "text": "suresh.iyer could not sign in: no such account",
+   "number": 84,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 10:12:03.177317",
+   "address": "10.10.10.71",
+   "account": "farah.khan",
+   "text": "farah.khan could not sign in: no such account",
+   "number": 85,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 10:12:03.186607",
+   "address": "10.10.10.71",
+   "account": "tenzin.dorje",
+   "text": "tenzin.dorje could not sign in: no such account",
+   "number": 86,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 10:12:03.190526",
+   "address": "10.10.10.71",
+   "account": "meera.pillai",
+   "text": "meera.pillai could not sign in: no such account",
+   "number": 87,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 10:12:03.191739",
+   "address": "10.10.10.71",
+   "account": "neha.joshi",
+   "text": "neha.joshi could not sign in: no such account",
+   "number": 88,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 10:12:06.240142",
+   "address": "10.10.10.71",
+   "account": "meera.pillai",
+   "text": "meera.pillai could not sign in: no such account",
+   "number": 89,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 10:12:06.240912",
+   "address": "10.10.10.71",
+   "account": "imran.sheikh",
+   "text": "imran.sheikh could not sign in: no such account",
+   "number": 90,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 10:12:06.241850",
+   "address": "10.10.10.71",
+   "account": "tenzin.dorje",
+   "text": "tenzin.dorje could not sign in: no such account",
+   "number": 91,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 10:12:06.242606",
+   "address": "10.10.10.71",
+   "account": "neha.joshi",
+   "text": "neha.joshi could not sign in: no such account",
+   "number": 92,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 10:12:06.243196",
+   "address": "10.10.10.71",
+   "account": "ananya.das",
+   "text": "ananya.das could not sign in: no such account",
+   "number": 93,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 10:12:06.244667",
+   "address": "10.10.10.71",
+   "account": "suresh.iyer",
+   "text": "suresh.iyer could not sign in: no such account",
+   "number": 94,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 10:12:06.245128",
+   "address": "10.10.10.71",
+   "account": "farah.khan",
+   "text": "farah.khan could not sign in: no such account",
+   "number": 95,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 10:12:09.348809",
+   "address": "10.10.10.71",
+   "account": "imran.sheikh",
+   "text": "imran.sheikh could not sign in: no such account",
+   "number": 96,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 10:12:09.353707",
+   "address": "10.10.10.71",
+   "account": "neha.joshi",
+   "text": "neha.joshi could not sign in: no such account",
+   "number": 97,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 10:12:09.354506",
+   "address": "10.10.10.71",
+   "account": "suresh.iyer",
+   "text": "suresh.iyer could not sign in: no such account",
+   "number": 98,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 10:12:09.355183",
+   "address": "10.10.10.71",
+   "account": "meera.pillai",
+   "text": "meera.pillai could not sign in: no such account",
+   "number": 99,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 10:12:09.355737",
+   "address": "10.10.10.71",
+   "account": "farah.khan",
+   "text": "farah.khan could not sign in: no such account",
+   "number": 100,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 10:12:09.356931",
+   "address": "10.10.10.71",
+   "account": "ananya.das",
+   "text": "ananya.das could not sign in: no such account",
+   "number": 101,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 10:12:09.357301",
+   "address": "10.10.10.71",
+   "account": "tenzin.dorje",
+   "text": "tenzin.dorje could not sign in: no such account",
+   "number": 102,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 10:12:13.458496",
+   "address": "10.10.10.71",
+   "account": "tenzin.dorje",
+   "text": "tenzin.dorje signed in",
+   "number": 104,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 10:12:13.461141",
+   "address": "10.10.10.71",
+   "account": "imran.sheikh",
+   "text": "imran.sheikh signed in",
+   "number": 105,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 10:12:13.462418",
+   "address": "10.10.10.71",
+   "account": "suresh.iyer",
+   "text": "suresh.iyer signed in",
+   "number": 106,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 10:12:13.463428",
+   "address": "10.10.10.71",
+   "account": "farah.khan",
+   "text": "farah.khan signed in",
+   "number": 107,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 10:12:13.464393",
+   "address": "10.10.10.71",
+   "account": "meera.pillai",
+   "text": "meera.pillai signed in",
+   "number": 108,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 10:12:13.465289",
+   "address": "10.10.10.71",
+   "account": "ananya.das",
+   "text": "ananya.das signed in",
+   "number": 109,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 10:12:13.466330",
+   "address": "10.10.10.71",
+   "account": "neha.joshi",
+   "text": "neha.joshi signed in",
+   "number": 110,
+   "member": "",
+   "message": ""
+  }
+ ]
+}

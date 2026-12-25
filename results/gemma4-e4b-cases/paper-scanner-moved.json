@@ -1,0 +1,75 @@
+{
+ "alert": {
+  "rule": "AS-REP roasting",
+  "technique": "T1558.004",
+  "src": "10.10.10.56",
+  "account": "old.scanner",
+  "detail": "Got a ticket for old.scanner without knowing the password. It can be used to guess the password offline.",
+  "first_seen": "2027-01-12 15:35:00",
+  "last_seen": "2027-01-12 15:35:25.363000"
+ },
+ "closed_by": "CHG-2045",
+ "reasons": [
+  {
+   "source": "CHG-2045",
+   "text": "CHG-2045, approved, Tue 12 Jan 15:00 to 17:00, asked by Nikhil Kulkarni, computers: SCAN-2F. The paper scanner moves to the other end of the second floor and gets a new address there, 10.10.10.56. I test it in the afternoon.\nSCAN-2F: Paper scanner on the second floor. Every few minutes, old.scanner signs in and saves the scanned pages on DC01. It is so old that Windows can't check its password first.",
+   "problems": [],
+   "covered": {
+    "old.scanner got a sign-in ticket without a password check": {
+     "quote": "Every few minutes, old.scanner signs in and saves the scanned pages on DC01. It is so old that Windows can't check its password first.",
+     "because": "The text states that 'old.scanner signs in' and 'It is so old that Windows can't check its password first,' which directly supports the event that it got a sign-in ticket without a password check.",
+     "covered": true
+    }
+   }
+  },
+  {
+   "source": "CHG-2048",
+   "text": "CHG-2048, approved, Tue 12 Jan 10:00 to 11:00, asked by Harpreet Gill, computers: IT-PC-07. The backup has to read the new file share as well, so svc_backup becomes a member of Backup Operators.\nIT-PC-07: Harpreet Gill's PC. Every change to the domain is made from here.",
+   "problems": [
+    "it was planned for 10:00 to 11:00",
+    "it is about other computers",
+    "it doesn't mention old.scanner"
+   ]
+  }
+ ],
+ "seconds": 21.6,
+ "model": "gemma4:e4b",
+ "events": [
+  {
+   "time": "2027-01-12 15:35:00.000218",
+   "address": "10.10.10.56",
+   "account": "old.scanner",
+   "text": "old.scanner got a sign-in ticket without a password check",
+   "number": 66,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-12 15:35:00.145976",
+   "address": "10.10.10.56",
+   "account": "old.scanner",
+   "text": "old.scanner asked for a ticket to DC01$",
+   "number": 67,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-12 15:35:25.363852",
+   "address": "10.10.10.56",
+   "account": "old.scanner",
+   "text": "old.scanner got a sign-in ticket without a password check",
+   "number": 71,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-12 15:35:25.494021",
+   "address": "10.10.10.56",
+   "account": "old.scanner",
+   "text": "old.scanner asked for a ticket to DC01$",
+   "number": 72,
+   "member": "",
+   "message": ""
+  }
+ ]
+}

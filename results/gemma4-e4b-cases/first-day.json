@@ -1,0 +1,180 @@
+{
+ "alert": {
+  "rule": "Password spraying",
+  "technique": "T1110.003",
+  "src": "10.10.10.90",
+  "account": "aarav.gupta, isha.bose, kabir.anand, maya.thomas, rehan.ali, zoya.fernandes",
+  "detail": "Failed to sign in to 6 accounts. Signed in as aarav.gupta, isha.bose, kabir.anand, maya.thomas, rehan.ali, zoya.fernandes.",
+  "first_seen": "2027-01-11 09:20:00",
+  "last_seen": "2027-01-11 09:20:28.816000"
+ },
+ "closed_by": null,
+ "reasons": [
+  {
+   "source": "TRAIN-01",
+   "text": "TRAIN-01: Shared PC in the training room.",
+   "problems": [
+    "people work on it, so it has no job of its own"
+   ]
+  },
+  {
+   "source": "CHG-2046",
+   "text": "CHG-2046, approved, Mon 11 Jan 09:00 to 12:00, asked by Priya Nair, computers: TRAIN-01. Six new colleagues start on Monday: Aarav, Isha, Kabir, Maya, Rehan and Zoya. In the morning they sign in for the first time, on the PC in the training room.\nTRAIN-01: Shared PC in the training room.",
+   "problems": [
+    "it does not cover this: 6 accounts failed to sign in once or twice (wrong password) and then got in: aarav.gupta, isha.bose, kabir.anand, maya.thomas, rehan.ali, zoya.fernandes"
+   ],
+   "covered": {
+    "6 accounts failed to sign in once or twice (wrong password) and then got in: aarav.gupta, isha.bose, kabir.anand, maya.thomas, rehan.ali, zoya.fernandes": {
+     "quote": "Six new colleagues start on Monday: Aarav, Isha, Kabir, Maya, Rehan and Zoya. In the morning they sign in for the first time, on the PC in the training room.",
+     "because": "The text mentions six new colleagues starting on Monday and signing in for the first time on the PC in the training room. However, it does not mention any failed sign-ins or wrong passwords.",
+     "covered": false
+    }
+   }
+  }
+ ],
+ "report": {
+  "what_happened": "A password spraying alert was triggered from the computer 10.10.10.90. The activity involved multiple failed login attempts followed by successful logins for six accounts: aarav.gupta, isha.bose, kabir.anand, maya.thomas, rehan.ali, and zoya.fernandes.",
+  "why_it_matters": "The activity matches the pattern of password spraying, which suggests an attacker is testing multiple passwords against several accounts.",
+  "do_first": "Isolate the source machine, 10.10.10.90 (TRAIN-01), from the network immediately. Concurrently, investigate the six affected accounts and force password resets for all users involved."
+ },
+ "questions": [],
+ "seconds": 119.3,
+ "model": "gemma4:e4b",
+ "events": [
+  {
+   "time": "2027-01-11 09:20:00.000852",
+   "address": "10.10.10.90",
+   "account": "aarav.gupta",
+   "text": "aarav.gupta could not sign in: wrong password",
+   "number": 66,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 09:20:02.794300",
+   "address": "10.10.10.90",
+   "account": "aarav.gupta",
+   "text": "aarav.gupta signed in",
+   "number": 67,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 09:20:03.525309",
+   "address": "10.10.10.90",
+   "account": "isha.bose",
+   "text": "isha.bose could not sign in: wrong password",
+   "number": 68,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 09:20:06.298137",
+   "address": "10.10.10.90",
+   "account": "isha.bose",
+   "text": "isha.bose could not sign in: wrong password",
+   "number": 69,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 09:20:09.006709",
+   "address": "10.10.10.90",
+   "account": "isha.bose",
+   "text": "isha.bose signed in",
+   "number": 70,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 09:20:09.718509",
+   "address": "10.10.10.90",
+   "account": "kabir.anand",
+   "text": "kabir.anand could not sign in: wrong password",
+   "number": 71,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 09:20:12.515836",
+   "address": "10.10.10.90",
+   "account": "kabir.anand",
+   "text": "kabir.anand signed in",
+   "number": 72,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 09:20:13.245540",
+   "address": "10.10.10.90",
+   "account": "maya.thomas",
+   "text": "maya.thomas could not sign in: wrong password",
+   "number": 73,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 09:20:15.997664",
+   "address": "10.10.10.90",
+   "account": "maya.thomas",
+   "text": "maya.thomas could not sign in: wrong password",
+   "number": 74,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 09:20:18.851342",
+   "address": "10.10.10.90",
+   "account": "maya.thomas",
+   "text": "maya.thomas signed in",
+   "number": 75,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 09:20:19.608873",
+   "address": "10.10.10.90",
+   "account": "rehan.ali",
+   "text": "rehan.ali could not sign in: wrong password",
+   "number": 76,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 09:20:22.401955",
+   "address": "10.10.10.90",
+   "account": "rehan.ali",
+   "text": "rehan.ali could not sign in: wrong password",
+   "number": 80,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 09:20:25.254733",
+   "address": "10.10.10.90",
+   "account": "rehan.ali",
+   "text": "rehan.ali signed in",
+   "number": 81,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 09:20:25.997172",
+   "address": "10.10.10.90",
+   "account": "zoya.fernandes",
+   "text": "zoya.fernandes could not sign in: wrong password",
+   "number": 82,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 09:20:28.816062",
+   "address": "10.10.10.90",
+   "account": "zoya.fernandes",
+   "text": "zoya.fernandes signed in",
+   "number": 83,
+   "member": "",
+   "message": ""
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "alert": {
+  "rule": "DCSync",
+  "technique": "T1003.006",
+  "src": "10.10.10.11",
+  "account": "DC02$",
+  "detail": "Copied passwords from the domain, but this account is not a domain controller.",
+  "first_seen": "2027-01-14 14:50:00",
+  "last_seen": "2027-01-14 14:50:00"
+ },
+ "closed_by": "CHG-2044",
+ "reasons": [
+  {
+   "source": "CHG-2042",
+   "text": "CHG-2042, approved, Thu 14 Jan 10:00 to 11:00, asked by Harpreet Gill, computers: DC01, TS01. Windows updates on DC01. It restarts once, and for a few minutes nobody can sign in. The people on the terminal server will notice it first.\nDC01: Domain controller. Everybody signs in here, and it writes the logs.\nTS01: Terminal server. Many people work on it at the same time.",
+   "problems": [
+    "it was planned for 10:00 to 11:00",
+    "it is about other computers",
+    "it doesn't mention dc02$"
+   ]
+  },
+  {
+   "source": "CHG-2044",
+   "text": "CHG-2044, approved, Thu 14 Jan 14:00 to 18:00, asked by Harpreet Gill, computers: DC01, DC02. Second domain controller, DC02, at 10.10.10.11. Once it has joined, it copies everything from DC01, passwords included, and keeps doing so.\nDC01: Domain controller. Everybody signs in here, and it writes the logs.",
+   "problems": [],
+   "covered": {
+    "dc02$ copied passwords from the domain": {
+     "quote": "Once it has joined, it copies everything from DC01, passwords included, and keeps doing so.",
+     "because": "The text states that DC02 copies everything from DC01, including passwords, after it joins. This aligns with the event described.",
+     "covered": true
+    }
+   }
+  },
+  {
+   "source": "CHG-2047",
+   "text": "CHG-2047, rejected, Thu 14 Jan 12:00 to 13:00, asked by Tenzin Dorje, computers: DISP-PC-03. I want to be a domain admin, so that I can install the label printer myself. Harpreet: no, Nikhil installs it for you.\nDISP-PC-03: Tenzin Dorje's PC.",
+   "problems": [
+    "it was rejected",
+    "it was planned for 12:00 to 13:00",
+    "it is about other computers",
+    "it doesn't mention dc02$"
+   ]
+  }
+ ],
+ "seconds": 24.1,
+ "model": "gemma4:e4b",
+ "events": [
+  {
+   "time": "2027-01-14 14:49:59.945057",
+   "address": "10.10.10.11",
+   "account": "dc02$",
+   "text": "dc02$ signed in",
+   "number": 66,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 14:50:00.000501",
+   "address": "10.10.10.11",
+   "account": "dc02$",
+   "text": "dc02$ copied passwords from the domain",
+   "number": 67,
+   "member": "",
+   "message": ""
+  }
+ ]
+}

@@ -1,0 +1,203 @@
+{
+ "alert": {
+  "rule": "Password spraying",
+  "technique": "T1110.003",
+  "src": "10.10.10.70",
+  "account": "rohan.mehta",
+  "detail": "Failed to sign in to 16 accounts. Signed in as rohan.mehta.",
+  "first_seen": "2027-01-12 21:10:00",
+  "last_seen": "2027-01-12 21:10:31.501000"
+ },
+ "closed_by": null,
+ "reasons": [
+  {
+   "source": "VPN01",
+   "text": "VPN01: VPN. Everybody who works from home comes in through this address.",
+   "problems": [
+    "people work on it, so it has no job of its own",
+    "16 of the 16 accounts that failed never got in"
+   ]
+  },
+  {
+   "source": "CHG-2045",
+   "text": "CHG-2045, approved, Tue 12 Jan 15:00 to 17:00, asked by Nikhil Kulkarni, computers: SCAN-2F. The paper scanner moves to the other end of the second floor and gets a new address there, 10.10.10.56. I test it in the afternoon.\nSCAN-2F: Paper scanner on the second floor. Every few minutes, old.scanner signs in and saves the scanned pages on DC01. It is so old that Windows can't check its password first.",
+   "problems": [
+    "it was planned for 15:00 to 17:00",
+    "it is about other computers",
+    "16 of the 16 accounts that failed never got in"
+   ]
+  },
+  {
+   "source": "CHG-2048",
+   "text": "CHG-2048, approved, Tue 12 Jan 10:00 to 11:00, asked by Harpreet Gill, computers: IT-PC-07. The backup has to read the new file share as well, so svc_backup becomes a member of Backup Operators.\nIT-PC-07: Harpreet Gill's PC. Every change to the domain is made from here.",
+   "problems": [
+    "it was planned for 10:00 to 11:00",
+    "it is about other computers",
+    "16 of the 16 accounts that failed never got in"
+   ]
+  }
+ ],
+ "report": {
+  "what_happened": "A password spraying attack was detected originating from address 10.10.10.70. The system logged 16 failed login attempts against various user accounts (asha.verma, priya.nair, karan.malhotra, neha.joshi, imran.sheikh, divya.rao, suresh.iyer, meera.pillai, arjun.singh, farah.khan, vikram.desai, ananya.das, harpreet.gill, lakshmi.menon, nikhil.kulkarni, sana.qureshi). Following these failures, the account rohan.mehta successfully signed in from the same address.",
+  "why_it_matters": "The successful login by rohan.mehta after the spraying attempts indicates a potential compromise.",
+  "do_first": "Immediately investigate the session for rohan.mehta that started at 21:10:02. Force a password reset for rohan.mehta. Review logs for 10.10.10.70 for any other unusual activity."
+ },
+ "questions": [],
+ "seconds": 186.2,
+ "model": "gemma4:e4b",
+ "events": [
+  {
+   "time": "2027-01-12 21:10:00.000949",
+   "address": "10.10.10.70",
+   "account": "asha.verma",
+   "text": "asha.verma could not sign in: wrong password",
+   "number": 23,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-12 21:10:02.109532",
+   "address": "10.10.10.70",
+   "account": "rohan.mehta",
+   "text": "rohan.mehta signed in",
+   "number": 24,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-12 21:10:02.136031",
+   "address": "10.10.10.70",
+   "account": "priya.nair",
+   "text": "priya.nair could not sign in: wrong password",
+   "number": 25,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-12 21:10:04.204196",
+   "address": "10.10.10.70",
+   "account": "karan.malhotra",
+   "text": "karan.malhotra could not sign in: wrong password",
+   "number": 26,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-12 21:10:06.314344",
+   "address": "10.10.10.70",
+   "account": "neha.joshi",
+   "text": "neha.joshi could not sign in: wrong password",
+   "number": 27,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-12 21:10:08.407974",
+   "address": "10.10.10.70",
+   "account": "imran.sheikh",
+   "text": "imran.sheikh could not sign in: wrong password",
+   "number": 28,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-12 21:10:10.501138",
+   "address": "10.10.10.70",
+   "account": "divya.rao",
+   "text": "divya.rao could not sign in: wrong password",
+   "number": 29,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-12 21:10:12.609951",
+   "address": "10.10.10.70",
+   "account": "suresh.iyer",
+   "text": "suresh.iyer could not sign in: wrong password",
+   "number": 30,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-12 21:10:14.710144",
+   "address": "10.10.10.70",
+   "account": "meera.pillai",
+   "text": "meera.pillai could not sign in: wrong password",
+   "number": 31,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-12 21:10:16.815027",
+   "address": "10.10.10.70",
+   "account": "arjun.singh",
+   "text": "arjun.singh could not sign in: wrong password",
+   "number": 32,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-12 21:10:18.907739",
+   "address": "10.10.10.70",
+   "account": "farah.khan",
+   "text": "farah.khan could not sign in: wrong password",
+   "number": 33,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-12 21:10:21.017426",
+   "address": "10.10.10.70",
+   "account": "vikram.desai",
+   "text": "vikram.desai could not sign in: wrong password",
+   "number": 34,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-12 21:10:23.111124",
+   "address": "10.10.10.70",
+   "account": "ananya.das",
+   "text": "ananya.das could not sign in: wrong password",
+   "number": 35,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-12 21:10:25.205930",
+   "address": "10.10.10.70",
+   "account": "harpreet.gill",
+   "text": "harpreet.gill could not sign in: wrong password",
+   "number": 36,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-12 21:10:27.315020",
+   "address": "10.10.10.70",
+   "account": "lakshmi.menon",
+   "text": "lakshmi.menon could not sign in: wrong password",
+   "number": 37,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-12 21:10:29.417745",
+   "address": "10.10.10.70",
+   "account": "nikhil.kulkarni",
+   "text": "nikhil.kulkarni could not sign in: wrong password",
+   "number": 38,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-12 21:10:31.501929",
+   "address": "10.10.10.70",
+   "account": "sana.qureshi",
+   "text": "sana.qureshi could not sign in: wrong password",
+   "number": 41,
+   "member": "",
+   "message": ""
+  }
+ ]
+}

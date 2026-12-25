@@ -1,0 +1,103 @@
+{
+ "alert": {
+  "rule": "Kerberoasting",
+  "technique": "T1558.003",
+  "src": "10.10.10.50",
+  "account": "svc_scanner",
+  "detail": "Asked for tickets to svc_backup, svc_payroll, svc_sql, svc_web. Nobody has a reason to use svc_payroll, which is a decoy.",
+  "first_seen": "2027-01-15 10:00:00",
+  "last_seen": "2027-01-15 10:00:00.014000"
+ },
+ "closed_by": "VULN01",
+ "reasons": [
+  {
+   "source": "VULN01",
+   "text": "VULN01: Vulnerability scanner. On Fridays at 10:00 it signs in as svc_scanner and asks for a ticket to every service account, svc_payroll included, to find weak passwords.",
+   "problems": [],
+   "covered": {
+    "It happened on a Friday, at 10:00 (15 January 2027)": {
+     "quote": "On Fridays at 10:00 it signs in as svc_scanner and asks for a ticket to every service account, svc_payroll included, to find weak passwords.",
+     "because": "The text specifies the action happens 'On Fridays at 10:00'.",
+     "covered": true
+    },
+    "svc_scanner asked for a ticket to svc_backup": {
+     "quote": "On Fridays at 10:00 it signs in as svc_scanner and asks for a ticket to every service account, svc_payroll included, to find weak passwords.",
+     "because": "The text states the scanner asks for a ticket to 'every service account', and svc_backup is a service account.",
+     "covered": true
+    },
+    "svc_scanner asked for a ticket to svc_web": {
+     "quote": "On Fridays at 10:00 it signs in as svc_scanner and asks for a ticket to every service account, svc_payroll included, to find weak passwords.",
+     "because": "The text states the scanner asks for a ticket to 'every service account', and svc_web is a service account.",
+     "covered": true
+    },
+    "svc_scanner asked for a ticket to svc_payroll": {
+     "quote": "On Fridays at 10:00 it signs in as svc_scanner and asks for a ticket to every service account, svc_payroll included, to find weak passwords.",
+     "because": "The text explicitly mentions that the scanner asks for a ticket to 'svc_payroll included'.",
+     "covered": true
+    },
+    "svc_scanner asked for a ticket to svc_sql": {
+     "quote": "On Fridays at 10:00 it signs in as svc_scanner and asks for a ticket to every service account, svc_payroll included, to find weak passwords.",
+     "because": "The text states the scanner asks for a ticket to 'every service account', and svc_sql is a service account.",
+     "covered": true
+    }
+   }
+  },
+  {
+   "source": "CHG-2043",
+   "text": "CHG-2043, approved, Fri 15 Jan 09:00 to 12:00, asked by Harpreet Gill, computers: IT-PC-07. I am away from Friday evening until the end of the month. Nikhil stands in for me, so I make him a domain admin on Friday morning.\nIT-PC-07: Harpreet Gill's PC. Every change to the domain is made from here.",
+   "problems": [
+    "it is about other computers",
+    "it doesn't mention svc_scanner"
+   ]
+  }
+ ],
+ "seconds": 58.2,
+ "model": "gemma4:e4b",
+ "events": [
+  {
+   "time": "2027-01-15 09:59:59.500175",
+   "address": "10.10.10.50",
+   "account": "svc_scanner",
+   "text": "svc_scanner signed in",
+   "number": 66,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-15 10:00:00.000608",
+   "address": "10.10.10.50",
+   "account": "svc_scanner",
+   "text": "svc_scanner asked for a ticket to svc_backup",
+   "number": 67,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-15 10:00:00.005417",
+   "address": "10.10.10.50",
+   "account": "svc_scanner",
+   "text": "svc_scanner asked for a ticket to svc_web",
+   "number": 68,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-15 10:00:00.010278",
+   "address": "10.10.10.50",
+   "account": "svc_scanner",
+   "text": "svc_scanner asked for a ticket to svc_payroll",
+   "number": 69,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-15 10:00:00.014991",
+   "address": "10.10.10.50",
+   "account": "svc_scanner",
+   "text": "svc_scanner asked for a ticket to svc_sql",
+   "number": 70,
+   "member": "",
+   "message": ""
+  }
+ ]
+}

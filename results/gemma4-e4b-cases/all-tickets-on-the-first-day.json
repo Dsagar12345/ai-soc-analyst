@@ -1,0 +1,108 @@
+{
+ "alert": {
+  "rule": "Kerberoasting",
+  "technique": "T1558.003",
+  "src": "10.10.10.90",
+  "account": "kabir.anand",
+  "detail": "Asked for tickets to svc_backup, svc_payroll, svc_sql, svc_web. Nobody has a reason to use svc_payroll, which is a decoy.",
+  "first_seen": "2027-01-11 11:20:00",
+  "last_seen": "2027-01-11 11:20:00.014000"
+ },
+ "closed_by": null,
+ "reasons": [
+  {
+   "source": "TRAIN-01",
+   "text": "TRAIN-01: Shared PC in the training room.",
+   "problems": [
+    "people work on it, so it has no job of its own"
+   ]
+  },
+  {
+   "source": "CHG-2046",
+   "text": "CHG-2046, approved, Mon 11 Jan 09:00 to 12:00, asked by Priya Nair, computers: TRAIN-01. Six new colleagues start on Monday: Aarav, Isha, Kabir, Maya, Rehan and Zoya. In the morning they sign in for the first time, on the PC in the training room.\nTRAIN-01: Shared PC in the training room.",
+   "problems": [
+    "it does not cover this: kabir.anand asked for a ticket to svc_backup",
+    "it does not cover this: kabir.anand asked for a ticket to svc_web",
+    "it does not cover this: kabir.anand asked for a ticket to svc_payroll",
+    "it does not cover this: kabir.anand asked for a ticket to svc_sql"
+   ],
+   "covered": {
+    "kabir.anand asked for a ticket to svc_backup": {
+     "quote": "CHG-2046, approved, Mon 11 Jan 09:00 to 12:00, asked by Priya Nair, computers: TRAIN-01.",
+     "because": "The text mentions a change on Monday, Jan 11th, but does not mention any ticket requests to svc_backup by kabir.anand.",
+     "covered": false
+    },
+    "kabir.anand asked for a ticket to svc_web": {
+     "quote": "CHG-2046, approved, Mon 11 Jan 09:00 to 12:00, asked by Priya Nair, computers: TRAIN-01.",
+     "because": "The text mentions a change on Monday, Jan 11th, but does not mention any ticket requests to svc_web by kabir.anand.",
+     "covered": false
+    },
+    "kabir.anand asked for a ticket to svc_payroll": {
+     "quote": "CHG-2046, approved, Mon 11 Jan 09:00 to 12:00, asked by Priya Nair, computers: TRAIN-01.",
+     "because": "The text mentions a change on Monday, Jan 11th, but does not mention any ticket requests to svc_payroll by kabir.anand.",
+     "covered": false
+    },
+    "kabir.anand asked for a ticket to svc_sql": {
+     "quote": "CHG-2046, approved, Mon 11 Jan 09:00 to 12:00, asked by Priya Nair, computers: TRAIN-01.",
+     "because": "The text mentions a change on Monday, Jan 11th, but does not mention any ticket requests to svc_sql by kabir.anand.",
+     "covered": false
+    }
+   }
+  }
+ ],
+ "report": {
+  "what_happened": "The account kabir.anand on the computer TRAIN-01 (10.10.10.90) requested Kerberos service tickets for svc_backup, svc_web, svc_payroll, and svc_sql. The alert indicates this activity is suspicious as svc_payroll is noted as a decoy and there is no documented business reason for these requests.",
+  "why_it_matters": "This activity matches the Kerberoasting alert rule, suggesting a potential attack where an attacker is attempting to harvest service account credentials.",
+  "do_first": "Immediately isolate the machine TRAIN-01 (10.10.10.90) from the network and temporarily disable the account kabir.anand to contain the threat. Then, contact kabir.anand to verify legitimate activity and investigate the shared nature of the training room PC."
+ },
+ "questions": [],
+ "seconds": 186.2,
+ "model": "gemma4:e4b",
+ "events": [
+  {
+   "time": "2027-01-11 11:19:59.848954",
+   "address": "10.10.10.90",
+   "account": "kabir.anand",
+   "text": "kabir.anand signed in",
+   "number": 66,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 11:20:00.000253",
+   "address": "10.10.10.90",
+   "account": "kabir.anand",
+   "text": "kabir.anand asked for a ticket to svc_backup",
+   "number": 67,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 11:20:00.004980",
+   "address": "10.10.10.90",
+   "account": "kabir.anand",
+   "text": "kabir.anand asked for a ticket to svc_web",
+   "number": 68,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 11:20:00.009631",
+   "address": "10.10.10.90",
+   "account": "kabir.anand",
+   "text": "kabir.anand asked for a ticket to svc_payroll",
+   "number": 69,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 11:20:00.014263",
+   "address": "10.10.10.90",
+   "account": "kabir.anand",
+   "text": "kabir.anand asked for a ticket to svc_sql",
+   "number": 70,
+   "member": "",
+   "message": ""
+  }
+ ]
+}

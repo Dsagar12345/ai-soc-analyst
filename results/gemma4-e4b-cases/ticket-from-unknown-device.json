@@ -1,0 +1,60 @@
+{
+ "alert": {
+  "rule": "AS-REP roasting",
+  "technique": "T1558.004",
+  "src": "10.10.10.30",
+  "account": "old.scanner",
+  "detail": "Got a ticket for old.scanner without knowing the password. It can be used to guess the password offline.",
+  "first_seen": "2027-01-11 16:05:00",
+  "last_seen": "2027-01-11 16:05:00"
+ },
+ "closed_by": null,
+ "reasons": [
+  {
+   "source": "CHG-2046",
+   "text": "CHG-2046, approved, Mon 11 Jan 09:00 to 12:00, asked by Priya Nair, computers: TRAIN-01. Six new colleagues start on Monday: Aarav, Isha, Kabir, Maya, Rehan and Zoya. In the morning they sign in for the first time, on the PC in the training room.\nTRAIN-01: Shared PC in the training room.",
+   "problems": [
+    "it was planned for 09:00 to 12:00",
+    "it is about other computers",
+    "it doesn't mention old.scanner"
+   ]
+  }
+ ],
+ "report": {
+  "what_happened": "The account old.scanner received a sign-in ticket without a password check (AS-REP Roasting) from the address 10.10.10.30 at 16:05:00 on Monday, 2027-01-11. This technique can be used to guess the password offline.",
+  "why_it_matters": "This is a credential harvesting attempt.",
+  "do_first": "Immediately disable or force a password reset for the account old.scanner. Then, investigate the source IP addresses involved (10.10.10.30 and 10.10.10.55) to determine if they are authorized devices. Finally, review rohan.mehta's recent activity, as they signed in from 10.10.10.30 just before the alert."
+ },
+ "questions": [
+  [
+   "search_logs(16:04, 16:06, 10.10.10.30)",
+   "You have seen this answer already."
+  ],
+  [
+   "search_logs(16:04, 16:06, old.scanner)",
+   "#67 16:05:00 10.10.10.30: old.scanner got a sign-in ticket without a password check\n#71 16:05:29 10.10.10.55: old.scanner got a sign-in ticket without a password check\n#72 16:05:30 10.10.10.55: old.scanner asked for a ticket to DC01$"
+  ]
+ ],
+ "seconds": 133.9,
+ "model": "gemma4:e4b",
+ "events": [
+  {
+   "time": "2027-01-11 16:04:59.996336",
+   "address": "10.10.10.30",
+   "account": "rohan.mehta",
+   "text": "rohan.mehta signed in",
+   "number": 66,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 16:05:00.000710",
+   "address": "10.10.10.30",
+   "account": "old.scanner",
+   "text": "old.scanner got a sign-in ticket without a password check",
+   "number": 67,
+   "member": "",
+   "message": ""
+  }
+ ]
+}

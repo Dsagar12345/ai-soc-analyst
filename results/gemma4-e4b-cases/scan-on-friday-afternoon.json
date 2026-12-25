@@ -1,0 +1,112 @@
+{
+ "alert": {
+  "rule": "Kerberoasting",
+  "technique": "T1558.003",
+  "src": "10.10.10.50",
+  "account": "svc_scanner",
+  "detail": "Asked for tickets to svc_backup, svc_payroll, svc_sql, svc_web. Nobody has a reason to use svc_payroll, which is a decoy.",
+  "first_seen": "2027-01-15 15:00:00",
+  "last_seen": "2027-01-15 15:00:00.014000"
+ },
+ "closed_by": null,
+ "reasons": [
+  {
+   "source": "VULN01",
+   "text": "VULN01: Vulnerability scanner. On Fridays at 10:00 it signs in as svc_scanner and asks for a ticket to every service account, svc_payroll included, to find weak passwords.",
+   "problems": [
+    "it does not cover this: It happened on a Friday, at 15:00 (15 January 2027)"
+   ],
+   "covered": {
+    "It happened on a Friday, at 15:00 (15 January 2027)": {
+     "quote": "On Fridays at 10:00",
+     "because": "The text specifies the time as 10:00, while the event occurred at 15:00. Therefore, the text does not cover this.",
+     "covered": false
+    },
+    "svc_scanner asked for a ticket to svc_backup": {
+     "quote": "it signs in as svc_scanner and asks for a ticket to every service account, svc_payroll included",
+     "because": "The text states svc_scanner asks for a ticket to *every* service account, which would include svc_backup. Therefore, the text covers this.",
+     "covered": true
+    },
+    "svc_scanner asked for a ticket to svc_web": {
+     "quote": "it signs in as svc_scanner and asks for a ticket to every service account, svc_payroll included",
+     "because": "The text states svc_scanner asks for a ticket to *every* service account, which would include svc_web. Therefore, the text covers this.",
+     "covered": true
+    },
+    "svc_scanner asked for a ticket to svc_payroll": {
+     "quote": "it signs in as svc_scanner and asks for a ticket to every service account, svc_payroll included",
+     "because": "The text explicitly mentions svc_payroll as one of the accounts it asks for a ticket to. Therefore, the text covers this.",
+     "covered": true
+    },
+    "svc_scanner asked for a ticket to svc_sql": {
+     "quote": "it signs in as svc_scanner and asks for a ticket to every service account, svc_payroll included",
+     "because": "The text states svc_scanner asks for a ticket to *every* service account, which would include svc_sql. Therefore, the text covers this.",
+     "covered": true
+    }
+   }
+  },
+  {
+   "source": "CHG-2043",
+   "text": "CHG-2043, approved, Fri 15 Jan 09:00 to 12:00, asked by Harpreet Gill, computers: IT-PC-07. I am away from Friday evening until the end of the month. Nikhil stands in for me, so I make him a domain admin on Friday morning.\nIT-PC-07: Harpreet Gill's PC. Every change to the domain is made from here.",
+   "problems": [
+    "it was planned for 09:00 to 12:00",
+    "it is about other computers",
+    "it doesn't mention svc_scanner"
+   ]
+  }
+ ],
+ "report": {
+  "what_happened": "The account svc_scanner on computer 10.10.10.50 requested Kerberos tickets for the service accounts svc_backup, svc_web, svc_payroll, and svc_sql. This activity occurred at 15:00:00 on Friday, 2027-01-15.",
+  "why_it_matters": "The company documentation states that the vulnerability scanner VULN01 (10.10.10.50) is scheduled to run at 10:00 AM on Fridays to check for weak passwords, which includes requesting tickets to these service accounts. The alert occurred at 15:00, outside of the documented schedule.",
+  "do_first": "The immediate priority is to determine if this activity was an anomaly or a continuation of the scheduled scan. First, check the logs for any further activity by 10.10.10.50 or svc_scanner after 15:00:00. Second, check the logs for any unusual access to the target service accounts (svc_backup, svc_web, svc_sql) around 15:00:00."
+ },
+ "questions": [],
+ "seconds": 165.9,
+ "model": "gemma4:e4b",
+ "events": [
+  {
+   "time": "2027-01-15 14:59:59.500175",
+   "address": "10.10.10.50",
+   "account": "svc_scanner",
+   "text": "svc_scanner signed in",
+   "number": 66,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-15 15:00:00.000608",
+   "address": "10.10.10.50",
+   "account": "svc_scanner",
+   "text": "svc_scanner asked for a ticket to svc_backup",
+   "number": 67,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-15 15:00:00.005417",
+   "address": "10.10.10.50",
+   "account": "svc_scanner",
+   "text": "svc_scanner asked for a ticket to svc_web",
+   "number": 68,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-15 15:00:00.010278",
+   "address": "10.10.10.50",
+   "account": "svc_scanner",
+   "text": "svc_scanner asked for a ticket to svc_payroll",
+   "number": 69,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-15 15:00:00.014991",
+   "address": "10.10.10.50",
+   "account": "svc_scanner",
+   "text": "svc_scanner asked for a ticket to svc_sql",
+   "number": 70,
+   "member": "",
+   "message": ""
+  }
+ ]
+}

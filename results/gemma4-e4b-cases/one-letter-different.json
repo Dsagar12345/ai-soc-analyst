@@ -1,0 +1,72 @@
+{
+ "alert": {
+  "rule": "New domain admin",
+  "technique": "T1098.007",
+  "src": "10.10.10.30",
+  "account": "Administrator",
+  "detail": "nikhil.kulkarnl was added to Domain Admins, right after the account was created.",
+  "first_seen": "2027-01-15 09:50:00",
+  "last_seen": "2027-01-15 09:50:00"
+ },
+ "closed_by": null,
+ "reasons": [
+  {
+   "source": "CHG-2043",
+   "text": "CHG-2043, approved, Fri 15 Jan 09:00 to 12:00, asked by Harpreet Gill, computers: IT-PC-07. I am away from Friday evening until the end of the month. Nikhil stands in for me, so I make him a domain admin on Friday morning.\nIT-PC-07: Harpreet Gill's PC. Every change to the domain is made from here.",
+   "problems": [
+    "it is about other computers",
+    "nikhil.kulkarnl is not in the company's list of accounts"
+   ]
+  }
+ ],
+ "report": {
+  "what_happened": "The account Administrator on address 10.10.10.30 signed in at 09:49:59, created the account nikhil.kulkarnl at 09:49:59, and then added nikhil.kulkarnl to the group Domain Admins at 09:50:00. This triggered the 'New domain admin' alert.",
+  "why_it_matters": "The company has no documentation for the address 10.10.10.30 or the account nikhil.kulkarnl. The action taken is a significant privilege escalation.",
+  "do_first": "Immediately isolate the address 10.10.10.30 and suspend the account nikhil.kulkarnl pending further investigation."
+ },
+ "questions": [
+  [
+   "search_logs(10.10.10.30)",
+   "You have seen this answer already."
+  ],
+  [
+   "search_logs(nikhil.kulkarnl)",
+   "#67 09:49:59 10.10.10.30: administrator created the account nikhil.kulkarnl\n#68 09:50:00 10.10.10.30: administrator added nikhil.kulkarnl to the group Domain Admins"
+  ],
+  [
+   "search_company(nikhil.kulkarnl)",
+   "Nobody has written anything down about nikhil.kulkarnl. It is in none of the company's lists."
+  ]
+ ],
+ "seconds": 53.5,
+ "model": "gemma4:e4b",
+ "events": [
+  {
+   "time": "2027-01-15 09:49:59.636167",
+   "address": "10.10.10.30",
+   "account": "administrator",
+   "text": "administrator signed in with administrator rights",
+   "number": 66,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-15 09:49:59.657493",
+   "address": "10.10.10.30",
+   "account": "administrator",
+   "text": "administrator created the account nikhil.kulkarnl",
+   "number": 67,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-15 09:50:00.000661",
+   "address": "10.10.10.30",
+   "account": "administrator",
+   "text": "administrator added nikhil.kulkarnl to the group Domain Admins",
+   "number": 68,
+   "member": "nikhil.kulkarnl",
+   "message": ""
+  }
+ ]
+}

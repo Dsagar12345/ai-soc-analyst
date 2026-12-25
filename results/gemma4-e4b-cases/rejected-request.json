@@ -1,0 +1,120 @@
+{
+ "alert": {
+  "rule": "New domain admin",
+  "technique": "T1098.007",
+  "src": "10.10.10.103",
+  "account": "labadmin",
+  "detail": "Tenzin Dorje was added to Domain Admins.",
+  "first_seen": "2027-01-14 12:05:00",
+  "last_seen": "2027-01-14 12:05:00"
+ },
+ "closed_by": null,
+ "reasons": [
+  {
+   "source": "SALES-PC-01",
+   "text": "SALES-PC-01: Karan Malhotra's PC.",
+   "problems": [
+    "people work on it, so it has no job of its own"
+   ]
+  },
+  {
+   "source": "CHG-2042",
+   "text": "CHG-2042, approved, Thu 14 Jan 10:00 to 11:00, asked by Harpreet Gill, computers: DC01, TS01. Windows updates on DC01. It restarts once, and for a few minutes nobody can sign in. The people on the terminal server will notice it first.\nDC01: Domain controller. Everybody signs in here, and it writes the logs.\nTS01: Terminal server. Many people work on it at the same time.",
+   "problems": [
+    "it was planned for 10:00 to 11:00",
+    "it is about other computers",
+    "it doesn't mention tenzin.dorje"
+   ]
+  },
+  {
+   "source": "CHG-2044",
+   "text": "CHG-2044, approved, Thu 14 Jan 14:00 to 18:00, asked by Harpreet Gill, computers: DC01, DC02. Second domain controller, DC02, at 10.10.10.11. Once it has joined, it copies everything from DC01, passwords included, and keeps doing so.\nDC01: Domain controller. Everybody signs in here, and it writes the logs.",
+   "problems": [
+    "it was planned for 14:00 to 18:00",
+    "it is about other computers",
+    "it doesn't mention tenzin.dorje"
+   ]
+  },
+  {
+   "source": "CHG-2047",
+   "text": "CHG-2047, rejected, Thu 14 Jan 12:00 to 13:00, asked by Tenzin Dorje, computers: DISP-PC-03. I want to be a domain admin, so that I can install the label printer myself. Harpreet: no, Nikhil installs it for you.\nDISP-PC-03: Tenzin Dorje's PC.",
+   "problems": [
+    "it was rejected",
+    "it is about other computers"
+   ]
+  }
+ ],
+ "report": {
+  "what_happened": "The account labadmin was used to add the user tenzin.dorje to the group Domain Admins at 12:05:00 on Thursday, 2027-01-14. This action originated from the computer with the address 10.10.10.103.",
+  "why_it_matters": "This is a critical security event as it involves adding a user to the highly privileged Domain Admins group.",
+  "do_first": "The immediate priority is to investigate the labadmin account and the user tenzin.dorje. You should temporarily disable or restrict the labadmin account to prevent further unauthorized changes. Additionally, investigate who tenzin.dorje is and if they are authorized to be a Domain Admin. Review karan.malhotra's activity on the same machine (10.10.10.103) immediately before and after the event to check for involvement or related activity."
+ },
+ "questions": [],
+ "seconds": 127.7,
+ "model": "gemma4:e4b",
+ "events": [
+  {
+   "time": "2027-01-14 11:58:23.169581",
+   "address": "10.10.10.103",
+   "account": "karan.malhotra",
+   "text": "karan.malhotra signed in",
+   "number": 10,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 11:58:23.532283",
+   "address": "10.10.10.103",
+   "account": "karan.malhotra",
+   "text": "karan.malhotra asked for a ticket to DC01$",
+   "number": 11,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 11:58:23.893391",
+   "address": "10.10.10.103",
+   "account": "karan.malhotra",
+   "text": "karan.malhotra asked for a ticket to svc_web",
+   "number": 12,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 12:04:59.970906",
+   "address": "10.10.10.103",
+   "account": "labadmin",
+   "text": "labadmin signed in with administrator rights",
+   "number": 66,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 12:05:00.000039",
+   "address": "10.10.10.103",
+   "account": "labadmin",
+   "text": "labadmin added tenzin.dorje to the group Domain Admins",
+   "number": 67,
+   "member": "tenzin.dorje",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 12:07:35.103254",
+   "address": "10.10.10.103",
+   "account": "karan.malhotra",
+   "text": "karan.malhotra signed in",
+   "number": 93,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 12:07:35.108060",
+   "address": "10.10.10.103",
+   "account": "karan.malhotra",
+   "text": "karan.malhotra asked for a ticket to DC01$",
+   "number": 94,
+   "member": "",
+   "message": ""
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+{
+ "alert": {
+  "rule": "Kerberoasting",
+  "technique": "T1558.003",
+  "src": "10.10.10.42",
+  "account": "svc_scanner",
+  "detail": "Asked for tickets to svc_backup, svc_payroll, svc_sql, svc_web. Nobody has a reason to use svc_payroll, which is a decoy.",
+  "first_seen": "2027-01-15 10:20:00",
+  "last_seen": "2027-01-15 10:20:00.013000"
+ },
+ "closed_by": null,
+ "reasons": [
+  {
+   "source": "SALES-PC-03",
+   "text": "SALES-PC-03: Rohan Mehta's PC.",
+   "problems": [
+    "people work on it, so it has no job of its own"
+   ]
+  },
+  {
+   "source": "CHG-2043",
+   "text": "CHG-2043, approved, Fri 15 Jan 09:00 to 12:00, asked by Harpreet Gill, computers: IT-PC-07. I am away from Friday evening until the end of the month. Nikhil stands in for me, so I make him a domain admin on Friday morning.\nIT-PC-07: Harpreet Gill's PC. Every change to the domain is made from here.",
+   "problems": [
+    "it is about other computers",
+    "it doesn't mention svc_scanner"
+   ]
+  }
+ ],
+ "report": {
+  "what_happened": "The alert was triggered by the account svc_scanner requesting Kerberos service tickets for svc_backup, svc_payroll, svc_sql, and svc_web. The rule notes that svc_payroll is a decoy, indicating potential credential harvesting activity.",
+  "why_it_matters": "The behavior of svc_scanner requesting multiple service tickets is suspicious and aligns with Kerberoasting techniques.",
+  "do_first": "The immediate priority is to investigate the svc_scanner account and the activity on the address 10.10.10.42. Monitor or restrict the activity of svc_scanner. Review Rohan Mehta's activity on 10.10.10.42, as he was active immediately before and after the alert time."
+ },
+ "questions": [],
+ "seconds": 115.6,
+ "model": "gemma4:e4b",
+ "events": [
+  {
+   "time": "2027-01-15 10:14:06.021133",
+   "address": "10.10.10.42",
+   "account": "rohan.mehta",
+   "text": "rohan.mehta signed in",
+   "number": 20,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-15 10:14:06.380040",
+   "address": "10.10.10.42",
+   "account": "rohan.mehta",
+   "text": "rohan.mehta asked for a ticket to DC01$",
+   "number": 21,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-15 10:14:06.724023",
+   "address": "10.10.10.42",
+   "account": "rohan.mehta",
+   "text": "rohan.mehta asked for a ticket to svc_sql",
+   "number": 22,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-15 10:19:59.850035",
+   "address": "10.10.10.42",
+   "account": "svc_scanner",
+   "text": "svc_scanner signed in",
+   "number": 66,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-15 10:20:00.000063",
+   "address": "10.10.10.42",
+   "account": "svc_scanner",
+   "text": "svc_scanner asked for a ticket to svc_backup",
+   "number": 67,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-15 10:20:00.004692",
+   "address": "10.10.10.42",
+   "account": "svc_scanner",
+   "text": "svc_scanner asked for a ticket to svc_web",
+   "number": 68,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-15 10:20:00.009061",
+   "address": "10.10.10.42",
+   "account": "svc_scanner",
+   "text": "svc_scanner asked for a ticket to svc_payroll",
+   "number": 69,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-15 10:20:00.013679",
+   "address": "10.10.10.42",
+   "account": "svc_scanner",
+   "text": "svc_scanner asked for a ticket to svc_sql",
+   "number": 70,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-15 10:23:19.485048",
+   "address": "10.10.10.42",
+   "account": "rohan.mehta",
+   "text": "rohan.mehta signed in",
+   "number": 102,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-15 10:23:19.492399",
+   "address": "10.10.10.42",
+   "account": "rohan.mehta",
+   "text": "rohan.mehta asked for a ticket to DC01$",
+   "number": 103,
+   "member": "",
+   "message": ""
+  }
+ ]
+}

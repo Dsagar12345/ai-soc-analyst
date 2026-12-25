@@ -1,0 +1,60 @@
+{
+ "alert": {
+  "rule": "New domain admin",
+  "technique": "T1098.007",
+  "src": "10.10.10.30",
+  "account": "Administrator",
+  "detail": "it.helpdesk2 was added to Domain Admins, right after the account was created.",
+  "first_seen": "2027-01-15 18:30:00",
+  "last_seen": "2027-01-15 18:30:00"
+ },
+ "closed_by": null,
+ "reasons": [
+  {
+   "source": "CHG-2043",
+   "text": "CHG-2043, approved, Fri 15 Jan 09:00 to 12:00, asked by Harpreet Gill, computers: IT-PC-07. I am away from Friday evening until the end of the month. Nikhil stands in for me, so I make him a domain admin on Friday morning.\nIT-PC-07: Harpreet Gill's PC. Every change to the domain is made from here.",
+   "problems": [
+    "it was planned for 09:00 to 12:00",
+    "it is about other computers",
+    "it.helpdesk2 is not in the company's list of accounts"
+   ]
+  }
+ ],
+ "report": {
+  "what_happened": "The account Administrator, originating from address 10.10.10.30, created a new account named it.helpdesk2 and subsequently added it to the Domain Admins group.",
+  "why_it_matters": "This activity constitutes a creation of a new, highly privileged account (Domain Admin) without prior documentation or planned change, which is suspicious.",
+  "do_first": "The immediate action required is to disable or reset the password for the newly created account, it.helpdesk2, to prevent unauthorized use. Further investigation into the Administrator account's activity is also necessary."
+ },
+ "questions": [],
+ "seconds": 76.0,
+ "model": "gemma4:e4b",
+ "events": [
+  {
+   "time": "2027-01-15 18:29:59.678914",
+   "address": "10.10.10.30",
+   "account": "administrator",
+   "text": "administrator signed in with administrator rights",
+   "number": 66,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-15 18:29:59.711114",
+   "address": "10.10.10.30",
+   "account": "administrator",
+   "text": "administrator created the account it.helpdesk2",
+   "number": 67,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-15 18:30:00.000966",
+   "address": "10.10.10.30",
+   "account": "administrator",
+   "text": "administrator added it.helpdesk2 to the group Domain Admins",
+   "number": 68,
+   "member": "it.helpdesk2",
+   "message": ""
+  }
+ ]
+}

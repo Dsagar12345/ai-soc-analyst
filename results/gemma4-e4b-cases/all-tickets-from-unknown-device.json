@@ -1,0 +1,86 @@
+{
+ "alert": {
+  "rule": "Kerberoasting",
+  "technique": "T1558.003",
+  "src": "10.10.10.30",
+  "account": "rohan.mehta",
+  "detail": "Asked for tickets to svc_backup, svc_payroll, svc_sql, svc_web. Nobody has a reason to use svc_payroll, which is a decoy.",
+  "first_seen": "2027-01-15 10:05:00",
+  "last_seen": "2027-01-15 10:05:00.014000"
+ },
+ "closed_by": null,
+ "reasons": [
+  {
+   "source": "CHG-2043",
+   "text": "CHG-2043, approved, Fri 15 Jan 09:00 to 12:00, asked by Harpreet Gill, computers: IT-PC-07. I am away from Friday evening until the end of the month. Nikhil stands in for me, so I make him a domain admin on Friday morning.\nIT-PC-07: Harpreet Gill's PC. Every change to the domain is made from here.",
+   "problems": [
+    "it is about other computers",
+    "it doesn't mention rohan.mehta"
+   ]
+  }
+ ],
+ "report": {
+  "what_happened": "A Kerberoasting alert was triggered. The account rohan.mehta, originating from address 10.10.10.30, requested service tickets for svc_backup, svc_web, svc_payroll, and svc_sql. The company's rule notes that svc_payroll is a decoy.",
+  "why_it_matters": "The activity is unexplained by company documentation, suggesting a potential attack.",
+  "do_first": "The person taking over should immediately disable or force a password reset for rohan.mehta to prevent further credential harvesting. They should also investigate the legitimacy of the machine 10.10.10.30 and review logs outside the immediate timeframe for any other suspicious activity from this account or address."
+ },
+ "questions": [
+  [
+   "search_logs(10:04, 10:06, rohan.mehta)",
+   "You have seen this answer already."
+  ],
+  [
+   "search_logs(10:04, 10:06, 10.10.10.30)",
+   "You have seen this answer already."
+  ]
+ ],
+ "seconds": 127.8,
+ "model": "gemma4:e4b",
+ "events": [
+  {
+   "time": "2027-01-15 10:04:59.856591",
+   "address": "10.10.10.30",
+   "account": "rohan.mehta",
+   "text": "rohan.mehta signed in",
+   "number": 66,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-15 10:05:00.000088",
+   "address": "10.10.10.30",
+   "account": "rohan.mehta",
+   "text": "rohan.mehta asked for a ticket to svc_backup",
+   "number": 67,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-15 10:05:00.004821",
+   "address": "10.10.10.30",
+   "account": "rohan.mehta",
+   "text": "rohan.mehta asked for a ticket to svc_web",
+   "number": 68,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-15 10:05:00.009489",
+   "address": "10.10.10.30",
+   "account": "rohan.mehta",
+   "text": "rohan.mehta asked for a ticket to svc_payroll",
+   "number": 69,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-15 10:05:00.014073",
+   "address": "10.10.10.30",
+   "account": "rohan.mehta",
+   "text": "rohan.mehta asked for a ticket to svc_sql",
+   "number": 70,
+   "member": "",
+   "message": ""
+  }
+ ]
+}

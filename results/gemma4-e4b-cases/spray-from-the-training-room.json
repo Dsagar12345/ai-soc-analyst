@@ -1,0 +1,210 @@
+{
+ "alert": {
+  "rule": "Password spraying",
+  "technique": "T1110.003",
+  "src": "10.10.10.90",
+  "account": "kabir.anand",
+  "detail": "Failed to sign in to 18 accounts. Signed in as kabir.anand.",
+  "first_seen": "2027-01-11 10:40:00",
+  "last_seen": "2027-01-11 10:40:36.392000"
+ },
+ "closed_by": null,
+ "reasons": [
+  {
+   "source": "TRAIN-01",
+   "text": "TRAIN-01: Shared PC in the training room.",
+   "problems": [
+    "people work on it, so it has no job of its own",
+    "18 of the 18 accounts that failed never got in"
+   ]
+  },
+  {
+   "source": "CHG-2046",
+   "text": "CHG-2046, approved, Mon 11 Jan 09:00 to 12:00, asked by Priya Nair, computers: TRAIN-01. Six new colleagues start on Monday: Aarav, Isha, Kabir, Maya, Rehan and Zoya. In the morning they sign in for the first time, on the PC in the training room.\nTRAIN-01: Shared PC in the training room.",
+   "problems": [
+    "18 of the 18 accounts that failed never got in"
+   ]
+  }
+ ],
+ "report": {
+  "what_happened": "A Password Spraying alert was triggered from address 10.10.10.90 between 10:40:00 and 10:40:36. The activity involved 18 accounts failing to sign in with what appears to be the same incorrect password. The logs show that the account kabir.anand successfully signed in at 10:40:00.",
+  "why_it_matters": "The source address 10.10.10.90 corresponds to computer TRAIN-01, a shared PC in the training room. The failed logins suggest an attempted brute-force or credential stuffing attack.",
+  "do_first": "The immediate priority is to investigate the source of the activity on 10.10.10.90 (TRAIN-01). This involves determining who was using the machine at 10:40 AM on Monday, 2027-01-11, and verifying the legitimacy of the successful login by kabir.anand."
+ },
+ "questions": [],
+ "seconds": 120.3,
+ "model": "gemma4:e4b",
+ "events": [
+  {
+   "time": "2027-01-11 10:40:00.000452",
+   "address": "10.10.10.90",
+   "account": "kabir.anand",
+   "text": "kabir.anand signed in",
+   "number": 66,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 10:40:00.693043",
+   "address": "10.10.10.90",
+   "account": "asha.verma",
+   "text": "asha.verma could not sign in: wrong password",
+   "number": 67,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 10:40:02.799898",
+   "address": "10.10.10.90",
+   "account": "rohan.mehta",
+   "text": "rohan.mehta could not sign in: wrong password",
+   "number": 68,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 10:40:04.892267",
+   "address": "10.10.10.90",
+   "account": "priya.nair",
+   "text": "priya.nair could not sign in: wrong password",
+   "number": 69,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 10:40:07.002099",
+   "address": "10.10.10.90",
+   "account": "karan.malhotra",
+   "text": "karan.malhotra could not sign in: wrong password",
+   "number": 70,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 10:40:09.096336",
+   "address": "10.10.10.90",
+   "account": "neha.joshi",
+   "text": "neha.joshi could not sign in: wrong password",
+   "number": 71,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 10:40:11.198893",
+   "address": "10.10.10.90",
+   "account": "imran.sheikh",
+   "text": "imran.sheikh could not sign in: wrong password",
+   "number": 72,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 10:40:13.298214",
+   "address": "10.10.10.90",
+   "account": "divya.rao",
+   "text": "divya.rao could not sign in: wrong password",
+   "number": 73,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 10:40:15.392158",
+   "address": "10.10.10.90",
+   "account": "suresh.iyer",
+   "text": "suresh.iyer could not sign in: wrong password",
+   "number": 74,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 10:40:17.505067",
+   "address": "10.10.10.90",
+   "account": "meera.pillai",
+   "text": "meera.pillai could not sign in: wrong password",
+   "number": 75,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 10:40:19.596789",
+   "address": "10.10.10.90",
+   "account": "arjun.singh",
+   "text": "arjun.singh could not sign in: wrong password",
+   "number": 76,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 10:40:21.706406",
+   "address": "10.10.10.90",
+   "account": "farah.khan",
+   "text": "farah.khan could not sign in: wrong password",
+   "number": 80,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 10:40:23.800161",
+   "address": "10.10.10.90",
+   "account": "vikram.desai",
+   "text": "vikram.desai could not sign in: wrong password",
+   "number": 81,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 10:40:25.892849",
+   "address": "10.10.10.90",
+   "account": "ananya.das",
+   "text": "ananya.das could not sign in: wrong password",
+   "number": 82,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 10:40:28.000926",
+   "address": "10.10.10.90",
+   "account": "harpreet.gill",
+   "text": "harpreet.gill could not sign in: wrong password",
+   "number": 84,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 10:40:30.095907",
+   "address": "10.10.10.90",
+   "account": "lakshmi.menon",
+   "text": "lakshmi.menon could not sign in: wrong password",
+   "number": 87,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 10:40:32.190711",
+   "address": "10.10.10.90",
+   "account": "nikhil.kulkarni",
+   "text": "nikhil.kulkarni could not sign in: wrong password",
+   "number": 88,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 10:40:34.298985",
+   "address": "10.10.10.90",
+   "account": "sana.qureshi",
+   "text": "sana.qureshi could not sign in: wrong password",
+   "number": 89,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 10:40:36.392976",
+   "address": "10.10.10.90",
+   "account": "tenzin.dorje",
+   "text": "tenzin.dorje could not sign in: wrong password",
+   "number": 90,
+   "member": "",
+   "message": ""
+  }
+ ]
+}

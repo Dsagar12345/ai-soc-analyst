@@ -1,0 +1,111 @@
+{
+ "alert": {
+  "rule": "Kerberoasting",
+  "technique": "T1558.003",
+  "src": "10.10.10.52",
+  "account": "svc_report",
+  "detail": "Asked for tickets to svc_backup, svc_payroll, svc_sql, svc_web. Nobody has a reason to use svc_payroll, which is a decoy.",
+  "first_seen": "2027-01-11 11:00:00",
+  "last_seen": "2027-01-11 11:00:00.016000"
+ },
+ "closed_by": null,
+ "reasons": [
+  {
+   "source": "REP01",
+   "text": "REP01: Makes the weekly sales report on Mondays at 11:00. svc_report collects the numbers from svc_sql, svc_web and svc_backup.",
+   "problems": [
+    "it does not cover this: svc_report asked for a ticket to svc_payroll"
+   ],
+   "covered": {
+    "It happened on a Monday, at 11:00 (11 January 2027)": {
+     "quote": "REP01: Makes the weekly sales report on Mondays at 11:00.",
+     "because": "The text states the report is made on Mondays at 11:00, which matches the event time.",
+     "covered": true
+    },
+    "svc_report asked for a ticket to svc_backup": {
+     "quote": "svc_report collects the numbers from svc_sql, svc_web and svc_backup.",
+     "because": "The text states svc_report collects numbers from svc_backup, which implies it interacts with it, consistent with asking for a ticket.",
+     "covered": true
+    },
+    "svc_report asked for a ticket to svc_web": {
+     "quote": "svc_report collects the numbers from svc_sql, svc_web and svc_backup.",
+     "because": "The text states svc_report collects numbers from svc_web, which implies it interacts with it, consistent with asking for a ticket.",
+     "covered": true
+    },
+    "svc_report asked for a ticket to svc_payroll": {
+     "quote": "REP01: Makes the weekly sales report on Mondays at 11:00. svc_report collects the numbers from svc_sql, svc_web and svc_backup.",
+     "because": "The text does not mention any interaction between svc_report and svc_payroll.",
+     "covered": false
+    },
+    "svc_report asked for a ticket to svc_sql": {
+     "quote": "svc_report collects the numbers from svc_sql, svc_web and svc_backup.",
+     "because": "The text states svc_report collects numbers from svc_sql, which implies it interacts with it, consistent with asking for a ticket.",
+     "covered": true
+    }
+   }
+  },
+  {
+   "source": "CHG-2046",
+   "text": "CHG-2046, approved, Mon 11 Jan 09:00 to 12:00, asked by Priya Nair, computers: TRAIN-01. Six new colleagues start on Monday: Aarav, Isha, Kabir, Maya, Rehan and Zoya. In the morning they sign in for the first time, on the PC in the training room.\nTRAIN-01: Shared PC in the training room.",
+   "problems": [
+    "it is about other computers",
+    "it doesn't mention svc_report"
+   ]
+  }
+ ],
+ "report": {
+  "what_happened": "The account svc_report on computer REP01 (10.10.10.52) requested Kerberos service tickets for four services: svc_backup, svc_web, svc_payroll, and svc_sql at 11:00:00 on Monday, 2027-01-11. The alert was triggered because the request for svc_payroll is suspicious, as company documentation indicates no business reason for svc_report to interact with it.",
+  "why_it_matters": "The company documentation states that svc_report collects numbers from svc_sql, svc_web, and svc_backup, but the request for svc_payroll is undocumented and flagged as a decoy.",
+  "do_first": "The immediate priority is to verify with system owners if svc_report legitimately requires access to svc_payroll. If this access is not required, the activity is highly suspicious. Next, check logs for any activity from svc_report or 10.10.10.52 after 11:00:00 to check for further lateral movement. If suspicious, isolate REP01 immediately."
+ },
+ "questions": [],
+ "seconds": 202.5,
+ "model": "gemma4:e4b",
+ "events": [
+  {
+   "time": "2027-01-11 10:59:59.848514",
+   "address": "10.10.10.52",
+   "account": "svc_report",
+   "text": "svc_report signed in",
+   "number": 66,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 11:00:00.000623",
+   "address": "10.10.10.52",
+   "account": "svc_report",
+   "text": "svc_report asked for a ticket to svc_backup",
+   "number": 67,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 11:00:00.006080",
+   "address": "10.10.10.52",
+   "account": "svc_report",
+   "text": "svc_report asked for a ticket to svc_web",
+   "number": 68,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 11:00:00.011880",
+   "address": "10.10.10.52",
+   "account": "svc_report",
+   "text": "svc_report asked for a ticket to svc_payroll",
+   "number": 69,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 11:00:00.016881",
+   "address": "10.10.10.52",
+   "account": "svc_report",
+   "text": "svc_report asked for a ticket to svc_sql",
+   "number": 70,
+   "member": "",
+   "message": ""
+  }
+ ]
+}

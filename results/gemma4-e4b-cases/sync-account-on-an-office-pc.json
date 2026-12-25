@@ -1,0 +1,85 @@
+{
+ "alert": {
+  "rule": "DCSync",
+  "technique": "T1003.006",
+  "src": "10.10.10.105",
+  "account": "svc_dirsync",
+  "detail": "Copied passwords from the domain, but this account is not a domain controller.",
+  "first_seen": "2027-01-13 16:40:00",
+  "last_seen": "2027-01-13 16:40:00"
+ },
+ "closed_by": null,
+ "reasons": [
+  {
+   "source": "DISP-PC-01",
+   "text": "DISP-PC-01: Imran Sheikh's PC.",
+   "problems": [
+    "people work on it, so it has no job of its own"
+   ]
+  },
+  {
+   "source": "CHG-2041",
+   "text": "CHG-2041, approved, Wed 13 Jan 08:00 to 12:00, asked by Harpreet Gill, computers: DC01, VPN01. New passwords for everybody. The old ones stop working on Wednesday morning, so expect people to type the old one once or twice before they remember, most of all those at home.\nDC01: Domain controller. Everybody signs in here, and it writes the logs.\nVPN01: VPN. Everybody who works from home comes in through this address.",
+   "problems": [
+    "it was planned for 08:00 to 12:00",
+    "it is about other computers",
+    "it doesn't mention svc_dirsync"
+   ]
+  }
+ ],
+ "report": {
+  "what_happened": "The alert was triggered by the account svc_dirsync performing a DCSync operation (copied passwords from the domain) from the computer 10.10.10.105 at 16:40:00 on Wednesday, 2027-01-13. The company documentation notes that this account is not a domain controller.",
+  "why_it_matters": "The action is highly suspicious as it involves copying domain passwords from a non-domain controller machine.",
+  "do_first": "Immediately isolate the computer 10.10.10.105 from the network. Then, investigate how the svc_dirsync account gained access to this workstation. Finally, review the activity of imran.sheikh, who was logged into 10.10.10.105 just prior to the alert."
+ },
+ "questions": [
+  [
+   "search_logs(16:30, 16:50, 10.10.10.105)",
+   "You have seen this answer already."
+  ],
+  [
+   "search_logs(16:30, 16:50, svc_dirsync)",
+   "#23 16:34:09 10.10.10.60: svc_dirsync signed in\n#24 16:34:09 10.10.10.60: svc_dirsync copied passwords from the domain\n#51 16:38:10 10.10.10.60: svc_dirsync signed in\n#52 16:38:10 10.10.10.60: svc_dirsync copied passwords from the domain\n#66 16:39:59 10.10.10.105: svc_dirsync signed in\n#67 16:40:00 10.10.10.105: svc_dirsync copied passwords from the domain\n#89 16:42:09 10.10.10.60: svc_dirsync signed in\n#90 16:42:10 10.10.10.60: svc_dirsync copied passwords from the domain"
+  ]
+ ],
+ "seconds": 140.1,
+ "model": "gemma4:e4b",
+ "events": [
+  {
+   "time": "2027-01-13 16:38:05.738478",
+   "address": "10.10.10.105",
+   "account": "imran.sheikh",
+   "text": "imran.sheikh signed in",
+   "number": 47,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-13 16:38:06.216162",
+   "address": "10.10.10.105",
+   "account": "imran.sheikh",
+   "text": "imran.sheikh asked for a ticket to DC01$",
+   "number": 48,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-13 16:39:59.949694",
+   "address": "10.10.10.105",
+   "account": "svc_dirsync",
+   "text": "svc_dirsync signed in",
+   "number": 66,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-13 16:40:00.000859",
+   "address": "10.10.10.105",
+   "account": "svc_dirsync",
+   "text": "svc_dirsync copied passwords from the domain",
+   "number": 67,
+   "member": "",
+   "message": ""
+  }
+ ]
+}

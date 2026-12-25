@@ -1,0 +1,203 @@
+{
+ "alert": {
+  "rule": "Password spraying",
+  "technique": "T1110.003",
+  "src": "10.10.10.42",
+  "account": "",
+  "detail": "Failed to sign in to 11 accounts. No sign-in has worked so far.",
+  "first_seen": "2027-01-14 15:20:00",
+  "last_seen": "2027-01-14 15:20:20.996000"
+ },
+ "closed_by": null,
+ "reasons": [
+  {
+   "source": "SALES-PC-03",
+   "text": "SALES-PC-03: Rohan Mehta's PC.",
+   "problems": [
+    "people work on it, so it has no job of its own",
+    "11 of the 11 accounts that failed never got in"
+   ]
+  },
+  {
+   "source": "CHG-2042",
+   "text": "CHG-2042, approved, Thu 14 Jan 10:00 to 11:00, asked by Harpreet Gill, computers: DC01, TS01. Windows updates on DC01. It restarts once, and for a few minutes nobody can sign in. The people on the terminal server will notice it first.\nDC01: Domain controller. Everybody signs in here, and it writes the logs.\nTS01: Terminal server. Many people work on it at the same time.",
+   "problems": [
+    "it was planned for 10:00 to 11:00",
+    "it is about other computers",
+    "11 of the 11 accounts that failed never got in"
+   ]
+  },
+  {
+   "source": "CHG-2044",
+   "text": "CHG-2044, approved, Thu 14 Jan 14:00 to 18:00, asked by Harpreet Gill, computers: DC01, DC02. Second domain controller, DC02, at 10.10.10.11. Once it has joined, it copies everything from DC01, passwords included, and keeps doing so.\nDC01: Domain controller. Everybody signs in here, and it writes the logs.",
+   "problems": [
+    "it is about other computers",
+    "11 of the 11 accounts that failed never got in"
+   ]
+  },
+  {
+   "source": "CHG-2047",
+   "text": "CHG-2047, rejected, Thu 14 Jan 12:00 to 13:00, asked by Tenzin Dorje, computers: DISP-PC-03. I want to be a domain admin, so that I can install the label printer myself. Harpreet: no, Nikhil installs it for you.\nDISP-PC-03: Tenzin Dorje's PC.",
+   "problems": [
+    "it was rejected",
+    "it was planned for 12:00 to 13:00",
+    "it is about other computers",
+    "11 of the 11 accounts that failed never got in"
+   ]
+  }
+ ],
+ "report": {
+  "what_happened": "An alert for Password Spraying was triggered. This means that from the address 10.10.10.42, multiple different user accounts attempted to sign in using what appears to be the same (or a small set of) incorrect password(s) over a short period (between 15:20:00 and 15:20:20).",
+  "why_it_matters": "The activity originated from the computer 10.10.10.42, which is Rohan Mehta's PC. The failed sign-in attempts were made by the listed user accounts, not as a single account.",
+  "do_first": "The immediate priority is to determine if the activity was malicious or benign, given that the source machine (SALES-PC-03) is a standard user workstation. First, investigate the machine itself. Check if Rohan Mehta was actively using the machine during that time, or if the machine was compromised (e.g., malware running a script). Second, verify that Rohan Mehta's activity (the successful logins before and after the event) was normal. Third, check if any of the 11 targeted accounts (priya.nair, karan.malhotra, etc.) have recently changed passwords or if any of them are known to be associated with external/unusual access patterns."
+ },
+ "questions": [],
+ "seconds": 178.1,
+ "model": "gemma4:e4b",
+ "events": [
+  {
+   "time": "2027-01-14 15:14:06.021133",
+   "address": "10.10.10.42",
+   "account": "rohan.mehta",
+   "text": "rohan.mehta signed in",
+   "number": 20,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 15:14:06.380040",
+   "address": "10.10.10.42",
+   "account": "rohan.mehta",
+   "text": "rohan.mehta asked for a ticket to DC01$",
+   "number": 21,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 15:14:06.724023",
+   "address": "10.10.10.42",
+   "account": "rohan.mehta",
+   "text": "rohan.mehta asked for a ticket to svc_sql",
+   "number": 22,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 15:20:00.000102",
+   "address": "10.10.10.42",
+   "account": "priya.nair",
+   "text": "priya.nair could not sign in: wrong password",
+   "number": 66,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 15:20:02.107519",
+   "address": "10.10.10.42",
+   "account": "karan.malhotra",
+   "text": "karan.malhotra could not sign in: wrong password",
+   "number": 67,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 15:20:04.201745",
+   "address": "10.10.10.42",
+   "account": "neha.joshi",
+   "text": "neha.joshi could not sign in: wrong password",
+   "number": 68,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 15:20:06.310486",
+   "address": "10.10.10.42",
+   "account": "imran.sheikh",
+   "text": "imran.sheikh could not sign in: wrong password",
+   "number": 69,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 15:20:08.404803",
+   "address": "10.10.10.42",
+   "account": "divya.rao",
+   "text": "divya.rao could not sign in: wrong password",
+   "number": 70,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 15:20:10.498865",
+   "address": "10.10.10.42",
+   "account": "suresh.iyer",
+   "text": "suresh.iyer could not sign in: wrong password",
+   "number": 71,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 15:20:12.607469",
+   "address": "10.10.10.42",
+   "account": "meera.pillai",
+   "text": "meera.pillai could not sign in: wrong password",
+   "number": 72,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 15:20:14.700527",
+   "address": "10.10.10.42",
+   "account": "arjun.singh",
+   "text": "arjun.singh could not sign in: wrong password",
+   "number": 73,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 15:20:16.812788",
+   "address": "10.10.10.42",
+   "account": "farah.khan",
+   "text": "farah.khan could not sign in: wrong password",
+   "number": 74,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 15:20:18.902817",
+   "address": "10.10.10.42",
+   "account": "vikram.desai",
+   "text": "vikram.desai could not sign in: wrong password",
+   "number": 75,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 15:20:20.996364",
+   "address": "10.10.10.42",
+   "account": "ananya.das",
+   "text": "ananya.das could not sign in: wrong password",
+   "number": 79,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 15:23:19.485048",
+   "address": "10.10.10.42",
+   "account": "rohan.mehta",
+   "text": "rohan.mehta signed in",
+   "number": 108,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 15:23:19.492399",
+   "address": "10.10.10.42",
+   "account": "rohan.mehta",
+   "text": "rohan.mehta asked for a ticket to DC01$",
+   "number": 109,
+   "member": "",
+   "message": ""
+  }
+ ]
+}

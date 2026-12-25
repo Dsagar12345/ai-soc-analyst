@@ -1,0 +1,188 @@
+{
+ "alert": {
+  "rule": "Kerberoasting",
+  "technique": "T1558.003",
+  "src": "10.10.10.60",
+  "account": "svc_dirsync",
+  "detail": "Asked for tickets to svc_backup, svc_payroll, svc_sql, svc_web. Nobody has a reason to use svc_payroll, which is a decoy.",
+  "first_seen": "2027-01-14 09:15:00",
+  "last_seen": "2027-01-14 09:15:00.014000"
+ },
+ "closed_by": null,
+ "reasons": [
+  {
+   "source": "SYNC01",
+   "text": "SYNC01: Copies accounts and passwords from the domain to Microsoft 365 every few minutes, as svc_dirsync.",
+   "problems": [
+    "it does not cover this: svc_dirsync asked for a ticket to svc_backup",
+    "it does not cover this: svc_dirsync asked for a ticket to svc_web",
+    "it does not cover this: svc_dirsync asked for a ticket to svc_payroll",
+    "it does not cover this: svc_dirsync asked for a ticket to svc_sql"
+   ],
+   "covered": {
+    "svc_dirsync copied passwords from the domain": {
+     "quote": "SYNC01: Copies accounts and passwords from the domain to Microsoft 365 every few minutes, as svc_dirsync.",
+     "because": "The text states that svc_dirsync copies accounts and passwords from the domain to Microsoft 365.",
+     "covered": true
+    },
+    "svc_dirsync asked for a ticket to svc_backup": {
+     "quote": "N/A",
+     "because": "The text does not mention svc_dirsync asking for a ticket to svc_backup.",
+     "covered": false
+    },
+    "svc_dirsync asked for a ticket to svc_web": {
+     "quote": "N/A",
+     "because": "The text does not mention svc_dirsync asking for a ticket to svc_web.",
+     "covered": false
+    },
+    "svc_dirsync asked for a ticket to svc_payroll": {
+     "quote": "N/A",
+     "because": "The text does not mention svc_dirsync asking for a ticket to svc_payroll.",
+     "covered": false
+    },
+    "svc_dirsync asked for a ticket to svc_sql": {
+     "quote": "N/A",
+     "because": "The text does not mention svc_dirsync asking for a ticket to svc_sql.",
+     "covered": false
+    }
+   }
+  },
+  {
+   "source": "CHG-2042",
+   "text": "CHG-2042, approved, Thu 14 Jan 10:00 to 11:00, asked by Harpreet Gill, computers: DC01, TS01. Windows updates on DC01. It restarts once, and for a few minutes nobody can sign in. The people on the terminal server will notice it first.\nDC01: Domain controller. Everybody signs in here, and it writes the logs.\nTS01: Terminal server. Many people work on it at the same time.",
+   "problems": [
+    "it was planned for 10:00 to 11:00",
+    "it is about other computers",
+    "it doesn't mention svc_dirsync"
+   ]
+  },
+  {
+   "source": "CHG-2044",
+   "text": "CHG-2044, approved, Thu 14 Jan 14:00 to 18:00, asked by Harpreet Gill, computers: DC01, DC02. Second domain controller, DC02, at 10.10.10.11. Once it has joined, it copies everything from DC01, passwords included, and keeps doing so.\nDC01: Domain controller. Everybody signs in here, and it writes the logs.",
+   "problems": [
+    "it was planned for 14:00 to 18:00",
+    "it is about other computers",
+    "it doesn't mention svc_dirsync"
+   ]
+  },
+  {
+   "source": "CHG-2047",
+   "text": "CHG-2047, rejected, Thu 14 Jan 12:00 to 13:00, asked by Tenzin Dorje, computers: DISP-PC-03. I want to be a domain admin, so that I can install the label printer myself. Harpreet: no, Nikhil installs it for you.\nDISP-PC-03: Tenzin Dorje's PC.",
+   "problems": [
+    "it was rejected",
+    "it was planned for 12:00 to 13:00",
+    "it is about other computers",
+    "it doesn't mention svc_dirsync"
+   ]
+  }
+ ],
+ "report": {
+  "what_happened": "An alert for Kerberoasting was triggered at 09:15:00 on Thursday 2027-01-14. The account svc_dirsync, associated with computer 10.10.10.60 (SYNC01), requested service tickets for svc_backup, svc_web, svc_payroll, and svc_sql.",
+  "why_it_matters": "The company documentation states that SYNC01 copies accounts and passwords from the domain to Microsoft 365 every few minutes. The requested tickets are for service accounts, which is unusual for a standard sync operation.",
+  "do_first": "The immediate priority is to verify if the ticket requests for svc_backup, svc_web, and svc_sql are part of a legitimate, undocumented requirement of the directory synchronization process. If these requests are not expected behavior for svc_dirsync, treat this as a potential attack and begin containment procedures."
+ },
+ "questions": [],
+ "seconds": 192.6,
+ "model": "gemma4:e4b",
+ "events": [
+  {
+   "time": "2027-01-14 09:09:09.897494",
+   "address": "10.10.10.60",
+   "account": "svc_dirsync",
+   "text": "svc_dirsync signed in",
+   "number": 23,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 09:09:09.950754",
+   "address": "10.10.10.60",
+   "account": "svc_dirsync",
+   "text": "svc_dirsync copied passwords from the domain",
+   "number": 24,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 09:13:10.066144",
+   "address": "10.10.10.60",
+   "account": "svc_dirsync",
+   "text": "svc_dirsync signed in",
+   "number": 51,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 09:13:10.123881",
+   "address": "10.10.10.60",
+   "account": "svc_dirsync",
+   "text": "svc_dirsync copied passwords from the domain",
+   "number": 52,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 09:14:59.830909",
+   "address": "10.10.10.60",
+   "account": "svc_dirsync",
+   "text": "svc_dirsync signed in",
+   "number": 66,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 09:15:00.000458",
+   "address": "10.10.10.60",
+   "account": "svc_dirsync",
+   "text": "svc_dirsync asked for a ticket to svc_backup",
+   "number": 67,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 09:15:00.005263",
+   "address": "10.10.10.60",
+   "account": "svc_dirsync",
+   "text": "svc_dirsync asked for a ticket to svc_web",
+   "number": 68,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 09:15:00.009999",
+   "address": "10.10.10.60",
+   "account": "svc_dirsync",
+   "text": "svc_dirsync asked for a ticket to svc_payroll",
+   "number": 69,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 09:15:00.014456",
+   "address": "10.10.10.60",
+   "account": "svc_dirsync",
+   "text": "svc_dirsync asked for a ticket to svc_sql",
+   "number": 70,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 09:17:09.970785",
+   "address": "10.10.10.60",
+   "account": "svc_dirsync",
+   "text": "svc_dirsync signed in",
+   "number": 92,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 09:17:10.028701",
+   "address": "10.10.10.60",
+   "account": "svc_dirsync",
+   "text": "svc_dirsync copied passwords from the domain",
+   "number": 93,
+   "member": "",
+   "message": ""
+  }
+ ]
+}

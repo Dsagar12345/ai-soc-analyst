@@ -1,0 +1,211 @@
+{
+ "alert": {
+  "rule": "Kerberoasting",
+  "technique": "T1558.003",
+  "src": "10.10.10.51",
+  "account": "svc_monitor",
+  "detail": "Asked for tickets to svc_backup, svc_sql, svc_web.",
+  "first_seen": "2027-01-14 16:20:00",
+  "last_seen": "2027-01-14 16:29:00.763000"
+ },
+ "closed_by": "MON01",
+ "reasons": [
+  {
+   "source": "MON01",
+   "text": "MON01: Monitoring. Every few minutes, svc_monitor asks for tickets to svc_sql, svc_web and svc_backup, to see whether they still answer.",
+   "problems": [],
+   "covered": {
+    "svc_monitor asked for a ticket to svc_sql": {
+     "quote": "svc_monitor asks for tickets to svc_sql",
+     "because": "The text states that svc_monitor asks for tickets to svc_sql.",
+     "covered": true
+    },
+    "svc_monitor asked for a ticket to svc_web": {
+     "quote": "svc_monitor asks for tickets to svc_web",
+     "because": "The text states that svc_monitor asks for tickets to svc_web.",
+     "covered": true
+    },
+    "svc_monitor asked for a ticket to svc_backup": {
+     "quote": "svc_monitor asks for tickets to svc_backup",
+     "because": "The text states that svc_monitor asks for tickets to svc_backup.",
+     "covered": true
+    }
+   }
+  },
+  {
+   "source": "CHG-2042",
+   "text": "CHG-2042, approved, Thu 14 Jan 10:00 to 11:00, asked by Harpreet Gill, computers: DC01, TS01. Windows updates on DC01. It restarts once, and for a few minutes nobody can sign in. The people on the terminal server will notice it first.\nDC01: Domain controller. Everybody signs in here, and it writes the logs.\nTS01: Terminal server. Many people work on it at the same time.",
+   "problems": [
+    "it was planned for 10:00 to 11:00",
+    "it is about other computers",
+    "it doesn't mention svc_monitor"
+   ]
+  },
+  {
+   "source": "CHG-2044",
+   "text": "CHG-2044, approved, Thu 14 Jan 14:00 to 18:00, asked by Harpreet Gill, computers: DC01, DC02. Second domain controller, DC02, at 10.10.10.11. Once it has joined, it copies everything from DC01, passwords included, and keeps doing so.\nDC01: Domain controller. Everybody signs in here, and it writes the logs.",
+   "problems": [
+    "it is about other computers",
+    "it doesn't mention svc_monitor"
+   ]
+  },
+  {
+   "source": "CHG-2047",
+   "text": "CHG-2047, rejected, Thu 14 Jan 12:00 to 13:00, asked by Tenzin Dorje, computers: DISP-PC-03. I want to be a domain admin, so that I can install the label printer myself. Harpreet: no, Nikhil installs it for you.\nDISP-PC-03: Tenzin Dorje's PC.",
+   "problems": [
+    "it was rejected",
+    "it was planned for 12:00 to 13:00",
+    "it is about other computers",
+    "it doesn't mention svc_monitor"
+   ]
+  }
+ ],
+ "seconds": 24.3,
+ "model": "gemma4:e4b",
+ "events": [
+  {
+   "time": "2027-01-14 16:19:59.995578",
+   "address": "10.10.10.51",
+   "account": "svc_monitor",
+   "text": "svc_monitor signed in",
+   "number": 1,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 16:20:00.000951",
+   "address": "10.10.10.51",
+   "account": "svc_monitor",
+   "text": "svc_monitor asked for a ticket to svc_sql",
+   "number": 2,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 16:20:00.347857",
+   "address": "10.10.10.51",
+   "account": "svc_monitor",
+   "text": "svc_monitor asked for a ticket to svc_web",
+   "number": 3,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 16:20:00.702162",
+   "address": "10.10.10.51",
+   "account": "svc_monitor",
+   "text": "svc_monitor asked for a ticket to svc_backup",
+   "number": 4,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 16:22:59.984422",
+   "address": "10.10.10.51",
+   "account": "svc_monitor",
+   "text": "svc_monitor signed in",
+   "number": 37,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 16:22:59.989313",
+   "address": "10.10.10.51",
+   "account": "svc_monitor",
+   "text": "svc_monitor asked for a ticket to svc_sql",
+   "number": 38,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 16:23:00.331950",
+   "address": "10.10.10.51",
+   "account": "svc_monitor",
+   "text": "svc_monitor asked for a ticket to svc_web",
+   "number": 39,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 16:23:00.699106",
+   "address": "10.10.10.51",
+   "account": "svc_monitor",
+   "text": "svc_monitor asked for a ticket to svc_backup",
+   "number": 41,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 16:25:59.997281",
+   "address": "10.10.10.51",
+   "account": "svc_monitor",
+   "text": "svc_monitor signed in",
+   "number": 55,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 16:26:00.002205",
+   "address": "10.10.10.51",
+   "account": "svc_monitor",
+   "text": "svc_monitor asked for a ticket to svc_sql",
+   "number": 56,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 16:26:00.348471",
+   "address": "10.10.10.51",
+   "account": "svc_monitor",
+   "text": "svc_monitor asked for a ticket to svc_web",
+   "number": 57,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 16:26:00.708116",
+   "address": "10.10.10.51",
+   "account": "svc_monitor",
+   "text": "svc_monitor asked for a ticket to svc_backup",
+   "number": 58,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 16:29:00.028493",
+   "address": "10.10.10.51",
+   "account": "svc_monitor",
+   "text": "svc_monitor signed in",
+   "number": 83,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 16:29:00.033625",
+   "address": "10.10.10.51",
+   "account": "svc_monitor",
+   "text": "svc_monitor asked for a ticket to svc_sql",
+   "number": 84,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 16:29:00.395250",
+   "address": "10.10.10.51",
+   "account": "svc_monitor",
+   "text": "svc_monitor asked for a ticket to svc_web",
+   "number": 85,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 16:29:00.763235",
+   "address": "10.10.10.51",
+   "account": "svc_monitor",
+   "text": "svc_monitor asked for a ticket to svc_backup",
+   "number": 86,
+   "member": "",
+   "message": ""
+  }
+ ]
+}

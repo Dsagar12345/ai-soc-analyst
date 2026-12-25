@@ -1,0 +1,255 @@
+{
+ "alert": {
+  "rule": "Password spraying",
+  "technique": "T1110.003",
+  "src": "10.10.10.71",
+  "account": "ananya.das, farah.khan, imran.sheikh, karan.malhotra, neha.joshi, sana.qureshi, suresh.iyer",
+  "detail": "Failed to sign in to 7 accounts. Signed in as ananya.das, farah.khan, imran.sheikh, karan.malhotra, neha.joshi, sana.qureshi, suresh.iyer.",
+  "first_seen": "2027-01-11 08:35:00",
+  "last_seen": "2027-01-11 08:36:11.681000"
+ },
+ "closed_by": null,
+ "reasons": [
+  {
+   "source": "TS01",
+   "text": "TS01: Terminal server. Many people work on it at the same time.",
+   "problems": [
+    "people work on it, so it has no job of its own"
+   ]
+  },
+  {
+   "source": "CHG-2046",
+   "text": "CHG-2046, approved, Mon 11 Jan 09:00 to 12:00, asked by Priya Nair, computers: TRAIN-01. Six new colleagues start on Monday: Aarav, Isha, Kabir, Maya, Rehan and Zoya. In the morning they sign in for the first time, on the PC in the training room.\nTRAIN-01: Shared PC in the training room.",
+   "problems": [
+    "it was planned for 09:00 to 12:00",
+    "it is about other computers"
+   ]
+  }
+ ],
+ "report": {
+  "what_happened": "The alert is for Password Spraying. This means an attacker or compromised user attempted to log into multiple accounts using a single, likely incorrect, password from the source address 10.10.10.71. The logs show a pattern where each of the seven targeted accounts experienced one or more failed login attempts followed by a successful login.",
+  "why_it_matters": "The activity targeted seven accounts: ananya.das, farah.khan, imran.sheikh, karan.malhotra, neha.joshi, sana.qureshi, and suresh.iyer. All seven accounts successfully logged in after the failed attempts. After logging in, all successful users immediately requested a ticket to DC01$.",
+  "do_first": "The immediate priority is to monitor the source computer, 10.10.10.71, closely for any further suspicious activity. Next, force a password reset for all seven affected accounts. Finally, investigate the local session logs on TS01 to determine which specific user session initiated these login attempts."
+ },
+ "questions": [],
+ "seconds": 253.3,
+ "model": "gemma4:e4b",
+ "events": [
+  {
+   "time": "2027-01-11 08:35:00.000550",
+   "address": "10.10.10.71",
+   "account": "imran.sheikh",
+   "text": "imran.sheikh could not sign in: wrong password",
+   "number": 66,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 08:35:02.788840",
+   "address": "10.10.10.71",
+   "account": "karan.malhotra",
+   "text": "karan.malhotra could not sign in: wrong password",
+   "number": 67,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 08:35:06.753536",
+   "address": "10.10.10.71",
+   "account": "imran.sheikh",
+   "text": "imran.sheikh could not sign in: wrong password",
+   "number": 68,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 08:35:06.954108",
+   "address": "10.10.10.71",
+   "account": "karan.malhotra",
+   "text": "karan.malhotra signed in",
+   "number": 69,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 08:35:07.311216",
+   "address": "10.10.10.71",
+   "account": "karan.malhotra",
+   "text": "karan.malhotra asked for a ticket to DC01$",
+   "number": 70,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 08:35:12.209028",
+   "address": "10.10.10.71",
+   "account": "imran.sheikh",
+   "text": "imran.sheikh signed in",
+   "number": 71,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 08:35:12.565547",
+   "address": "10.10.10.71",
+   "account": "imran.sheikh",
+   "text": "imran.sheikh asked for a ticket to DC01$",
+   "number": 72,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 08:35:21.082694",
+   "address": "10.10.10.71",
+   "account": "farah.khan",
+   "text": "farah.khan could not sign in: wrong password",
+   "number": 76,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 08:35:24.976435",
+   "address": "10.10.10.71",
+   "account": "neha.joshi",
+   "text": "neha.joshi could not sign in: wrong password",
+   "number": 77,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 08:35:27.340312",
+   "address": "10.10.10.71",
+   "account": "farah.khan",
+   "text": "farah.khan signed in",
+   "number": 78,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 08:35:27.691942",
+   "address": "10.10.10.71",
+   "account": "farah.khan",
+   "text": "farah.khan asked for a ticket to DC01$",
+   "number": 79,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 08:35:28.818613",
+   "address": "10.10.10.71",
+   "account": "neha.joshi",
+   "text": "neha.joshi could not sign in: wrong password",
+   "number": 80,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 08:35:35.395925",
+   "address": "10.10.10.71",
+   "account": "sana.qureshi",
+   "text": "sana.qureshi could not sign in: wrong password",
+   "number": 83,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 08:35:35.814994",
+   "address": "10.10.10.71",
+   "account": "neha.joshi",
+   "text": "neha.joshi signed in",
+   "number": 84,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 08:35:36.202724",
+   "address": "10.10.10.71",
+   "account": "neha.joshi",
+   "text": "neha.joshi asked for a ticket to DC01$",
+   "number": 85,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 08:35:38.481197",
+   "address": "10.10.10.71",
+   "account": "suresh.iyer",
+   "text": "suresh.iyer could not sign in: wrong password",
+   "number": 86,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 08:35:38.932680",
+   "address": "10.10.10.71",
+   "account": "sana.qureshi",
+   "text": "sana.qureshi signed in",
+   "number": 87,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 08:35:39.292980",
+   "address": "10.10.10.71",
+   "account": "sana.qureshi",
+   "text": "sana.qureshi asked for a ticket to DC01$",
+   "number": 88,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 08:35:43.340111",
+   "address": "10.10.10.71",
+   "account": "suresh.iyer",
+   "text": "suresh.iyer could not sign in: wrong password",
+   "number": 89,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 08:35:50.707092",
+   "address": "10.10.10.71",
+   "account": "suresh.iyer",
+   "text": "suresh.iyer signed in",
+   "number": 91,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 08:35:51.064956",
+   "address": "10.10.10.71",
+   "account": "suresh.iyer",
+   "text": "suresh.iyer asked for a ticket to DC01$",
+   "number": 92,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 08:36:06.582018",
+   "address": "10.10.10.71",
+   "account": "ananya.das",
+   "text": "ananya.das could not sign in: wrong password",
+   "number": 95,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 08:36:11.328162",
+   "address": "10.10.10.71",
+   "account": "ananya.das",
+   "text": "ananya.das signed in",
+   "number": 97,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 08:36:11.686319",
+   "address": "10.10.10.71",
+   "account": "ananya.das",
+   "text": "ananya.das asked for a ticket to DC01$",
+   "number": 98,
+   "member": "",
+   "message": ""
+  }
+ ]
+}

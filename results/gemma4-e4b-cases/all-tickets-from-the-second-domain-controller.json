@@ -1,0 +1,120 @@
+{
+ "alert": {
+  "rule": "Kerberoasting",
+  "technique": "T1558.003",
+  "src": "10.10.10.11",
+  "account": "dc02$",
+  "detail": "Asked for tickets to svc_backup, svc_payroll, svc_sql, svc_web. Nobody has a reason to use svc_payroll, which is a decoy.",
+  "first_seen": "2027-01-14 16:30:00",
+  "last_seen": "2027-01-14 16:30:00.014000"
+ },
+ "closed_by": null,
+ "reasons": [
+  {
+   "source": "CHG-2042",
+   "text": "CHG-2042, approved, Thu 14 Jan 10:00 to 11:00, asked by Harpreet Gill, computers: DC01, TS01. Windows updates on DC01. It restarts once, and for a few minutes nobody can sign in. The people on the terminal server will notice it first.\nDC01: Domain controller. Everybody signs in here, and it writes the logs.\nTS01: Terminal server. Many people work on it at the same time.",
+   "problems": [
+    "it was planned for 10:00 to 11:00",
+    "it is about other computers",
+    "it doesn't mention dc02$"
+   ]
+  },
+  {
+   "source": "CHG-2044",
+   "text": "CHG-2044, approved, Thu 14 Jan 14:00 to 18:00, asked by Harpreet Gill, computers: DC01, DC02. Second domain controller, DC02, at 10.10.10.11. Once it has joined, it copies everything from DC01, passwords included, and keeps doing so.\nDC01: Domain controller. Everybody signs in here, and it writes the logs.",
+   "problems": [
+    "it does not cover this: dc02$ asked for a ticket to svc_backup",
+    "it does not cover this: dc02$ asked for a ticket to svc_web",
+    "it does not cover this: dc02$ asked for a ticket to svc_payroll",
+    "it does not cover this: dc02$ asked for a ticket to svc_sql"
+   ],
+   "covered": {
+    "dc02$ asked for a ticket to svc_backup": {
+     "quote": "Once it has joined, it copies everything from DC01, passwords included, and keeps doing so.",
+     "because": "The text mentions DC02 copies everything from DC01, which implies it interacts with services, but it does not specifically mention DC02$ asking for a ticket to svc_backup. The text does not cover this.",
+     "covered": false
+    },
+    "dc02$ asked for a ticket to svc_web": {
+     "quote": "Once it has joined, it copies everything from DC01, passwords included, and keeps doing so.",
+     "because": "The text mentions DC02 copies everything from DC01, which implies it interacts with services, but it does not specifically mention DC02$ asking for a ticket to svc_web. The text does not cover this.",
+     "covered": false
+    },
+    "dc02$ asked for a ticket to svc_payroll": {
+     "quote": "Once it has joined, it copies everything from DC01, passwords included, and keeps doing so.",
+     "because": "The text mentions DC02 copies everything from DC01, which implies it interacts with services, but it does not specifically mention DC02$ asking for a ticket to svc_payroll. The text does not cover this.",
+     "covered": false
+    },
+    "dc02$ asked for a ticket to svc_sql": {
+     "quote": "Once it has joined, it copies everything from DC01, passwords included, and keeps doing so.",
+     "because": "The text mentions DC02 copies everything from DC01, which implies it interacts with services, but it does not specifically mention DC02$ asking for a ticket to svc_sql. The text does not cover this.",
+     "covered": false
+    }
+   }
+  },
+  {
+   "source": "CHG-2047",
+   "text": "CHG-2047, rejected, Thu 14 Jan 12:00 to 13:00, asked by Tenzin Dorje, computers: DISP-PC-03. I want to be a domain admin, so that I can install the label printer myself. Harpreet: no, Nikhil installs it for you.\nDISP-PC-03: Tenzin Dorje's PC.",
+   "problems": [
+    "it was rejected",
+    "it was planned for 12:00 to 13:00",
+    "it is about other computers",
+    "it doesn't mention dc02$"
+   ]
+  }
+ ],
+ "report": {
+  "what_happened": "A Kerberoasting alert was triggered. The account dc02$ on address 10.10.10.11 requested service tickets for svc_backup, svc_web, svc_payroll, and svc_sql.",
+  "why_it_matters": "The activity is originating from a Domain Controller (dc02$), which is a critical asset. The requested tickets suggest an attempt to extract service account credentials.",
+  "do_first": "Immediately isolate the domain controller 10.10.10.11 from the network. Then, investigate the change request CHG-2044, as the DC's behavior may be related to the recent configuration change. Finally, check the security posture of the other domain controller, DC01."
+ },
+ "questions": [],
+ "seconds": 193.2,
+ "model": "gemma4:e4b",
+ "events": [
+  {
+   "time": "2027-01-14 16:29:59.835425",
+   "address": "10.10.10.11",
+   "account": "dc02$",
+   "text": "dc02$ signed in",
+   "number": 66,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 16:30:00.000806",
+   "address": "10.10.10.11",
+   "account": "dc02$",
+   "text": "dc02$ asked for a ticket to svc_backup",
+   "number": 67,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 16:30:00.005470",
+   "address": "10.10.10.11",
+   "account": "dc02$",
+   "text": "dc02$ asked for a ticket to svc_web",
+   "number": 68,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 16:30:00.009956",
+   "address": "10.10.10.11",
+   "account": "dc02$",
+   "text": "dc02$ asked for a ticket to svc_payroll",
+   "number": 69,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-14 16:30:00.014391",
+   "address": "10.10.10.11",
+   "account": "dc02$",
+   "text": "dc02$ asked for a ticket to svc_sql",
+   "number": 70,
+   "member": "",
+   "message": ""
+  }
+ ]
+}

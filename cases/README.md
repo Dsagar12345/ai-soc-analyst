@@ -16,4 +16,4 @@ The files whose names start with `order`, `story` and `paperwork` are messages t
 
 ## Practice and test
 
-12 cases are marked `practice`. I used them, and the short made-up texts in [reading.json](reading.json), to [find out how to ask the AI](../docs/how-it-was-made.md). The other 31 are marked `test`. They had no part in that, but one of them [showed me a weak spot](../docs/how-it-was-made.md#after-the-first-measurement) later.
+12 cases are marked `practice`. I used them, and the short made-up texts in [reading.json](reading.json), to [find out how to ask the AI](../docs/how-it-was-made.md). The other 31 are marked `test`. They had no part in that, but two of them [showed me weak spots](../docs/how-it-was-made.md#after-the-first-measurement) later.

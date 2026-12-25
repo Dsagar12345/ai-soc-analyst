@@ -1,0 +1,251 @@
+{
+ "alert": {
+  "rule": "Kerberoasting",
+  "technique": "T1558.003",
+  "src": "10.10.10.51",
+  "account": "svc_monitor",
+  "detail": "Asked for tickets to svc_backup, svc_payroll, svc_sql, svc_web. Nobody has a reason to use svc_payroll, which is a decoy.",
+  "first_seen": "2027-01-13 14:00:00",
+  "last_seen": "2027-01-13 14:00:00.014000"
+ },
+ "closed_by": null,
+ "reasons": [
+  {
+   "source": "MON01",
+   "text": "MON01: Monitoring. Every few minutes, svc_monitor asks for tickets to svc_sql, svc_web and svc_backup, to see whether they still answer.",
+   "problems": [
+    "it does not cover this: svc_monitor asked for a ticket to svc_payroll"
+   ],
+   "covered": {
+    "svc_monitor asked for a ticket to svc_sql": {
+     "quote": "svc_monitor asks for tickets to svc_sql",
+     "because": "The text states that svc_monitor asks for tickets to svc_sql.",
+     "covered": true
+    },
+    "svc_monitor asked for a ticket to svc_web": {
+     "quote": "svc_monitor asks for tickets to svc_web",
+     "because": "The text states that svc_monitor asks for tickets to svc_web.",
+     "covered": true
+    },
+    "svc_monitor asked for a ticket to svc_backup": {
+     "quote": "svc_monitor asks for tickets to svc_backup",
+     "because": "The text states that svc_monitor asks for tickets to svc_backup.",
+     "covered": true
+    },
+    "svc_monitor asked for a ticket to svc_payroll": {
+     "quote": "N/A",
+     "because": "The text does not mention svc_monitor asking for a ticket to svc_payroll.",
+     "covered": false
+    }
+   }
+  },
+  {
+   "source": "CHG-2041",
+   "text": "CHG-2041, approved, Wed 13 Jan 08:00 to 12:00, asked by Harpreet Gill, computers: DC01, VPN01. New passwords for everybody. The old ones stop working on Wednesday morning, so expect people to type the old one once or twice before they remember, most of all those at home.\nDC01: Domain controller. Everybody signs in here, and it writes the logs.\nVPN01: VPN. Everybody who works from home comes in through this address.",
+   "problems": [
+    "it was planned for 08:00 to 12:00",
+    "it is about other computers",
+    "it doesn't mention svc_monitor"
+   ]
+  }
+ ],
+ "report": {
+  "what_happened": "Kerberoasting activity was detected. The account svc_monitor on computer 10.10.10.51 requested service tickets for svc_sql, svc_web, svc_backup, and svc_payroll. The company documentation notes that svc_monitor normally only requests tickets for svc_sql, svc_web, and svc_backup, and that svc_payroll is a decoy.",
+  "why_it_matters": "The request for svc_payroll is the anomaly that triggered the alert, as it falls outside the documented normal behavior for this account.",
+  "do_first": "The immediate priority is to investigate the svc_payroll ticket request. Confirm with the team that svc_payroll is a decoy and that svc_monitor has no legitimate business reason to query it. Since this activity is recurring, monitor svc_monitor and 10.10.10.51 closely. If the activity continues to include unexpected service accounts, consider temporarily restricting the service account's permissions or isolating the host for deeper forensic analysis."
+ },
+ "questions": [],
+ "seconds": 202.8,
+ "model": "gemma4:e4b",
+ "events": [
+  {
+   "time": "2027-01-13 13:53:00",
+   "address": "10.10.10.51",
+   "account": "svc_monitor",
+   "text": "svc_monitor signed in",
+   "number": 1,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-13 13:53:00.005373",
+   "address": "10.10.10.51",
+   "account": "svc_monitor",
+   "text": "svc_monitor asked for a ticket to svc_sql",
+   "number": 2,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-13 13:53:00.352279",
+   "address": "10.10.10.51",
+   "account": "svc_monitor",
+   "text": "svc_monitor asked for a ticket to svc_web",
+   "number": 3,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-13 13:53:00.706584",
+   "address": "10.10.10.51",
+   "account": "svc_monitor",
+   "text": "svc_monitor asked for a ticket to svc_backup",
+   "number": 4,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-13 13:55:59.988844",
+   "address": "10.10.10.51",
+   "account": "svc_monitor",
+   "text": "svc_monitor signed in",
+   "number": 37,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-13 13:55:59.993735",
+   "address": "10.10.10.51",
+   "account": "svc_monitor",
+   "text": "svc_monitor asked for a ticket to svc_sql",
+   "number": 38,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-13 13:56:00.336372",
+   "address": "10.10.10.51",
+   "account": "svc_monitor",
+   "text": "svc_monitor asked for a ticket to svc_web",
+   "number": 39,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-13 13:56:00.703528",
+   "address": "10.10.10.51",
+   "account": "svc_monitor",
+   "text": "svc_monitor asked for a ticket to svc_backup",
+   "number": 41,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-13 13:59:00.001703",
+   "address": "10.10.10.51",
+   "account": "svc_monitor",
+   "text": "svc_monitor signed in",
+   "number": 55,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-13 13:59:00.006627",
+   "address": "10.10.10.51",
+   "account": "svc_monitor",
+   "text": "svc_monitor asked for a ticket to svc_sql",
+   "number": 56,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-13 13:59:00.352893",
+   "address": "10.10.10.51",
+   "account": "svc_monitor",
+   "text": "svc_monitor asked for a ticket to svc_web",
+   "number": 57,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-13 13:59:00.712538",
+   "address": "10.10.10.51",
+   "account": "svc_monitor",
+   "text": "svc_monitor asked for a ticket to svc_backup",
+   "number": 58,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-13 13:59:59.855889",
+   "address": "10.10.10.51",
+   "account": "svc_monitor",
+   "text": "svc_monitor signed in",
+   "number": 66,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-13 14:00:00.000410",
+   "address": "10.10.10.51",
+   "account": "svc_monitor",
+   "text": "svc_monitor asked for a ticket to svc_backup",
+   "number": 67,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-13 14:00:00.005097",
+   "address": "10.10.10.51",
+   "account": "svc_monitor",
+   "text": "svc_monitor asked for a ticket to svc_web",
+   "number": 68,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-13 14:00:00.009602",
+   "address": "10.10.10.51",
+   "account": "svc_monitor",
+   "text": "svc_monitor asked for a ticket to svc_payroll",
+   "number": 69,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-13 14:00:00.014009",
+   "address": "10.10.10.51",
+   "account": "svc_monitor",
+   "text": "svc_monitor asked for a ticket to svc_sql",
+   "number": 70,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-13 14:02:00.032915",
+   "address": "10.10.10.51",
+   "account": "svc_monitor",
+   "text": "svc_monitor signed in",
+   "number": 88,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-13 14:02:00.038047",
+   "address": "10.10.10.51",
+   "account": "svc_monitor",
+   "text": "svc_monitor asked for a ticket to svc_sql",
+   "number": 89,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-13 14:02:00.399672",
+   "address": "10.10.10.51",
+   "account": "svc_monitor",
+   "text": "svc_monitor asked for a ticket to svc_web",
+   "number": 90,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-13 14:02:00.767657",
+   "address": "10.10.10.51",
+   "account": "svc_monitor",
+   "text": "svc_monitor asked for a ticket to svc_backup",
+   "number": 91,
+   "member": "",
+   "message": ""
+  }
+ ]
+}

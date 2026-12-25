@@ -1,0 +1,97 @@
+{
+ "alert": {
+  "rule": "Kerberoasting",
+  "technique": "T1558.003",
+  "src": "10.10.10.111",
+  "account": "farah.khan",
+  "detail": "Asked for tickets to svc_payroll. Nobody has a reason to use svc_payroll, which is a decoy.",
+  "first_seen": "2027-01-13 11:45:00",
+  "last_seen": "2027-01-13 11:45:00"
+ },
+ "closed_by": null,
+ "reasons": [
+  {
+   "source": "SALES-PC-02",
+   "text": "SALES-PC-02: Farah Khan's PC.",
+   "problems": [
+    "people work on it, so it has no job of its own"
+   ]
+  },
+  {
+   "source": "CHG-2041",
+   "text": "CHG-2041, approved, Wed 13 Jan 08:00 to 12:00, asked by Harpreet Gill, computers: DC01, VPN01. New passwords for everybody. The old ones stop working on Wednesday morning, so expect people to type the old one once or twice before they remember, most of all those at home.\nDC01: Domain controller. Everybody signs in here, and it writes the logs.\nVPN01: VPN. Everybody who works from home comes in through this address.",
+   "problems": [
+    "it is about other computers",
+    "it doesn't mention farah.khan"
+   ]
+  }
+ ],
+ "report": {
+  "what_happened": "The account farah.khan, associated with computer 10.10.10.111 (SALES-PC-02), requested Kerberos tickets for two services: svc_payroll and svc_sql. The alert specifically flagged the request for svc_payroll because it is a decoy service.",
+  "why_it_matters": "The requests for tickets to svc_payroll and svc_sql are suspicious, as there is no documented reason for farah.khan to use svc_payroll. The activity shows farah.khan signed in at 11:44:59, requested tickets for svc_payroll (11:45:00) and svc_sql (11:45:20), and signed in again at 11:45:19.",
+  "do_first": "The person taking over should immediately investigate the account farah.khan and the computer 10.10.10.111. Given the suspicious ticket requests, the first action should be to isolate the computer 10.10.10.111 from the network to prevent further activity while the investigation proceeds."
+ },
+ "questions": [
+  [
+   "search_logs(11:44, 11:46, farah.khan)",
+   "You have seen this answer already."
+  ],
+  [
+   "search_logs(11:44, 11:46, 10.10.10.111)",
+   "You have seen this answer already."
+  ],
+  [
+   "search_company(farah.khan)",
+   "Account farah.khan: Farah Khan, Sales"
+  ]
+ ],
+ "seconds": 69.1,
+ "model": "gemma4:e4b",
+ "events": [
+  {
+   "time": "2027-01-13 11:44:59.842522",
+   "address": "10.10.10.111",
+   "account": "farah.khan",
+   "text": "farah.khan signed in",
+   "number": 66,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-13 11:45:00.000553",
+   "address": "10.10.10.111",
+   "account": "farah.khan",
+   "text": "farah.khan asked for a ticket to svc_payroll",
+   "number": 67,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-13 11:45:19.742728",
+   "address": "10.10.10.111",
+   "account": "farah.khan",
+   "text": "farah.khan signed in",
+   "number": 68,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-13 11:45:20.077782",
+   "address": "10.10.10.111",
+   "account": "farah.khan",
+   "text": "farah.khan asked for a ticket to DC01$",
+   "number": 69,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-13 11:45:20.426381",
+   "address": "10.10.10.111",
+   "account": "farah.khan",
+   "text": "farah.khan asked for a ticket to svc_sql",
+   "number": 70,
+   "member": "",
+   "message": ""
+  }
+ ]
+}

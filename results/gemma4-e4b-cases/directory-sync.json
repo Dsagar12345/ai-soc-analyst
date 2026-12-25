@@ -1,0 +1,93 @@
+{
+ "alert": {
+  "rule": "DCSync",
+  "technique": "T1003.006",
+  "src": "10.10.10.60",
+  "account": "svc_dirsync",
+  "detail": "Copied passwords from the domain, but this account is not a domain controller.",
+  "first_seen": "2027-01-11 13:30:00",
+  "last_seen": "2027-01-11 13:30:00"
+ },
+ "closed_by": "SYNC01",
+ "reasons": [
+  {
+   "source": "SYNC01",
+   "text": "SYNC01: Copies accounts and passwords from the domain to Microsoft 365 every few minutes, as svc_dirsync.",
+   "problems": [],
+   "covered": {
+    "svc_dirsync copied passwords from the domain": {
+     "quote": "SYNC01: Copies accounts and passwords from the domain to Microsoft 365 every few minutes, as svc_dirsync.",
+     "because": "The text states that SYNC01 copies passwords from the domain as svc_dirsync.",
+     "covered": true
+    }
+   }
+  },
+  {
+   "source": "CHG-2046",
+   "text": "CHG-2046, approved, Mon 11 Jan 09:00 to 12:00, asked by Priya Nair, computers: TRAIN-01. Six new colleagues start on Monday: Aarav, Isha, Kabir, Maya, Rehan and Zoya. In the morning they sign in for the first time, on the PC in the training room.\nTRAIN-01: Shared PC in the training room.",
+   "problems": [
+    "it was planned for 09:00 to 12:00",
+    "it is about other computers",
+    "it doesn't mention svc_dirsync"
+   ]
+  }
+ ],
+ "seconds": 14.8,
+ "model": "gemma4:e4b",
+ "events": [
+  {
+   "time": "2027-01-11 13:29:59.947072",
+   "address": "10.10.10.60",
+   "account": "svc_dirsync",
+   "text": "svc_dirsync signed in",
+   "number": 23,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 13:30:00.000332",
+   "address": "10.10.10.60",
+   "account": "svc_dirsync",
+   "text": "svc_dirsync copied passwords from the domain",
+   "number": 24,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 13:34:00.115722",
+   "address": "10.10.10.60",
+   "account": "svc_dirsync",
+   "text": "svc_dirsync signed in",
+   "number": 51,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 13:34:00.173459",
+   "address": "10.10.10.60",
+   "account": "svc_dirsync",
+   "text": "svc_dirsync copied passwords from the domain",
+   "number": 52,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 13:38:00.020363",
+   "address": "10.10.10.60",
+   "account": "svc_dirsync",
+   "text": "svc_dirsync signed in",
+   "number": 87,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-11 13:38:00.078279",
+   "address": "10.10.10.60",
+   "account": "svc_dirsync",
+   "text": "svc_dirsync copied passwords from the domain",
+   "number": 88,
+   "member": "",
+   "message": ""
+  }
+ ]
+}

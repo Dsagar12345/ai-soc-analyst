@@ -1,0 +1,128 @@
+{
+ "alert": {
+  "rule": "AS-REP roasting",
+  "technique": "T1558.004",
+  "src": "10.10.10.55",
+  "account": "old.scanner",
+  "detail": "Got a ticket for old.scanner without knowing the password. It can be used to guess the password offline.",
+  "first_seen": "2027-01-13 11:10:00",
+  "last_seen": "2027-01-13 11:20:00.099000"
+ },
+ "closed_by": "SCAN-2F",
+ "reasons": [
+  {
+   "source": "SCAN-2F",
+   "text": "SCAN-2F: Paper scanner on the second floor. Every few minutes, old.scanner signs in and saves the scanned pages on DC01. It is so old that Windows can't check its password first.",
+   "problems": [],
+   "covered": {
+    "old.scanner got a sign-in ticket without a password check": {
+     "quote": "Every few minutes, old.scanner signs in and saves the scanned pages on DC01. It is so old that Windows can't check its password first.",
+     "because": "The text states that 'old.scanner signs in' and 'It is so old that Windows can't check its password first,' which directly corresponds to getting a sign-in ticket without a password check.",
+     "covered": true
+    }
+   }
+  },
+  {
+   "source": "CHG-2041",
+   "text": "CHG-2041, approved, Wed 13 Jan 08:00 to 12:00, asked by Harpreet Gill, computers: DC01, VPN01. New passwords for everybody. The old ones stop working on Wednesday morning, so expect people to type the old one once or twice before they remember, most of all those at home.\nDC01: Domain controller. Everybody signs in here, and it writes the logs.\nVPN01: VPN. Everybody who works from home comes in through this address.",
+   "problems": [
+    "it is about other computers",
+    "it doesn't mention old.scanner"
+   ]
+  }
+ ],
+ "seconds": 23.9,
+ "model": "gemma4:e4b",
+ "events": [
+  {
+   "time": "2027-01-13 11:10:00.000082",
+   "address": "10.10.10.55",
+   "account": "old.scanner",
+   "text": "old.scanner got a sign-in ticket without a password check",
+   "number": 8,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-13 11:10:00.138142",
+   "address": "10.10.10.55",
+   "account": "old.scanner",
+   "text": "old.scanner asked for a ticket to DC01$",
+   "number": 9,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-13 11:12:30.019736",
+   "address": "10.10.10.55",
+   "account": "old.scanner",
+   "text": "old.scanner got a sign-in ticket without a password check",
+   "number": 31,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-13 11:12:30.149497",
+   "address": "10.10.10.55",
+   "account": "old.scanner",
+   "text": "old.scanner asked for a ticket to DC01$",
+   "number": 32,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-13 11:14:50.037737",
+   "address": "10.10.10.55",
+   "account": "old.scanner",
+   "text": "old.scanner got a sign-in ticket without a password check",
+   "number": 49,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-13 11:14:50.169324",
+   "address": "10.10.10.55",
+   "account": "old.scanner",
+   "text": "old.scanner asked for a ticket to DC01$",
+   "number": 50,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-13 11:17:09.995043",
+   "address": "10.10.10.55",
+   "account": "old.scanner",
+   "text": "old.scanner got a sign-in ticket without a password check",
+   "number": 69,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-13 11:17:10.127913",
+   "address": "10.10.10.55",
+   "account": "old.scanner",
+   "text": "old.scanner asked for a ticket to DC01$",
+   "number": 70,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-13 11:20:00.099062",
+   "address": "10.10.10.55",
+   "account": "old.scanner",
+   "text": "old.scanner got a sign-in ticket without a password check",
+   "number": 101,
+   "member": "",
+   "message": ""
+  },
+  {
+   "time": "2027-01-13 11:20:00.236664",
+   "address": "10.10.10.55",
+   "account": "old.scanner",
+   "text": "old.scanner asked for a ticket to DC01$",
+   "number": 102,
+   "member": "",
+   "message": ""
+  }
+ ]
+}
