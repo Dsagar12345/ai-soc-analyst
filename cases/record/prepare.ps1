@@ -1,5 +1,6 @@
 # Adds what the harmless cases need to the lab's domain: programs that do suspicious-looking
-# work for good reasons, a second domain controller, and six new colleagues.
+# work for good reasons, a second domain controller, and six new colleagues. The passwords are
+# made up, and only ever worked in that domain.
 $ErrorActionPreference = 'Stop'
 $root = (Get-ADDomain).DistinguishedName
 

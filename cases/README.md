@@ -6,6 +6,7 @@ They come from my [Active Directory lab](https://github.com/Dsagar12345/ad-attac
 
 - The attacks use Kali's tools: NetExec for password spraying, Impacket for the others.
 - The harmless ones do the same kind of thing for a good reason. A vulnerability scanner asks for every ticket. A second domain controller copies all passwords. People mistype their new password. The domain controller really restarts while seven people try to sign in.
+- All accounts and passwords are made up, and only ever worked in this domain.
 - An ordinary morning is part of every case: 18 people sign in and open files and programs, while the paper scanner, the monitoring and the copy for Microsoft 365 do their rounds.
 
 [recordings](recordings) holds the Windows events as Windows wrote them, and `alerts.json` the alerts that Splunk's rules raised. The program puts a case together from them: it moves the attack (or its look-alike) and the morning to the day and time that the case needs. At night, only the machines are at work.

@@ -29,6 +29,7 @@ sys.path.insert(0, str(LAB / "office"))
 import splunk  # noqa: E402
 
 ADMIN = settings["WINDOWS_PASSWORD"]
+# Made-up passwords, which only ever worked in the lab's domain:
 SERVICE, WELCOME = "Case-7-services-2027", "Welcome-to-Corp-2027"
 PASSWORDS = {row["login"]: row["password"] for file in ("people", "services") for row in csv.DictReader(open(LAB / "windows" / f"{file}.csv"))}
 PASSWORDS |= dict.fromkeys(("svc_scanner", "svc_monitor", "svc_report", "svc_dirsync", "DC02$"), SERVICE)
