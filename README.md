@@ -2,7 +2,7 @@
 
 [![Tests](https://github.com/Dsagar12345/ai-soc-analyst/actions/workflows/tests.yml/badge.svg)](https://github.com/Dsagar12345/ai-soc-analyst/actions/workflows/tests.yml)
 
-Most security alerts are harmless, but somebody has to look into every one. This program does that first look. For each alert, it searches for a reason that the company has written down, like a planned change. If the reason covers everything that happened, the alert is closed. If not, a person gets a report.
+Many security alerts are harmless, but somebody has to look into every one. This program does that first look. For each alert, it searches for a reason that the company has written down, like a planned change. If the reason covers everything that happened, the alert is closed. If not, a person gets a report.
 
 It uses a small AI model that runs on your own computer, so it costs nothing and no log leaves the company.
 
