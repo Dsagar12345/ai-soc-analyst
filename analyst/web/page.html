@@ -1,0 +1,104 @@
+{%- macro entry(case) %}
+      <li><a href="{{ link(case.id) }}"{% if this and case.id == this.id %} aria-current="page"{% endif %}>
+        <time datetime="{{ case.first.isoformat() }}">{{ case.first.strftime("%H:%M") }}</time>
+        <span>{{ case.title or case.alert.rule }}</span>
+        <small>{{ case.first.strftime("%a %d %b") }}, {{ case.computer }}{% if case.person %}. <b>You said {{ case.person.says }}</b>{% endif %}</small>
+      </a></li>
+{%- endmacro -%}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ (this.title or this.alert.rule) if this else "AI SOC analyst" }}</title>
+  <link rel="stylesheet" href="{{ static }}/page.css">
+</head>
+<body>
+<nav aria-label="Alerts"{% if this %} class="with-alert"{% endif %}>
+  <p class="name"><a href="{{ home }}">AI SOC analyst</a></p>
+  <h2>For a person: {{ waiting | length }}</h2>
+  <ul>{% for case in waiting %}{{ entry(case) }}{% endfor %}
+  </ul>
+  <h2>Closed: {{ closed | length }}</h2>
+  <ul>{% for case in closed %}{{ entry(case) }}{% endfor %}
+  </ul>
+</nav>
+<main>
+{% if not (waiting or closed) %}
+  <h1>No alerts yet</h1>
+  <p>Run <code>python -m analyst.watch</code> to get them from the lab's Splunk, or <code>python measure.py</code> to go through the recorded ones.</p>
+{% elif not this %}
+  <h1>{{ closed | length }} of {{ (waiting + closed) | length }} alerts are closed. {{ waiting | length }} need a person.</h1>
+  <p>For every alert, the program looks for a reason that somebody at the company has written down: what a computer is for, or a planned change. Code rules out what can't be true, and an AI reads the rest. If the reason covers everything that happened, the alert is closed. Otherwise a person gets a report.</p>
+  {% if known %}
+  <p>These alerts were recorded on a test network, so the right answers are known. {{ "No attack was" if not missed else (missed | length ~ " attacks were") if missed | length > 1 else "One attack was" }} closed by mistake, and {{ "no harmless alert was" if not left else (left | length ~ " harmless alerts were") if left | length > 1 else "one harmless alert was" }} left to a person.</p>
+  {% endif %}
+  <p>Choose an alert to see why.</p>
+{% else %}
+  <p class="about">{{ this.alert.rule }}, {{ this.first.strftime("%A %d %B %Y, %H:%M") }}, from {{ this.computer }}</p>
+  {% if this.closed_by %}
+  <h1>Closed, because {{ this.closed_by }} explains all of it.</h1>
+  <p>{{ this.alert.detail }}</p>
+  {% else %}
+  <h1>{{ this.title or "Nobody has written down a reason for this." }}</h1>
+  <p>{{ this.report.what_happened }}</p>
+  <p>{{ this.report.why_it_matters }}</p>
+  <p class="do-first"><strong>Do this first:</strong> {{ this.report.do_first }}</p>
+  {% endif %}
+
+  {% for reason in this.reasons if reason.covered %}
+  <h2>Does {{ reason.source }} explain it?</h2>
+  <blockquote>{% for line in reason.text.split("\n") %}<p>{{ line }}</p>{% endfor %}</blockquote>
+  <table>
+    <tr><th scope="col">What happened</th><th scope="col">Does the text cover that?</th></tr>
+    {% for thing, answer in reason.covered.items() %}
+    <tr>
+      <td>{% if answer.covered %}{{ thing }}{% else %}<mark>{{ thing }}</mark>{% endif %}</td>
+      <td>{% if answer.covered %}<b>Yes.</b> “{{ answer.quote }}”{% else %}<b>No.</b> {{ answer.because }}{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% endfor %}
+
+  {% if ruled_out or not this.reasons %}
+  <h2>What can't be the reason</h2>
+  {% for reason in ruled_out %}
+  <details><summary><b>{{ reason.source }}</b>, because {{ reason.problems | join(" and ") }}</summary>{% for line in reason.text.split("\n") %}<p>{{ line }}</p>{% endfor %}</details>
+  {% else %}
+  <p>This computer is in none of the company's lists, and no change was planned for this day.</p>
+  {% endfor %}
+  {% endif %}
+
+  <h2>Everything that {{ this.alert.src }} did</h2>
+  <div class="log">
+    {% for event in this.events %}
+    <div>{{ event.time[11:19] }}  {{ event.text }}{% if event.message %} <mark>{{ event.message }}</mark>{% endif %}</div>
+    {% endfor %}
+  </div>
+
+  {% if this.questions %}
+  <h2>What the AI looked up for its report</h2>
+  {% for question, answer in this.questions %}
+  <details><summary>{{ question }}</summary><pre>{{ answer }}</pre></details>
+  {% endfor %}
+  {% endif %}
+  <p class="about end">{{ this.model }} took {{ this.seconds | round | int }} seconds for this.</p>
+
+  <section class="decide">
+    {% if this.truth %}
+    <h2>{{ "That was right." if (this.truth == "harmless") == (this.closed_by is not none) else "That was wrong." }} This is {{ "an attack" if this.truth == "attack" else "harmless" }}.</h2>
+    <p>{{ this.why }}</p>
+    {% else %}
+    <form method="post" action="{{ link(this.id) }}">
+      <h2>{% if this.person %}You said that it is {{ "an attack" if this.person.says == "attack" else "harmless" }}.{% else %}What do you say?{% endif %}</h2>
+      <label for="note">What you found out, if you want to write it down</label>
+      <textarea id="note" name="note" rows="2">{{ this.person.note if this.person }}</textarea>
+      <button class="main" name="says" value="attack">It is an attack</button>
+      <button name="says" value="harmless">It is harmless</button>
+    </form>
+    {% endif %}
+  </section>
+{% endif %}
+</main>
+</body>
+</html>
