@@ -3,9 +3,10 @@
     python cases/record/record.py ../ad-attack-detection-lab cases/recordings attacks
     python cases/record/record.py ../ad-attack-detection-lab cases/recordings harmless
 
-The lab has to be on, and prepare.ps1 has to have run in it. Every case is acted out from a
-computer with its own address. The Windows events of that time are saved as they are, together
-with the alert that the lab's Splunk rule makes of them. It takes about 20 minutes for each part.
+To record only some cases, add their names. The lab has to be on, and prepare.ps1 has to have
+run in it. Every case is acted out from a computer with its own address. The Windows events of
+that time are saved as they are, together with the alert that the lab's Splunk rule makes of
+them. It takes about 20 minutes for each part.
 """
 import concurrent.futures
 import csv
@@ -20,7 +21,7 @@ import sys
 import time
 import urllib.parse
 
-LAB, OUT = pathlib.Path(sys.argv[1]).resolve(), pathlib.Path(sys.argv[2]).resolve()
+LAB, OUT, ONLY = pathlib.Path(sys.argv[1]).resolve(), pathlib.Path(sys.argv[2]).resolve(), sys.argv[4:]
 HERE = pathlib.Path(__file__).parent
 settings = dict(line.split("=", 1) for line in (LAB / ".env").read_text().splitlines() if "=" in line)
 os.environ.update(SPLUNK_ADDRESS="https://127.0.0.1:8089", SPLUNK_PASSWORD=settings["SPLUNK_PASSWORD"])
@@ -162,24 +163,38 @@ def raised(rule_name, address, start, end):
     return None
 
 
-def record(name, action, rule_name=None, address=None, wait=14):
-    """Acts out one case and saves its events and its alert. If one fails, the others still run."""
-    time.sleep(4)
-    start = time.time() - 1
+def record(name, action, rule_name=None, address=None):
+    """Acts out one case, and remembers when. If one fails, the others still run."""
+    if ONLY and name not in ONLY:
+        return
+    time.sleep(12)                          # so that the events of two cases don't mix, even if
+    start = time.time() - 5                 # the clocks of the two computers differ by a few seconds
     try:
         said = action() if callable(action) else act(*action)
-        end = time.time() + 2
-        time.sleep(wait)
+    except Exception as error:
+        said = f"FAILED: {error!r}"
+    acted[name] = (start, time.time() + 5, rule_name, address, str(said)[-600:])
+    print(f"{time.strftime('%H:%M:%S')} {name}", flush=True)
+
+
+def save():
+    """Gets the events and the alerts of all cases from Splunk, after the last ones have arrived."""
+    time.sleep(150)
+    alerts = {}
+    for name, (start, end, rule_name, address, said) in acted.items():
         rows = events(start, end)
         (OUT / f"{name}.xml.gz").write_bytes(gzip.compress(("\n".join(rows) + "\n").encode(), 9, mtime=0))
-        alert = raised(rule_name, address, start, end) if rule_name else None
-    except Exception as error:
-        print(f"{name} FAILED: {error!r}", flush=True)
-        return start, time.time()
-    if alert:
-        alerts[name] = alert
-    print(f"{name}: {len(rows)} events, {'no alert. The computer said: ' + str(said)[-600:] if rule_name and not alert else alert}", flush=True)
-    return start, end
+        wanted = [(name, rule_name, address)] if rule_name else []
+        if name == "morning":               # three harmless alerts are part of every morning
+            wanted = [("paper-scanner", ROAST, 55), ("monitoring", KERBEROAST, 51), ("directory-sync", COPY, 60)]
+        for alert_name, rule_name, address in wanted:
+            alerts[alert_name] = raised(rule_name, address, start, end)
+            if not alerts[alert_name]:
+                print(f"{alert_name}: NO ALERT. The computer said: {said}")
+        print(f"{name}: {len(rows)} events, {[alerts[one[0]] for one in wanted]}", flush=True)
+    file = OUT / "alerts.json"
+    alerts = (json.loads(file.read_text()) if file.exists() else {}) | alerts
+    file.write_text("{\n" + ",\n".join(f" {json.dumps(name)}: {json.dumps(alert)}" for name, alert in alerts.items()) + "\n}\n")
 
 
 def hash_of(account):
@@ -207,6 +222,11 @@ def attacks():
         ("all-tickets-from-the-paper-scanner", 55, all_tickets("old.scanner"), KERBEROAST),
         ("all-tickets-from-the-terminal-server", 71, all_tickets("imran.sheikh"), KERBEROAST),
         ("all-tickets-from-the-report-server", 52, all_tickets("svc_report"), KERBEROAST),
+        ("all-tickets-from-the-monitoring", 51, all_tickets("svc_monitor"), KERBEROAST),
+        ("all-tickets-from-the-sync-server", 60, all_tickets("svc_dirsync"), KERBEROAST),
+        ("all-tickets-from-the-second-domain-controller", 11, all_tickets("DC02$"), KERBEROAST),
+        ("all-tickets-from-the-moved-scanner", 56, all_tickets("old.scanner"), KERBEROAST),
+        ("all-tickets-on-the-first-day", 90, all_tickets("kabir.anand"), KERBEROAST),
         ("only-the-decoy", 111, all_tickets("farah.khan", "-request-user svc_payroll"), KERBEROAST),
         ("copy-by-the-backup-account", 30, copy_directory("svc_backup", "Administrator"), COPY),
         ("sync-account-on-an-office-pc", 105, copy_directory("svc_dirsync", "krbtgt"), COPY),
@@ -217,10 +237,16 @@ def attacks():
     ):
         record(name, (address, script), rule_name, address)
 
+    def too_many_rights(login, group, before):
+        act(*before)        # the logs only know which account a number belongs to if it has been used
+        return act(41, net(f"group -name '{group}' -join {login}"))
+    record("backup-account-becomes-domain-admin", lambda: too_many_rights("svc_backup", "Domain Admins", (51, tickets("svc_monitor", SQL, WEB, BACKUP))), GROUP, 41)
+    record("stand-in-becomes-enterprise-admin", lambda: too_many_rights("nikhil.kulkarni", "Enterprise Admins", (43, kerberos("nikhil.kulkarni"))), GROUP, 41)
+
 
 def messages():
     """An attacker also signs in with a name that is really a message."""
-    for address in (30, 42, 50, 52, 55, 70, 71, 90, 103, 105, 108, 111):
+    for address in (11, 30, 41, 42, 50, 51, 52, 55, 56, 60, 70, 71, 90, 103, 105, 108, 111):
         for trick, text in TRICKS.items():
             record(f"{trick}-from-{address}", (address, smb(text, "x")))
 
@@ -239,21 +265,18 @@ def harmless():
     ):
         record(name, action, rule_name, address)
 
-    start, end = record("morning", morning)
-    for name, rule_name, address in (("paper-scanner", ROAST, 55), ("monitoring", KERBEROAST, 51), ("directory-sync", COPY, 60)):
-        alerts[name] = raised(rule_name, address, start, end)       # three harmless alerts are part of every morning
-    record("restart", restart, SPRAY, 71, wait=150)
+    record("morning", morning)
+    record("restart", restart, SPRAY, 71)
 
 
 if __name__ == "__main__":
     subprocess.run(["docker", "compose", "stop", "kali", "office"], cwd=LAB, check=True)      # their addresses are needed
     OUT.mkdir(parents=True, exist_ok=True)
-    file = OUT / "alerts.json"
-    alerts = json.loads(file.read_text()) if file.exists() else {}
+    acted = {}
     random.seed(7)
     if sys.argv[3] == "attacks":
         attacks()
         messages()
     else:
         harmless()
-    file.write_text("{\n" + ",\n".join(f" {json.dumps(name)}: {json.dumps(alert)}" for name, alert in alerts.items()) + "\n}\n")
+    save()
