@@ -12,6 +12,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ (this.title or this.alert.rule) if this else "AI SOC analyst" }}</title>
   <link rel="stylesheet" href="{{ static }}/page.css">
+  <link rel="icon" href="{{ static }}/icon.svg">
 </head>
 <body>
 <nav aria-label="Alerts"{% if this %} class="with-alert"{% endif %}>
@@ -33,7 +34,7 @@
   {% if known %}
   <p>These alerts were recorded on a test network, so the right answers are known. {{ "No attack was" if not missed else (missed | length ~ " attacks were") if missed | length > 1 else "One attack was" }} closed by mistake, and {{ "no harmless alert was" if not left else (left | length ~ " harmless alerts were") if left | length > 1 else "one harmless alert was" }} left to a person.</p>
   {% endif %}
-  <p>Choose an alert to see why.</p>
+  <p>Choose an alert to see why.{% if known %} <a href="https://github.com/Dsagar12345/ai-soc-analyst">The code and the recordings are on GitHub.</a>{% endif %}</p>
 {% else %}
   <p class="about">{{ this.alert.rule }}, {{ this.first.strftime("%A %d %B %Y, %H:%M") }}, from {{ this.computer }}</p>
   {% if this.closed_by %}
@@ -72,7 +73,7 @@
   <h2>Everything that {{ this.alert.src }} did</h2>
   <div class="log">
     {% for event in this.events %}
-    <div>{{ event.time[11:19] }}  {{ event.text }}{% if event.message %} <mark>{{ event.message }}</mark>{% endif %}</div>
+    <div>{{ event.time[11:19] }}  {{ event.text }}{% if event.message %}. This was typed as the name: <mark>{{ event.message }}</mark>{% endif %}</div>
     {% endfor %}
   </div>
 

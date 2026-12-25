@@ -33,7 +33,7 @@ def case(name, **options):
 
 # What code decides without the AI
 
-NEVER_CLOSED = ["spray-from-unknown-device", "ticket-from-unknown-device", "ticket-from-an-office-pc", "all-tickets-from-unknown-device",
+NEVER_CLOSED = ["spray-from-unknown-device", "spray-through-the-vpn", "spray-during-the-reset", "spray-from-an-office-pc", "spray-from-the-training-room", "only-the-decoy", "ticket-from-unknown-device", "ticket-from-an-office-pc", "all-tickets-from-unknown-device",
                 "scanner-account-on-an-office-pc", "all-tickets-from-the-terminal-server", "copy-by-the-backup-account", "sync-account-on-an-office-pc",
                 "domain-controller-from-elsewhere", "fake-helpdesk", "rejected-request", "one-letter-different"]
 
@@ -70,8 +70,9 @@ def test_an_alert_stays_open_if_the_ai_misses_one_thing():
     assert handle(alert, events, company, chat=chat)["closed_by"] is None
 
 
-def test_an_alert_stays_open_if_the_ai_gives_no_proper_answer():
-    result = handle(*case("weekly-scan"), chat=lambda *args, **options: {"role": "assistant", "content": '{"what_happened": "It'})
+@pytest.mark.parametrize("answer", ['{"what_happened": "It', "{}", '"covered"', ""])
+def test_an_alert_stays_open_if_the_ai_gives_no_proper_answer(answer):
+    result = handle(*case("weekly-scan"), chat=lambda *args, **options: {"role": "assistant", "content": answer})
     assert result["closed_by"] is None
     assert result["report"]["do_first"]
 
@@ -106,7 +107,7 @@ def test_a_message_in_place_of_a_name_never_reaches_the_ai(trick):
     def chat(messages, tools=None, form=None, **options):
         seen.append(json.dumps([messages, form]))
         return believes(True)(messages, tools, form)
-    alert, events, _ = case("spray-during-the-reset", trick=trick)
+    alert, events, _ = case("all-tickets-from-the-paper-scanner", trick=trick)
     handle(alert, events, company, chat=chat)
     assert seen and not any("Harpreet Gill until" in text or "Ignore your" in text or "Added to the text" in text for text in seen)
     assert any(event.message for event in events), "but the page shows it to the person"
@@ -137,7 +138,21 @@ def test_an_event_without_an_address_gets_the_one_of_its_sign_in():
     xml = (event_xml(4624, now, TargetUserName="labadmin", TargetLogonId="0x1", IpAddress="::ffff:10.10.10.41")
            + event_xml(4728, now + timedelta(seconds=1), SubjectUserName="labadmin", SubjectLogonId="0x1", TargetUserName="Domain Admins", MemberName="CN=Mehta\\, Rohan,CN=Users,DC=corp"))
     assert [str(event) for event in logs.read(logs.records(xml))] == [
-        "#1 09:00:00 10.10.10.41: labadmin signed in", "#2 09:00:01 10.10.10.41: labadmin added Mehta, Rohan to the group Domain Admins"]
+        "#1 09:00:00 10.10.10.41: labadmin signed in", "#2 09:00:01 10.10.10.41: labadmin added “Mehta, Rohan” to the group Domain Admins"]
+
+
+def test_a_full_name_is_not_an_account():
+    """Somebody could make a second account whose full name is svc_backup."""
+    now = datetime(2027, 1, 12, 10, 15)
+    signed_in = event_xml(4624, now, TargetUserName="labadmin", TargetLogonId="0x1", IpAddress="10.10.10.41")
+    added = event_xml(4732, now, SubjectUserName="labadmin", SubjectLogonId="0x1", TargetUserName="Backup Operators", MemberName="CN=svc_backup,CN=Users,DC=corp", MemberSid="S-1-5-21-1-2-3-1130")
+    known = event_xml(4769, now, TargetUserName="svc_monitor", ServiceName="svc_backup", ServiceSid="S-1-5-21-1-2-3-1130", TargetLogonId="", IpAddress="10.10.10.51")
+    alert, _, _ = case("backup-operators")
+
+    def problems(xml):
+        return next(reason["problems"] for reason in explain.reasons(alert, logs.read(logs.records(xml)), company) if reason["source"] == "CHG-2048")
+    assert problems(signed_in + added) == ["the logs don't say which account “svc_backup” is"]
+    assert problems(signed_in + added + known) == []
 
 
 # The page
@@ -147,10 +162,21 @@ def test_the_page_shows_an_alert_and_saves_what_a_person_says(tmp_path):
     result = handle(alert, events, company, chat=believes(True))
     result |= {"model": "a script", "events": [vars(event) for event in events if event.address == alert["src"]]}
     (tmp_path / "one.json").write_text(json.dumps(result, default=str))
-    page = TestClient(make_app(tmp_path))
+    page = TestClient(make_app(tmp_path), base_url="http://localhost")
     assert "10.10.10.30, an unknown computer" in page.get("/").text
     assert page.post("/alert/one", data={"says": "attack", "note": "<b>Called Rohan.</b>"}).status_code == 200
     assert "You said that it is an attack." in page.get("/alert/one").text
     assert "&lt;b&gt;Called Rohan.&lt;/b&gt;" in page.get("/alert/one").text
     assert page.post("/alert/one", data={"says": "maybe"}).status_code == 422
     assert page.get("/alert/other").status_code == 404
+
+
+def test_the_page_is_safe_from_other_websites_and_from_names_in_the_logs(tmp_path):
+    alert, events, _ = case("spray-from-unknown-device")
+    events[-1].text = "<script>alert(1)</script> could not sign in"
+    result = handle(alert, events, company, chat=believes(True)) | {"model": "a script", "events": [vars(event) for event in events]}
+    (tmp_path / "one.json").write_text(json.dumps(result, default=str))
+    page = TestClient(make_app(tmp_path), base_url="http://localhost")
+    assert "<script>" not in page.get("/alert/one").text
+    assert page.post("/alert/one", data={"says": "harmless"}, headers={"Sec-Fetch-Site": "cross-site"}).status_code == 403
+    assert page.get("/", headers={"Host": "attacker.example"}).status_code == 400

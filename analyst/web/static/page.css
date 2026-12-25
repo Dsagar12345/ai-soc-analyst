@@ -49,6 +49,8 @@ mark {
 nav { background: var(--list); padding: 1.75rem 0 3rem; }
 nav h2 { font-size: 1.0625rem; font-weight: 700; padding: 1.5rem 1.25rem 0.4rem; }
 nav .name { font-size: 1.375rem; font-weight: 700; padding: 0 1.25rem; }
+nav .name a { color: inherit; text-decoration: none; }
+nav .name a:hover { text-decoration: underline; }
 nav ul { list-style: none; padding: 0; }
 nav li a {
   display: grid;
@@ -99,7 +101,8 @@ button { font: inherit; font-weight: 700; padding: 0.6rem 1.2rem; margin: 0.75re
 button.main { background: var(--ink); color: #fff; }
 
 @media (max-width: 52rem) {
-  body { display: block; }
+  body { display: flex; flex-direction: column; }
+  nav:not(.with-alert) { order: 2; }
   nav { padding-bottom: 1rem; }
   nav.with-alert ul, nav.with-alert h2 { display: none; }
   main { padding-top: 1.75rem; }

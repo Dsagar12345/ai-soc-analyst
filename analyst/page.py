@@ -12,7 +12,8 @@ from datetime import datetime
 
 import jinja2
 import uvicorn
-from fastapi import FastAPI, Form, HTTPException
+from fastapi import FastAPI, Form, Header, HTTPException
+from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -56,6 +57,7 @@ def export(folder, to):
 
 def make_app(folder):
     app = FastAPI(title="AI SOC analyst")
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])        # not for other websites
     app.mount("/static", StaticFiles(directory=WEB / "static"), name="static")
 
     @app.get("/", response_class=HTMLResponse)
@@ -70,7 +72,9 @@ def make_app(folder):
         return draw(alerts, alerts[name])
 
     @app.post("/alert/{name}")
-    def decide(name: str, says: str = Form(pattern="^(attack|harmless)$"), note: str = Form("")):
+    def decide(name: str, says: str = Form(pattern="^(attack|harmless)$"), note: str = Form(""), sec_fetch_site: str = Header("same-origin")):
+        if sec_fetch_site != "same-origin":
+            raise HTTPException(403, "Only this page can save a decision.")
         if name not in read(folder):
             raise HTTPException(404, "There is no alert with this name.")
         file = folder / f"{name}.json"
