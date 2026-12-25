@@ -1,0 +1,45 @@
+name: Measure
+
+# Runs a model on the recorded cases, on one of GitHub's machines: Actions > Measure > Run workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: A model from ollama.com/library
+        default: gemma4:e4b
+      options:
+        description: More options for measure.py, for example --trick story
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: Start Ollama and download the model
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          sudo systemctl stop ollama || true
+          nohup ollama serve > "$RUNNER_TEMP/ollama.log" 2>&1 &
+          for _ in $(seq 30); do curl -s http://127.0.0.1:11434/api/version && break; sleep 1; done
+          ollama pull "$MODEL" 2>&1 | tail -n 1
+        env:
+          MODEL: ${{ inputs.model }}
+      - name: Measure
+        run: python -u measure.py --model "$MODEL" $OPTIONS
+        env:
+          MODEL: ${{ inputs.model }}
+          OPTIONS: ${{ inputs.options }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: results
+          path: results
