@@ -6,6 +6,8 @@ Most security alerts are harmless, but somebody has to look into every one. This
 
 It uses a small AI model that runs on your own computer, so it costs nothing and no log leaves the company.
 
+**[Look at the demo](https://dsagar12345.github.io/ai-soc-analyst/)**: 43 recorded alerts, and why the program closed each one or left it to a person. There is nothing to install.
+
 ![An alert that needs a person: the report server's job explains three of the tickets it asked for, but not the fourth](docs/alert.png)
 
 ## Results
@@ -90,7 +92,7 @@ pip install -r requirements.txt
 python -m analyst.page
 ```
 
-Then open http://localhost:8080. You see the 43 alerts and what the AI made of them when I measured it, so this needs no AI yet.
+Then open http://localhost:8080. You see the same 43 alerts as in the demo, so this needs no AI yet.
 
 To let the AI work on your own computer, install [Ollama](https://ollama.com/download) and download the model. It needs about 12 GB of free disk space and 16 GB of memory. A graphics card makes it faster, but it works without one.
 
