@@ -1,0 +1,72 @@
+{
+ "alert": {
+  "sensor": "network",
+  "number": 1,
+  "kind": "exploit",
+  "rule": "Attack on a known weakness",
+  "src": "203.0.113.43",
+  "targets": [
+   "10.10.20.11"
+  ],
+  "port": 80,
+  "account": "",
+  "detail": "203.0.113.43 attacked port 80 (web) of SHOP01 3 times in less than a second: CVE-2021-41773. The server refused all of them.",
+  "first_seen": "2027-01-22 05:20:00",
+  "last_seen": "2027-01-22 05:20:00",
+  "times": 3,
+  "changed": 1798303845.590854,
+  "urgent": 1,
+  "worked": false,
+  "weaknesses": [
+   "CVE-2021-41773"
+  ],
+  "unnumbered": [],
+  "techniques": [
+   "T1190"
+  ],
+  "programs": [
+   "Apache/2.4.72",
+   "Debian"
+  ]
+ },
+ "closed_by": "SHOP01",
+ "reasons": [
+  {
+   "source": "CHG-2054",
+   "text": "CHG-2054, approved, Fri 22 Jan 13:00 to 15:00, asked by Nikhil Kulkarni, computers: INV01, WEB01, SHOP01, BLOG01, PARTS01, DEALER01, WIKI01, FILES01, DB01. INV01 looks for the first time which ports of our servers are open. It tries all of them, so that we get a list of the services.",
+   "problems": [
+    "it was planned for 13:00 to 15:00",
+    "it doesn't mention 203.0.113.43"
+   ]
+  },
+  {
+   "source": "SHOP01",
+   "how": "not there",
+   "text": "SHOP01, 10.10.20.11: The online shop. WordPress 7.2.0 without plugins and nothing else, on Apache 2.4.72 with PHP 8.4.29, on Debian 13. Its database is on DB01.",
+   "problems": [],
+   "there": [],
+   "covered": {
+    "CVE-2021-41773, Apache HTTP Server Path Traversal Vulnerability": {
+     "quote": "",
+     "because": "it runs Apache HTTP Server 2.4.72, and only version 2.4.49 has the weakness",
+     "covered": true
+    }
+   }
+  }
+ ],
+ "seconds": 0.0,
+ "model": "qwen3.5:4b",
+ "events": [
+  {
+   "time": "2027-01-22 05:20:00",
+   "address": "203.0.113.43",
+   "account": "",
+   "text": "tried the weakness Apache 2.4.49 - Path Traversal and Remote Code Execution (CVE-2021-41773) at port 80 of SHOP01 (10.10.20.11); the server answered 400: I don't understand this (3 times)",
+   "number": 1,
+   "member": "",
+   "group": "",
+   "message": "GET /icons/.%2e/%2e%2e/%2e%2e/%2e%2e/%2e%2e/%2e%2e/etc/passwd at 10.10.20.11"
+  }
+ ],
+ "decided_after": 0.0
+}

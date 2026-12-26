@@ -1,0 +1,76 @@
+{
+ "alert": {
+  "sensor": "network",
+  "number": 1,
+  "kind": "dos",
+  "rule": "Denial of service",
+  "src": "203.0.113.47",
+  "targets": [
+   "10.10.20.10"
+  ],
+  "port": 80,
+  "account": "",
+  "detail": "203.0.113.47 called port 80 (web) of WEB01 994 times in 61 s. 974 of these calls got no data back.",
+  "first_seen": "2027-01-20 20:40:00",
+  "last_seen": "2027-01-20 20:41:01",
+  "times": 994,
+  "changed": 1798305976.038827,
+  "urgent": 3,
+  "worked": false,
+  "weaknesses": [],
+  "unnumbered": [],
+  "techniques": [],
+  "programs": []
+ },
+ "closed_by": null,
+ "reasons": [
+  {
+   "source": "WEB01",
+   "text": "WEB01, 10.10.20.10: Our website. nginx on Alpine Linux with finished pages, and nothing else: no PHP, no Java, no database. Anybody on the internet can open it, so strangers look at all its ports every day. That is normal.",
+   "problems": [
+    "it does not cover this: 203.0.113.47, an address outside the company, flooded WEB01 with 994 calls in 61 seconds"
+   ],
+   "covered": {
+    "203.0.113.47, an address outside the company, flooded WEB01 with 994 calls in 61 seconds": {
+     "quote": "",
+     "because": "The text only says: strangers look at all its ports.",
+     "covered": false
+    }
+   }
+  },
+  {
+   "source": "CHG-2051",
+   "text": "CHG-2051, approved, Wed 20 Jan 20:00 to 21:00, asked by Nikhil Kulkarni, computers: WEB01. Load test of the website before the big sale. LoadPoint sends as many visitors as WEB01 can take, from 198.51.100.120.",
+   "problems": [
+    "it doesn't mention 203.0.113.47"
+   ]
+  },
+  {
+   "source": "CHG-2052",
+   "text": "CHG-2052, waiting for approval, Wed 20 Jan 21:00 to 22:00, asked by Nikhil Kulkarni, computers: PARTS01. The same load test for the catalogue of spare parts, also from 198.51.100.120.",
+   "problems": [
+    "it is waiting for approval",
+    "it was planned for 21:00 to 22:00",
+    "it doesn't mention 203.0.113.47",
+    "it doesn't mention WEB01"
+   ]
+  }
+ ],
+ "report": {},
+ "questions": [],
+ "seconds": 25.8,
+ "model": "qwen3.5:4b",
+ "events": [
+  {
+   "time": "2027-01-20 20:40:00",
+   "address": "203.0.113.47",
+   "account": "",
+   "text": "called port 80 (web) of WEB01 994 times in 61 s. 974 of these calls got no data back.",
+   "number": 1,
+   "member": "",
+   "group": "",
+   "message": ""
+  }
+ ],
+ "decided_after": 25.8
+}

@@ -1,0 +1,78 @@
+{
+ "alert": {
+  "sensor": "network",
+  "number": 1,
+  "kind": "dos",
+  "rule": "Denial of service",
+  "src": "198.51.100.120",
+  "targets": [
+   "10.10.20.10"
+  ],
+  "port": 80,
+  "account": "",
+  "detail": "198.51.100.120 called port 80 (web) of WEB01 30,119 times in 22 s. 471 of these calls got no data back.",
+  "first_seen": "2027-01-20 20:10:00",
+  "last_seen": "2027-01-20 20:10:21",
+  "times": 30119,
+  "changed": 1798305857.987646,
+  "urgent": 3,
+  "worked": false,
+  "weaknesses": [],
+  "unnumbered": [],
+  "techniques": [],
+  "programs": []
+ },
+ "closed_by": "CHG-2051",
+ "reasons": [
+  {
+   "source": "WEB01",
+   "text": "WEB01, 10.10.20.10: Our website. nginx on Alpine Linux with finished pages, and nothing else: no PHP, no Java, no database. Anybody on the internet can open it, so strangers look at all its ports every day. That is normal.",
+   "problems": [
+    "it does not cover this: 198.51.100.120, an address outside the company, flooded WEB01 with 30,119 calls in 21 seconds"
+   ],
+   "covered": {
+    "198.51.100.120, an address outside the company, flooded WEB01 with 30,119 calls in 21 seconds": {
+     "quote": "",
+     "because": "The text only says: strangers look at all its ports.",
+     "covered": false
+    }
+   }
+  },
+  {
+   "source": "CHG-2051",
+   "text": "CHG-2051, approved, Wed 20 Jan 20:00 to 21:00, asked by Nikhil Kulkarni, computers: WEB01. Load test of the website before the big sale. LoadPoint sends as many visitors as WEB01 can take, from 198.51.100.120.",
+   "problems": [],
+   "covered": {
+    "198.51.100.120 flooded WEB01 with 30,119 calls in 21 seconds": {
+     "quote": "LoadPoint sends as many visitors as WEB01 can take, from 198.51.100.120.",
+     "because": "The text only says: It simulates traffic to test the computer's capacity.",
+     "covered": true
+    }
+   }
+  },
+  {
+   "source": "CHG-2052",
+   "text": "CHG-2052, waiting for approval, Wed 20 Jan 21:00 to 22:00, asked by Nikhil Kulkarni, computers: PARTS01. The same load test for the catalogue of spare parts, also from 198.51.100.120.",
+   "problems": [
+    "it is waiting for approval",
+    "it was planned for 21:00 to 22:00",
+    "it doesn't mention WEB01"
+   ]
+  }
+ ],
+ "seconds": 50.4,
+ "model": "qwen3.5:4b",
+ "events": [
+  {
+   "time": "2027-01-20 20:10:00",
+   "address": "198.51.100.120",
+   "account": "",
+   "text": "called port 80 (web) of WEB01 30,119 times in 22 s. 471 of these calls got no data back.",
+   "number": 1,
+   "member": "",
+   "group": "",
+   "message": ""
+  }
+ ],
+ "decided_after": 50.4
+}

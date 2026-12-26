@@ -1,0 +1,9 @@
+# For gitleaks, a program that looks for secrets in a repo.
+# The recorded attacks contain one thing that looks like a key: the attack on CVE-2020-8657 tries the factory-set
+# key of a program, calculated for the addresses of my lab. It opens nothing.
+[extend]
+useDefault = true
+
+[allowlist]
+regexTarget = "match"
+regexes = ['''apiKey=[0-9a-f]{64}''']

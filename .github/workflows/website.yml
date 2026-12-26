@@ -1,10 +1,10 @@
 name: Website
 
-# Publishes the 43 alerts and what the AI made of them, so that anybody can look at them.
+# Publishes the recorded alerts and what the AI made of them, so that anybody can look at them.
 on:
   push:
     branches: [main]
-    paths: [analyst/**, cases/**, company/**, results/**, .github/workflows/website.yml]
+    paths: [analyst/**, cases/**, company/**, knowledge/**, results/**, .github/workflows/website.yml]
   workflow_dispatch:
 
 permissions:
