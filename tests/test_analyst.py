@@ -173,7 +173,7 @@ def test_the_page_shows_an_alert_and_saves_what_a_person_says(tmp_path):
     result = handle(alert, events, company, chat=believes(True))
     result |= {"model": "a script", "events": [vars(event) for event in events if event.address == alert["src"]]}
     (tmp_path / "one.json").write_text(json.dumps(result, default=str))
-    page = TestClient(make_app(tmp_path), base_url="http://localhost")
+    page = TestClient(make_app([tmp_path]), base_url="http://localhost")
     assert "10.10.10.30, an unknown computer" in page.get("/").text
     assert page.post("/alert/one", data={"says": "attack", "note": "<b>Called Rohan.</b>"}).status_code == 200
     assert "You said that it is an attack." in page.get("/alert/one").text
@@ -187,7 +187,7 @@ def test_the_page_is_safe_from_other_websites_and_from_names_in_the_logs(tmp_pat
     events[-1].text = "<script>alert(1)</script> could not sign in"
     result = handle(alert, events, company, chat=believes(True)) | {"model": "a script", "events": [vars(event) for event in events]}
     (tmp_path / "one.json").write_text(json.dumps(result, default=str))
-    page = TestClient(make_app(tmp_path), base_url="http://localhost")
+    page = TestClient(make_app([tmp_path]), base_url="http://localhost")
     assert "<script>" not in page.get("/alert/one").text
     assert page.post("/alert/one", data={"says": "harmless"}, headers={"Sec-Fetch-Site": "cross-site"}).status_code == 403
     assert page.get("/", headers={"Host": "attacker.example"}).status_code == 400

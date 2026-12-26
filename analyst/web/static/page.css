@@ -88,8 +88,13 @@ blockquote + table { margin-top: 0.9rem; }
 .log { font: 0.9375rem/1.7 "Atkinson Mono", ui-monospace, monospace; }
 .log div { padding-left: 5.5em; text-indent: -5.5em; overflow-wrap: anywhere; }
 
+.related { display: grid; grid-template-columns: max-content 1fr; gap: 0.4rem 1.25rem; margin: 0; }
+.related dd { margin: 0; }
+
 details { margin-top: 0.75rem; border-bottom: 1px solid var(--line); padding-bottom: 0.75rem; }
 summary { cursor: pointer; }
+summary span { display: block; padding-left: 1.25rem; text-indent: -0.75rem; }
+summary span::before { content: "• "; }
 details p { margin: 0.4rem 0 0 1.1rem; }
 details pre { font: 0.9375rem/1.6 "Atkinson Mono", ui-monospace, monospace; white-space: pre-wrap; margin: 0.6rem 0 0; }
 

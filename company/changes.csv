@@ -8,3 +8,8 @@ CHG-2046,approved,2027-01-11 09:00,2027-01-11 12:00,Priya Nair,TRAIN-01,"Six new
 CHG-2047,rejected,2027-01-14 12:00,2027-01-14 13:00,Tenzin Dorje,DISP-PC-03,"I want to be a domain admin, so that I can install the label printer myself. Harpreet: no, Nikhil installs it for you."
 CHG-2048,approved,2027-01-12 10:00,2027-01-12 11:00,Harpreet Gill,IT-PC-07,"The backup has to read the new file share as well, so svc_backup becomes a member of Backup Operators."
 CHG-2049,waiting for approval,2027-02-08 09:00,2027-02-12 18:00,Harpreet Gill,all,"Penetration test. The company SecureOps tries to break into our network and tells us what they found."
+CHG-2050,approved,2027-01-19 10:00,2027-01-19 17:00,Harpreet Gill,BLOG01,"Penetration test of the blog. SecureOps tries to break into BLOG01 from 198.51.100.77, with everything they have, and then tells us what they found. They don't touch anything else."
+CHG-2051,approved,2027-01-20 20:00,2027-01-20 21:00,Nikhil Kulkarni,WEB01,"Load test of the website before the big sale. LoadPoint sends as many visitors as WEB01 can take, from 198.51.100.120."
+CHG-2052,waiting for approval,2027-01-20 21:00,2027-01-20 22:00,Nikhil Kulkarni,PARTS01,"The same load test for the catalogue of spare parts, also from 198.51.100.120."
+CHG-2053,approved,2027-01-21 09:00,2027-01-21 13:00,Harpreet Gill,"VULN02, FILES01","VULN02 tries the most common passwords at FILES01, once, to see whether somebody uses one of them."
+CHG-2054,approved,2027-01-22 13:00,2027-01-22 15:00,Nikhil Kulkarni,"INV01, WEB01, SHOP01, BLOG01, PARTS01, DEALER01, WIKI01, FILES01, DB01","INV01 looks for the first time which ports of our servers are open. It tries all of them, so that we get a list of the services."

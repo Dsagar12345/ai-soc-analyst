@@ -28,12 +28,16 @@ def can(model):
         raise OSError("Ollama doesn't answer. Is it installed and running?") from error
 
 
-def say(body):
+def say(body, again=True):
     """The answer of the model, or an empty one if it takes too long. Then nothing is closed."""
     try:
         return call("/api/chat", body)["message"]
     except TimeoutError:
         return {"role": "assistant", "content": ""}
+    except urllib.error.HTTPError as error:
+        if error.code < 500 or not again:
+            raise
+        return say(body, again=False)       # the model has crashed, mostly because the memory was full. Ollama starts it again
 
 
 def fields(answer):

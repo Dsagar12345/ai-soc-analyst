@@ -84,15 +84,17 @@ def covers(reason, alert, events, company, warn=True, chat=model.chat, **options
     return read(reason["text"], who, f"{first:%A, %d %B %Y}", found, warn=warn, chat=chat, **options)
 
 
-def read(text, accounts, day, found, warn=True, chat=model.chat, **options):
-    """For each thing that happened: what the text says about it, a reason, and yes or no."""
+def read(text, accounts, day, found, warn=True, chat=model.chat, reader=READER, longest=None, **options):
+    """For each thing that happened: what the text says about it, a reason, and yes or no. The reason can be at most this long."""
     fields = {"quote": {"type": "string", "description": "The part of the text that speaks about this, copied word for word. Empty if there is none"},
               "because": {"type": "string", "description": "Whether this quote really says that this would happen, in at most fifteen words"},
               "covered": {"type": "boolean"}}
+    if longest:
+        fields["because"]["maxLength"] = longest
     form = {"type": "object", "required": found, "properties": dict.fromkeys(found, {"type": "object", "required": list(fields), "properties": fields})}
     who = "The accounts:\n" + "\n".join(f"- {account}: {about}" for account, about in accounts.items()) + "\n\n" if accounts else ""
     task = f"The text:\n{text}\n\n{who}What happened on {day}:\n" + "\n".join(f"- {thing}" for thing in found)
-    messages = [{"role": "system", "content": READER + (WARNING if warn else "")}, {"role": "user", "content": task}]
+    messages = [{"role": "system", "content": reader + (WARNING if warn else "")}, {"role": "user", "content": task}]
     answers = model.fields(chat(messages, form=form, **options)) or {}
     said = {thing: answers.get(thing) or {"quote": "", "because": "The AI gave no answer.", "covered": False} for thing in found}
     for one in said.values():

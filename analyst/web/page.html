@@ -32,7 +32,7 @@
 <main>
 {% if not (waiting or closed) %}
   <h1>No alerts yet</h1>
-  <p>Run <code>python -m analyst.watch</code> to get them from the lab's Splunk, or <code>python measure.py</code> to go through the recorded ones.</p>
+  <p>Run <code>python -m analyst.watch</code> to get them from one of the labs, or <code>python measure.py</code> to go through the recorded ones.</p>
 {% elif not this %}
   <h1>{{ closed | length }} of {{ (waiting + closed) | length }} alerts are closed. {{ waiting | length }} need a person.</h1>
   <p>For every alert, the program looks for a reason that somebody at the company has written down: what a computer is for, or a planned change. Code rules out what can't be true, and an AI reads the rest. If the reason covers everything that happened, the alert is closed. Otherwise a person gets a report.</p>
@@ -43,18 +43,58 @@
   {% endif %}
   <p>Choose an alert to see why.{% if known %} <a href="https://github.com/Dsagar12345/ai-soc-analyst">The code and the recordings are on GitHub.</a>{% endif %}</p>
 {% else %}
-  <p class="about">{{ this.alert.rule }}, {{ this.first.strftime("%A %d %B %Y, %H:%M") }}, from {{ this.computer }}</p>
+  <p class="about">{{ this.alert.rule }}, {{ this.first.strftime("%A %d %B %Y, %H:%M") }}, from {{ this.computer }}{% if this.target %}, at {{ this.target }}{% endif %}</p>
   {% if this.closed_by %}
+  {% set closing = this.reasons | rejectattr("problems") | selectattr("covered", "defined") | first %}
+  {% if closing and closing.how %}
+  <h1>Closed, because {{ "none of these weaknesses" if closing.covered | length > 1 else "this weakness" }} can{{ "" if closing.covered | length > 1 else "'t" }} be on {{ this.closed_by }}.</h1>
+  {% else %}
   <h1>Closed, because {{ this.closed_by }} explains all of it.</h1>
+  {% endif %}
   <p>{{ this.alert.detail }}</p>
   {% else %}
-  <h1>{{ this.title or "Nobody has written down a reason for this." }}</h1>
+  <h1>{{ this.title or ("This attack worked." if this.alert.worked else "Nobody has written down a reason for this.") }}</h1>
+  {% if this.report %}
   <p>{{ this.report.what_happened }}</p>
   <p>{{ this.report.why_it_matters }}</p>
   <p class="do-first"><strong>Do this first:</strong> {{ this.report.do_first }}</p>
+  {% else %}
+  <p>{{ this.alert.detail }}</p>
+  {% if this.waiting %}
+  <p>The AI is still finding out more. Its report will be here in some minutes.</p>
+  {% endif %}
+  {% endif %}
   {% endif %}
 
-  {% for reason in this.reasons if reason.covered %}
+  {% if techniques %}
+  <h2>What this is in MITRE ATT&amp;CK</h2>
+  {% for technique in techniques %}
+  <p><a href="https://attack.mitre.org/techniques/{{ technique.number.replace(".", "/") }}/">{{ technique.number }} {{ technique.name }}</a>
+    {%- if loop.first and technique.next %}. Of the {{ technique.groups }} groups that are known for this, many did more: {% for number, share in technique.next[:4] %}{{ names[number] }} ({{ "%.0f" | format(share * 100) }}%){% if not loop.last %}, {% endif %}{% endfor %}. So look for that too{% endif %}.</p>
+  {% endfor %}
+  {% endif %}
+
+  {% for reason in this.reasons if reason.covered and reason.how %}
+  <h2>Can {{ "these weaknesses" if reason.covered | length > 1 else "this weakness" }} be on {{ reason.source }}?</h2>
+  <blockquote><p>{{ reason.text }}</p></blockquote>
+  {% set open = reason.covered.items() | rejectattr("1.covered") | list %}
+  {% set out = reason.covered.items() | selectattr("1.covered") | list %}
+  {% for some in (open, out) if some %}
+  {% if some | length > 12 %}<details><summary>{{ some | length }} {{ "of them can't be there" if loop.last and some is sameas out else "of them could be there" }}</summary>{% endif %}
+  <table>
+    <tr><th scope="col">Weakness</th><th scope="col">Can it be there?</th></tr>
+    {% for thing, answer in some %}
+    <tr>
+      <td>{% if answer.covered %}{{ thing }}{% else %}<mark>{{ thing }}</mark>{% endif %}</td>
+      <td><b>{{ "No." if answer.covered else "Maybe." }}</b> {{ answer.because }}{% if answer.quote and answer.covered %} “{{ answer.quote }}”{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% if some | length > 12 %}</details>{% endif %}
+  {% endfor %}
+  {% endfor %}
+
+  {% for reason in this.reasons if reason.covered and not reason.how %}
   <h2>Does {{ reason.source }} explain it?</h2>
   <blockquote>{% for line in reason.text.split("\n") %}<p>{{ line }}</p>{% endfor %}</blockquote>
   <table>
@@ -71,7 +111,7 @@
   {% if ruled_out or not this.reasons %}
   <h2>What can't be the reason</h2>
   {% for reason in ruled_out %}
-  <details><summary><b>{{ reason.source }}</b>, because {{ reason.problems | join(" and ") }}</summary>{% for line in reason.text.split("\n") %}<p>{{ line }}</p>{% endfor %}</details>
+  <details><summary><b>{{ reason.source }}</b>{% if reason.problems | length > 2 %}. This speaks against it:{% for problem in reason.problems %}<span>{{ problem }}</span>{% endfor %}{% else %}, because {{ reason.problems | join(" and ") }}{% endif %}</summary>{% for line in reason.text.split("\n") %}<p>{{ line }}</p>{% endfor %}</details>
   {% else %}
   <p>This computer is in none of the company's lists, and no change was planned for this day.</p>
   {% endfor %}
@@ -79,10 +119,20 @@
 
   <h2>Everything that {{ this.alert.src }} did</h2>
   <div class="log">
-    {% for event in this.events %}
-    <div>{{ event.time[11:19] }}  {{ event.text }}{% if event.message %}. This was typed as the name: <mark>{{ event.message }}</mark>{% endif %}</div>
+    {% for event in this.events if not (related and event.text.startswith("(another alert)")) %}
+    <div>{{ event.time[11:19] }}  {{ event.text }}{% if event.message %}. {{ "The attacker sent" if this.target else "This was typed as the name" }}: <mark>{{ event.message }}</mark>{% endif %}</div>
     {% endfor %}
   </div>
+
+  {% if related %}
+  <h2>Other alerts about the same computers</h2>
+  <dl class="related">
+    {% for other in related %}
+    <dt>{{ other.first.strftime("%H:%M" if other.first.date() == this.first.date() else "%a %H:%M") }}</dt>
+    <dd><a href="{{ link(other.id) }}">{{ other.title or other.alert.rule }}</a> from {{ other.computer }}{% if other.target %} at {{ other.target }}{% endif %}{% if other.closed_by %} (closed){% endif %}</dd>
+    {% endfor %}
+  </dl>
+  {% endif %}
 
   {% if this.questions %}
   <h2>What the AI looked up for its report</h2>
@@ -98,6 +148,9 @@
     <p>{{ this.why }}</p>
     {% else %}
     <form method="post" action="{{ link(this.id) }}">
+      {% if this.said_before and not this.person %}
+      <p>On {{ this.said_before.at }}, you said that it is {{ "an attack" if this.said_before.says == "attack" else "harmless" }}{% if this.said_before.note %}: “{{ this.said_before.note }}”{% endif %}. Then it got worse.</p>
+      {% endif %}
       <h2>{% if this.person %}You said that it is {{ "an attack" if this.person.says == "attack" else "harmless" }}.{% else %}What do you say?{% endif %}</h2>
       <label for="note">What you found out, if you want to write it down</label>
       <textarea id="note" name="note" rows="2">{{ this.person.note if this.person }}</textarea>

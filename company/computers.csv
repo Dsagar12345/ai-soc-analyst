@@ -6,8 +6,12 @@ address,name,used by,about
 10.10.10.43,IT-PC-08,people,Nikhil Kulkarni's PC.
 10.10.10.50,VULN01,a program,"Vulnerability scanner. On Fridays at 10:00 it signs in as svc_scanner and asks for a ticket to every service account, svc_payroll included, to find weak passwords."
 10.10.10.51,MON01,a program,"Monitoring. Every few minutes, svc_monitor asks for tickets to svc_sql, svc_web and svc_backup, to see whether they still answer."
+10.10.10.53,VULN02,a program,"Vulnerability scanner for the servers. On Saturdays from 02:00 to 04:00 it goes through all ports of the servers in 10.10.20.0/24, and tries known attacks on their websites, to find missing updates."
+10.10.10.54,BACK01,a program,Backup of the drawings. Every night at 01:00 it signs in at FILES01 with SSH and copies the new ones.
 10.10.10.52,REP01,a program,"Makes the weekly sales report on Mondays at 11:00. svc_report collects the numbers from svc_sql, svc_web and svc_backup."
 10.10.10.55,SCAN-2F,a program,"Paper scanner on the second floor. Every few minutes, old.scanner signs in and saves the scanned pages on DC01. It is so old that Windows can't check its password first."
+10.10.10.57,MON02,a program,"Monitoring of the servers. Every server in 10.10.20.0/24 calls its port 8443 every few seconds, to say that it is still alive."
+10.10.10.58,INV01,a program,Keeps the list of our computers and programs.
 10.10.10.60,SYNC01,a program,"Copies accounts and passwords from the domain to Microsoft 365 every few minutes, as svc_dirsync."
 10.10.10.70,VPN01,people,VPN. Everybody who works from home comes in through this address.
 10.10.10.71,TS01,people,Terminal server. Many people work on it at the same time.
@@ -27,3 +31,13 @@ address,name,used by,about
 10.10.10.113,PUR-PC-02,people,Lakshmi Menon's PC.
 10.10.10.114,PROD-PC-03,people,Sana Qureshi's PC.
 10.10.10.115,DISP-PC-03,people,Tenzin Dorje's PC.
+10.10.20.10,WEB01,a program,"Our website. nginx on Alpine Linux with finished pages, and nothing else: no PHP, no Java, no database. Anybody on the internet can open it, so strangers look at all its ports every day. That is normal."
+10.10.20.11,SHOP01,a program,"The online shop. WordPress 7.2.0 without plugins and nothing else, on Apache 2.4.72 with PHP 8.4.29, on Debian 13. Its database is on DB01."
+10.10.20.12,BLOG01,a program,"The old blog. WordPress 7.0.1 on Apache with PHP, on Debian 13. Nobody has touched it since the summer."
+10.10.20.13,PARTS01,a program,The catalogue of spare parts. A Java program on Tomcat that somebody wrote for us years ago.
+10.10.20.14,DEALER01,a program,The portal for our dealers. Java.
+10.10.20.15,WIKI01,a program,"The old wiki of the production, on Apache 2.4.49. It should have been switched off long ago."
+10.10.20.16,FILES01,a program,"Drawings for our suppliers. They sign in from outside with SFTP, each with a key of their own. Only BACK01 uses a password."
+10.10.20.17,DB01,a program,Database of SHOP01 and BLOG01. MariaDB 11.8.
+10.20.0.10,LAB01,a program,"The server in the lab of the network attack detector. Apache 2.4.72 with finished pages, on Debian. SSH and FTP to look after it."
+10.20.0.40,LAB02,people,"The office in the same lab. Somebody opens pages there, moves files and signs in to LAB01."

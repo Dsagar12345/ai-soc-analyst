@@ -1,6 +1,8 @@
 """What the company knows about itself: its computers, its accounts and its planned changes."""
 import csv
 import pathlib
+import re
+from calendar import day_name, month_name
 from dataclasses import dataclass
 from datetime import datetime
 
@@ -31,6 +33,8 @@ class Company:
         self.computers = {row["address"]: (row["name"], row["about"]) for row in rows("computers.csv")}
         self.machines = {row["name"] for row in rows("computers.csv") if row["used_by"] == "a program"}
         self.accounts = {row["account"]: row["about"] for row in rows("accounts.csv")}
+        self.words = {word.lower().rstrip("s") for text in [*self.accounts.values(), *(name for name, _ in self.computers.values())] for word in re.findall(r"[\w-]+", text)} | {name.lower() for name in [*day_name, *month_name]}
+        self.understood = {}                                  # what the AI has made of the notes about servers
         self.changes = {}
         for row in rows("changes.csv"):
             row |= {when: datetime.fromisoformat(row[when]) for when in ("start", "end")}

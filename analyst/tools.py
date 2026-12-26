@@ -2,6 +2,8 @@
 import re
 from datetime import date, time
 
+from .knowledge import Knowledge, describe, explain
+
 MOST = 40       # lines in one answer
 
 
@@ -17,16 +19,19 @@ TOOLS = [
     tool("planned_changes", "Lists the changes that are planned for one day.", day="For example 2027-01-13"),
     tool("search_logs", "Shows what an address or an account did, from about ten minutes before the alert to a few minutes after it.",
          word="One address or account, for example 10.10.10.42 or asha.verma", after="Optional. Only events after this time, for example 09:15", before="Optional. Only events before this time"),
+    tool("look_up_technique", "Finds a technique of attackers in MITRE ATT&CK: what it is, its number, and what attackers who use it often do next.", words="Its number or a few words, for example T1190 or password spraying"),
 ]
+WEAKNESS = tool("look_up_weakness", "Shows the official record of a weakness: which programs and versions have it, what an attacker can do with it, and whether attackers use it.", number="For example CVE-2021-44228")
 
 
 class Tools:
-    def __init__(self, company, events):
-        self.company, self.events, self.answers = company, events, set()
+    def __init__(self, company, events, knowledge=None):
+        self.company, self.events, self.knowledge, self.answers = company, events, knowledge or Knowledge(), set()
 
     def ask(self, name, inputs):
         """Answers one question. A wrong question gets an answer too, so that the AI can ask again."""
-        question = {"search_company": self.search_company, "planned_changes": self.planned_changes, "search_logs": self.search_logs}.get(name)
+        question = {"search_company": self.search_company, "planned_changes": self.planned_changes, "search_logs": self.search_logs,
+                    "look_up_technique": self.look_up_technique, "look_up_weakness": self.look_up_weakness}.get(name)
         if not question:
             return f"There is no tool called {name}."
         try:
@@ -58,6 +63,13 @@ class Tools:
                  and (not after or event.time.time() >= clock(after)) and (not before or event.time.time() <= clock(before))]
         rest = f"\nThere are {len(found) - MOST} more events. Ask for a later time to see them." if len(found) > MOST else ""
         return ("\n".join(map(str, found[:MOST])) or f"The logs have no event with {word}.") + rest
+
+    def look_up_technique(self, words):
+        return "\n\n".join(explain(one, self.knowledge) for one in self.knowledge.find(words)) or f"MITRE ATT&CK has nothing about {words}."
+
+    def look_up_weakness(self, number):
+        found = self.knowledge.weakness(number)
+        return describe(found) if found else f"There is no record of {number}."
 
 
 def mentions(text, word):
