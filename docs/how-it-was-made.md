@@ -106,11 +106,11 @@ The obvious way is to train the AI on what people decide. I didn't do that, for 
 
 - **Nobody can take it back.** Somebody will decide something wrong one day. Then it should be enough to change this one answer. But a model can't forget one example out of a thousand.
 - **It can't say why.** "It is the same as on 19 January, and Asha wrote that this is the backup" is a reason that a person can check. "The model has learned that" isn't.
-- **An attacker can teach it too.** [About 250 texts were enough](https://arxiv.org/abs/2510.07192) to plant a hidden behaviour in models of any size. And an attacker can cause as many alerts as he likes.
+- **An attacker can teach it too.** In [an experiment](https://arxiv.org/abs/2510.07192), 250 texts were enough to plant a back door in small and in big models. And an attacker can cause as many alerts as he likes.
 
 So the program keeps a list of decisions, and the AI stays as it is. Every decision has a name and a date, and one click switches it off.
 
-A list can be poisoned too. If an AI writes into its own memory, one sentence from an attacker is enough, and [it still works weeks later](https://arxiv.org/abs/2503.03704). So here, only a click of a person writes into it. What an attacker has written never gets into the list, and neither does what the AI thinks about an alert.
+A list can be poisoned too. If an AI writes into its own memory, an attacker [only has to talk to it](https://arxiv.org/abs/2503.03704) to put something false there. So here, only a click of a person writes into it. What an attacker has written never gets into the list, and neither does what the AI thinks about an alert.
 
 ## What is the same?
 

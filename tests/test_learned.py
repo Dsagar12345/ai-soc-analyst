@@ -9,7 +9,7 @@ from datetime import date, datetime
 import pytest
 from fastapi.testclient import TestClient
 
-from analyst import cases, files, notes, stories, watch
+from analyst import cases, files, network, notes, stories, watch
 from analyst.company import FOLDER, Company
 from analyst.knowledge import Knowledge
 from analyst.learned import AGAIN, Learned, not_then
@@ -360,3 +360,17 @@ def test_the_examples_on_the_website(tmp_path):
     assert "Closed, because the same was harmless before." in pages["weather-widget-2"] and "this is new: 198.51.100.66" in pages["weather-widget-4"]
     links = {link for page in pages.values() for link in re.findall(r'href="([\w.-]+)\.html', page)}
     assert links <= set(pages), "and every link leads somewhere"
+
+
+def test_a_scan_with_one_more_computer_is_something_else():
+    """The detector shows only the first connections of a scan, but it has a list of all computers."""
+    raw = now("port-scan-from-an-office-pc")
+    all_of_them = sorted({one["target"] for one in raw["evidence"]})
+    learned = Learned(company)
+    before, events = network.take(raw | {"targets": all_of_them}, company=company)
+    learned.decide("first", before, events, "harmless", "", datetime(2027, 1, 19))
+    learned.close_the_same("first", "2099-01-01")
+    for targets, problems in ((all_of_them, 0), ([*all_of_them, "10.10.30.99"], 1)):
+        alert, events = network.take(raw | {"targets": targets}, company=company)
+        (reason,) = learned.reasons(alert, events)
+        assert len(reason["problems"]) == problems and alert["targets"] == sorted(targets)

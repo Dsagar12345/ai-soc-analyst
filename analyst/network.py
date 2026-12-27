@@ -64,7 +64,8 @@ def take(raw, others=(), company=None, shift=timedelta()):
     def when(seconds):
         return (datetime.fromtimestamp(seconds) + shift).replace(microsecond=0)
     findings = raw.get("findings", [])
-    targets = sorted({raw["target"], *(row["target"] for row in raw.get("evidence", []) if raw["kind"] == "scan")}, key=ipaddress.ip_address)
+    scanned = raw.get("targets") or [row["target"] for row in raw.get("evidence", [])]          # the second is only some of them, but older detectors know no more
+    targets = sorted({raw["target"], *(scanned if raw["kind"] == "scan" else [])}, key=ipaddress.ip_address)
     alert = {"sensor": "network", "number": raw["id"], "kind": raw["kind"], "rule": KINDS.get(raw["kind"], raw["kind"]), "src": raw["source"], "targets": targets, "port": raw["port"],
              "account": "", "detail": called(raw["detail"], company), "first_seen": str(when(raw["first_seen"])), "last_seen": str(when(raw["last_seen"])), "times": raw["connections"], "changed": raw["last_seen"],
              "urgent": raw["urgent"], "worked": raw["kind"] == "exploit" and raw["urgent"] == 3,
