@@ -52,8 +52,8 @@ def put_together(note, today, kind, words="nothing"):
         return found
     hours, rest = clocks(note)
     ends = last_day(rest, today)
-    if kind == "ends" and not ends and not limited(rest):
-        kind = "goes on"                    # "on Saturdays" is no end
+    if kind == "ends" and not limited(rest) and not last_day(re.sub(DAY, " ", rest, flags=re.I), today):
+        kind = "goes on"                    # "on Saturdays" is no end, and "every Thursday" isn't either
     doubts = []
     if kind == "ends":
         if not ends:

@@ -4,7 +4,8 @@
   {"like": "bot-in-the-office", "start": "2027-01-19 09:10", "right": "closed", "why": "The same the next day."},
   {"like": "bot-in-the-office", "start": "2027-01-25 14:00", "right": "closed", "why": "The same a week later."},
   {"like": "bot-in-the-office", "start": "2027-01-19 09:30", "right": "a person", "why": "It calls somebody else.", "change": {"words": {"203.0.113.80": "198.51.100.66"}}},
-  {"like": "bot-in-the-office", "start": "2027-01-20 11:00", "right": "a person", "why": "Another computer does it now, and nobody has looked at that one.", "change": {"words": {"10.10.10.42": "10.10.10.103"}}},
+  {"like": "bot-in-the-office", "start": "2027-01-20 11:00", "right": "closed", "why": "Karan has the same widget on his PC.", "change": {"words": {"10.10.10.42": "10.10.10.103"}}},
+  {"like": "bot-on-the-blog", "start": "2027-01-22 16:45", "right": "a person", "why": "This time it is a server, and nobody looks at the weather there."},
   {"like": "bot-in-the-office", "start": "2027-01-20 16:00", "right": "a person", "why": "The same two computers, but another port.", "change": {"port": 4444}}
  ],
  "load-test-of-the-catalogue": [

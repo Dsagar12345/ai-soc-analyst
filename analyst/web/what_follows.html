@@ -46,7 +46,7 @@
       {% elif said %}
       <p>This is how the program has understood your note.{% if said.unsure %} <mark>Please look closely, because {{ said.unsure }}.</mark>{% endif %}</p>
       {% endif %}
-      <p>The program can close it, but only if it is exactly the same: {{ decision.what }}</p>
+      <p>The program can close it, but only if it is exactly the same: {{ decision.what }}{% if decision.who in ("a PC", "a server") %} Only the caller can be another {{ decision.who[2:] }}, because it is the service that matters.{% endif %}</p>
       <div class="when">
         <label>until<input type="date" name="until" value="{{ (said.until or in_three_months) | string | truncate(10, True, "") }}" min="{{ today }}" max="{{ in_a_year }}" required></label>
         <label>at this time of day<input type="text" name="hours" value="{% for one in said.hours or [] %}{{ one[0] if one[0] == one[1] else one | join("-") }}{{ ", " if not loop.last }}{% endfor %}" placeholder="any time" pattern="{{ hours_pattern }}" title="02:00, or 02:00-04:00, or both with a comma"></label>

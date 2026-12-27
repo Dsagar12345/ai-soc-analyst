@@ -311,21 +311,20 @@ def test_the_detector_gets_to_know_what_a_person_decides(detector, tmp_path):  #
     shutil.copytree(FOLDER, tmp_path / "company", ignore=shutil.ignore_patterns("decisions.json"))
     learned, waiting = Learned(company, tmp_path / "company" / "decisions.json"), {}
     watch.first_look(watch.from_the_detector(detector, tmp_path, company, knowledge, learned, waiting), waiting, company, knowledge, learned, chat=says(False))
-    watch.pass_on(detector, tmp_path, learned)
+    watch.pass_on(detector, tmp_path)
     assert not Detector.told, "the AI's own decisions stay here"
     page = open_page(tmp_path, reads("goes on"))
     file, = tmp_path.glob("*.json")
     page.post(f"/alert/{file.stem}", data={"says": "attack", "note": "Rohan's PC & more"})
     for _ in range(2):
-        watch.pass_on(detector, tmp_path, Learned(company, learned.file))
-    assert Detector.told == [("/alert/7", {"verdict": ["attack"], "note": ["Rohan's PC & more"], "until": [""]})], "and only once"
+        watch.pass_on(detector, tmp_path)
+    assert Detector.told == [("/alert/7", {"verdict": ["attack"], "note": ["Rohan's PC & more"]})], "and only once"
     page.post(f"/alert/{file.stem}", data={"says": "harmless", "note": ""})
-    page.post(f"/alert/{file.stem}/again", data={"until": str(date.today())})
-    watch.pass_on(detector, tmp_path, Learned(company, learned.file))
-    assert Detector.told[-1] == ("/alert/7", {"verdict": ["harmless"], "note": [""], "until": [str(date.today())]})
+    watch.pass_on(detector, tmp_path)
+    assert Detector.told[-1] == ("/alert/7", {"verdict": ["harmless"], "note": [""]}), "somebody has changed their mind"
     Detector.alerts = [now("port-scan-from-an-office-pc", id=7, source="10.10.10.99")]
     page.post(f"/alert/{file.stem}", data={"says": "attack", "note": ""})
-    watch.pass_on(detector, tmp_path, Learned(company, learned.file))
+    watch.pass_on(detector, tmp_path)
     assert len(Detector.told) == 2, "the detector has started again, and its number 7 is another alert now"
 
 

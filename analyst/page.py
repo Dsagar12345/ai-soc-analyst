@@ -85,7 +85,7 @@ def about(this, alerts, learned):
 def conflict(this, learned):
     """An earlier decision that the same was an attack. Then nobody can teach the program that it is harmless."""
     alert, events = this["alert"], files.events(this)
-    return next((decision for name, decision in learned.decisions.items() if name != this["id"] and decision["says"] == "attack" and learned.kind(decision) == learned.kind(alert) and not learned.new(decision, alert, events)), None)
+    return next((decision for name, decision in learned.decisions.items() if name != this["id"] and decision["says"] == "attack" and learned.like(decision, alert) and not learned.new(decision, alert, events)), None)
 
 
 def export(folders, to, company):

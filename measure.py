@@ -117,7 +117,14 @@ def notes_of_people(use, **options):
 
 def learning(folder, **options):
     """A person decides about the first alert of each story, and always takes what the program suggests. What happens to the others?"""
-    company, rows = Company(), []
+    company, rows, answers = Company(), [], {}
+
+    def chat(*messages, **more):             # the three ways ask the same questions
+        question = json.dumps([messages, more], default=str)
+        if question not in answers:
+            answers[question] = model.chat(*messages, **more)
+        return answers[question]
+    options |= {"chat": chat}
     for story, alerts in json.loads((cases.FOLDER / "learning.json").read_text(encoding="utf-8")).items():
         learned, ignores_the_note, muted = Learned(company), Learned(company), set()
         learned.sample = ignores_the_note.sample = lambda: False                 # every alert counts here, so none goes to a person by chance

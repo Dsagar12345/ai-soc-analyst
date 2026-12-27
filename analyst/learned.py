@@ -56,6 +56,12 @@ class Learned:
     def saved(self):
         return files.read(self.file) if self.file and self.file.exists() else {}
 
+    def who(self, alert):
+        """Who has to do it again. A service on the internet is harmless for every PC, or for none, but a server has no business there."""
+        if alert.get("kind") == "control" and self.company and alert["src"] in self.company.computers:
+            return "a server" if self.company.computers[alert["src"]][0] in self.company.machines else "a PC"
+        return alert["src"]
+
     # What a person says
 
     def change(self, name, **more):
@@ -71,9 +77,9 @@ class Learned:
         """Remembers what this alert was about, exactly as the person has seen it."""
         if says == "attack":
             for other, decision in self.decisions.items():
-                if decision.get("again") and other != name and self.kind(decision) == self.kind(alert) and not self.new(decision, alert, events):
+                if decision["again"] and other != name and self.like(decision, alert) and not self.new(decision, alert, events):
                     self.change(other, again=None, over=f"On {the_day(now)}, the same was an attack.")
-        return self.change(name, at=f"{now:%Y-%m-%d %H:%M}", when=alert["first_seen"], says=says, note=note, rule=alert["rule"], outside=from_outside(alert), src=alert["src"], what=self.names(alert["detail"]),
+        return self.change(name, at=f"{now:%Y-%m-%d %H:%M}", when=alert["first_seen"], says=says, note=note, rule=alert["rule"], outside=from_outside(alert), src=alert["src"], who=self.who(alert), what=self.names(alert["detail"]),
                            things=things(alert, events), times=alert.get("times", 1), urgent=alert.get("urgent", 0), taken_over=taken_over(alert, events) if says == "attack" else [], clean=[],
                            again=None, over=None, understood=None)
 
@@ -92,9 +98,9 @@ class Learned:
 
     # What follows from it
 
-    @staticmethod
-    def kind(alert):
-        return alert["rule"], alert["src"], from_outside(alert) if "first_seen" in alert else alert["outside"]
+    def like(self, decision, alert):
+        """Whether an alert is of the same kind, and about the same computer. It can still have something new in it."""
+        return (decision["rule"], decision["who"]) == (alert["rule"], self.who(alert))
 
     def names(self, text):
         return network.called(text, self.company) if self.company else text
@@ -115,7 +121,7 @@ class Learned:
         attacks, every = self.share(alert)
         found = []
         for name, decision in self.decisions.items():
-            if not decision.get("again") or self.kind(decision) != self.kind(alert):
+            if not decision["again"] or not self.like(decision, alert):
                 continue
             problems = self.new(decision, alert, events) + not_then(decision["again"], datetime.fromisoformat(alert["first_seen"]))
             if alert.get("worked"):

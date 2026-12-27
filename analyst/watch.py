@@ -78,23 +78,22 @@ def ask(address, path):
         return json.load(answer)
 
 
-def pass_on(address, folder, learned):
+def pass_on(address, folder):
     """Tells the detector what a person has decided here, so that it learns from it too. The decisions of the AI stay here."""
     for file in folder.glob("*.json"):
         result = files.read(file)
-        said, alert, again = result.get("person"), result["alert"], learned.decisions.get(file.stem, {}).get("again")
-        news = said and said | {"until": again["until"] if again and not again["weekdays"] and not again["hours"] else ""}
-        if not said or alert.get("sensor") != "network" or result.get("told") == news:
+        said, alert = result.get("person"), result["alert"]
+        if not said or alert.get("sensor") != "network" or result.get("told") == said:
             continue
         try:
             there = ask(address, f"alerts/{alert['number']}")
             if there["source"] == alert["src"] and str(datetime.fromtimestamp(there["first_seen"]).replace(microsecond=0)) == alert["first_seen"]:         # after a new start, the numbers begin again
-                form = {"verdict": said["says"], "note": said["note"], "until": news["until"]}
+                form = {"verdict": said["says"], "note": said["note"]}
                 local.open(f"{address.rstrip('/')}/alert/{alert['number']}", urllib.parse.urlencode(form).encode(), timeout=60).close()
         except urllib.error.HTTPError as error:
             if error.code != 404:
                 raise
-        files.write(file, files.read(file) | {"told": news})
+        files.write(file, files.read(file) | {"told": said})
 
 
 def from_the_detector(address, folder, company, knowledge, learned, waiting=()):
@@ -180,7 +179,7 @@ if __name__ == "__main__":
             new = from_the_detector(args.detector, args.alerts, company, knowledge, learned, waiting) if args.detector else from_the_lab(args.alerts, password, waiting)
             first_look(new, waiting, company, knowledge, learned)
             if args.detector:
-                pass_on(args.detector, args.alerts, learned)
+                pass_on(args.detector, args.alerts)
             if waiting:
                 one_report(waiting, company, knowledge, learned)
                 continue
