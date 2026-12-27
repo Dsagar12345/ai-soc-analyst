@@ -162,7 +162,7 @@ I tried this with 17 stories. In each one, a person decides about an alert, and 
 | This program, with `qwen3.5:4b` | 24 of 26 | 0 of 33 |
 <!-- end learning -->
 
-The two harmless alerts that stayed open are about a supplier with an old password. "He can't change it before March", says the note, and the program wasn't sure what that means. Even without any memory, it closed three alerts by mistake: the job of a computer still explained what it did, but an attacker had control of it by then. Now, one "it is an attack" is enough to prevent that.
+The two harmless alerts that stayed open are about a supplier with an old password. "He can't change it before March", says the note, and the program wasn't sure what that means. Even without any memory, it closed three alerts by mistake: the job of a computer still explained what it did, but an attacker had control of it, or of its account, by then. Now, one "it is an attack" is enough to prevent that.
 
 The notes are the hard part, so I wrote 60 of them. I used 30 to find out [how to read them](docs/how-it-was-made.md#reading-the-note). This is what the program made of the other 30:
 
