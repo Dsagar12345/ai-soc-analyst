@@ -1,4 +1,5 @@
 name: Measure
+run-name: Measure ${{ inputs.model }} ${{ inputs.options }}
 
 # Runs a model on the recorded cases, on one of GitHub's machines: Actions > Measure > Run workflow.
 on:
