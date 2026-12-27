@@ -13,6 +13,7 @@ import pathlib
 import re
 import ssl
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta
@@ -20,6 +21,7 @@ from datetime import datetime, timedelta
 from . import files, logs, model, network
 from .company import FOLDER, Company
 from .knowledge import Knowledge
+from .learned import Learned
 from .work import decide, reasons, with_report
 
 SPLUNK = "https://127.0.0.1:8089"
@@ -71,19 +73,40 @@ def from_the_lab(folder, password, waiting=()):
         yield file, alert, events_around(alert, password)
 
 
-def from_the_detector(address, folder, company, knowledge, waiting=()):
+def ask(address, path):
+    with local.open(f"{address.rstrip('/')}/api/{path}", timeout=60) as answer:
+        return json.load(answer)
+
+
+def pass_on(address, folder, learned):
+    """Tells the detector what a person has decided here, so that it learns from it too. The decisions of the AI stay here."""
+    for file in folder.glob("*.json"):
+        result = files.read(file)
+        said, alert, again = result.get("person"), result["alert"], learned.decisions.get(file.stem, {}).get("again")
+        news = said and said | {"until": again["until"] if again and not again["weekdays"] and not again["hours"] else ""}
+        if not said or alert.get("sensor") != "network" or result.get("told") == news:
+            continue
+        try:
+            there = ask(address, f"alerts/{alert['number']}")
+            if there["source"] == alert["src"] and str(datetime.fromtimestamp(there["first_seen"]).replace(microsecond=0)) == alert["first_seen"]:         # after a new start, the numbers begin again
+                form = {"verdict": said["says"], "note": said["note"], "until": news["until"]}
+                local.open(f"{address.rstrip('/')}/alert/{alert['number']}", urllib.parse.urlencode(form).encode(), timeout=60).close()
+        except urllib.error.HTTPError as error:
+            if error.code != 404:
+                raise
+        files.write(file, files.read(file) | {"told": news})
+
+
+def from_the_detector(address, folder, company, knowledge, learned, waiting=()):
     """The alerts of the network attack detector from the last day. If one goes on, it comes again, but only if it has got worse."""
-    def ask(path):
-        with local.open(f"{address.rstrip('/')}/api/{path}", timeout=60) as answer:
-            return json.load(answer)
-    rows = [row for row in ask("alerts") if not row["verdict"] and row["last_seen"] > time.time() - 86400]          # nobody has decided it there yet
+    rows = [row for row in ask(address, "alerts") if not row["verdict"] and row["last_seen"] > time.time() - 86400]          # nobody has decided it there yet
     for row in sorted(rows, key=lambda row: row["last_seen"]):
         file = folder / (re.sub(r"[^a-z0-9.]+", "-", f"{datetime.fromtimestamp(row['first_seen']):%Y-%m-%d-%H%M%S}-{row['kind']}-{row['source']}-{row['id']}".lower()) + ".json")
         before = known(file, waiting)
         if before and [before["alert"][key] for key in ("changed", "times", "urgent")] == [row["last_seen"], row["connections"], row["urgent"]]:
             continue
-        alert, events = network.take(ask(f"alerts/{row['id']}"), rows, company)
-        if before and not worse(alert, before["alert"]) and (not before["closed_by"] or still_explained(before, alert, events, company, knowledge)):
+        alert, events = network.take(ask(address, f"alerts/{row['id']}"), rows, company)
+        if before and not worse(alert, before["alert"]) and (not before["closed_by"] or still_explained(before, alert, events, company, knowledge, learned)):
             save(file, before | {"alert": alert}, events)
             continue
         yield file, alert, events
@@ -95,21 +118,21 @@ def worse(now, before):
     return more or now["urgent"] > before["urgent"] or len(str(now["times"])) > len(str(before["times"]))
 
 
-def still_explained(before, alert, events, company, knowledge):
+def still_explained(before, alert, events, company, knowledge, learned):
     """A planned change ends some time, and then it explains nothing anymore."""
-    return any(reason["source"] == before["closed_by"] and not reason["problems"] for reason in reasons(alert, events, company, knowledge))
+    return any(reason["source"] == before["closed_by"] and not reason["problems"] for reason in reasons(alert, events, company, knowledge, learned))
 
 
 def save(file, result, events):
     files.write(file, result | {"events": [vars(event) for event in events if event.address == result["alert"]["src"]]})
 
 
-def first_look(new, waiting, company, knowledge, **options):
+def first_look(new, waiting, company, knowledge, learned, **options):
     """Decides about every new alert at once, so that nobody has to wait for the reports."""
     for file, alert, events in new:
-        result = decide(alert, events, company, knowledge, **options) | {"model": options.get("model", model.MODEL)}
+        result = decide(alert, events, company, knowledge, learned, **options) | {"model": options.get("model", model.MODEL)}
         waiting.pop(file, None)
-        if not result["closed_by"]:
+        if not result["closed_by"] and not result.get("sample"):
             result |= {"waiting": True}
             waiting[file] = result, events
         if file.exists() and (said := files.read(file).get("person")):
@@ -118,11 +141,21 @@ def first_look(new, waiting, company, knowledge, **options):
         print(f"{alert['rule']} from {alert['src']}: {'closed, because ' + result['closed_by'] + ' explains it' if result['closed_by'] else 'for a person'}", flush=True)
 
 
-def one_report(waiting, company, knowledge, **options):
+def opened_again(folder, waiting):
+    """The alerts that a decision has opened again get a report too. Those that a person has dealt with don't need one anymore."""
+    for file in folder.glob("*.json"):
+        result = files.read(file)
+        if result.get("person") or result["closed_by"]:
+            waiting.pop(file, None)
+        elif result.get("came_back") and result.get("waiting") and file not in waiting:
+            waiting[file] = result, files.events(result)
+
+
+def one_report(waiting, company, knowledge, learned, **options):
     """Writes the most urgent report that is missing, and of those the newest."""
     file = max(waiting, key=lambda file: (waiting[file][0]["alert"].get("urgent", 0), waiting[file][0]["alert"]["first_seen"]))
     result, events = waiting[file]
-    result = with_report(result, events, company, knowledge, **options)
+    result = with_report(result, events, company, knowledge, learned, **options)
     waiting.pop(file)
     save(file, files.read(file) | {key: result[key] for key in ("report", "questions", "seconds")} | {"waiting": False}, events)      # a person may have decided in the meantime
     print(f"  The report about {result['alert']['rule']} from {result['alert']['src']} is ready.", flush=True)
@@ -142,9 +175,14 @@ if __name__ == "__main__":
     print("Waiting for alerts. Press Ctrl+C to stop.", flush=True)
     while True:
         try:
-            first_look(from_the_detector(args.detector, args.alerts, company, knowledge, waiting) if args.detector else from_the_lab(args.alerts, password, waiting), waiting, company, knowledge)
+            learned = Learned(company, args.company / "decisions.json")
+            opened_again(args.alerts, waiting)
+            new = from_the_detector(args.detector, args.alerts, company, knowledge, learned, waiting) if args.detector else from_the_lab(args.alerts, password, waiting)
+            first_look(new, waiting, company, knowledge, learned)
+            if args.detector:
+                pass_on(args.detector, args.alerts, learned)
             if waiting:
-                one_report(waiting, company, knowledge)
+                one_report(waiting, company, knowledge, learned)
                 continue
         except OSError as error:
             print(f"Not yet: {error} Trying again later.", flush=True)

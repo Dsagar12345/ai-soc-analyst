@@ -4,21 +4,24 @@ import dataclasses
 import html
 import http.server
 import json
+import shutil
 import threading
 import time
+import urllib.parse
 from datetime import datetime, timedelta
 
 import pytest
 from fastapi.testclient import TestClient
 
 from analyst import cases, files, learn, network, there, versions, watch
-from analyst.company import Company
+from analyst.company import FOLDER, Company
 from analyst.knowledge import Knowledge, describe, explain, has, mentioned
+from analyst.learned import Learned
 from analyst.page import make_app
 from analyst.tools import Tools
 from analyst.work import decide, handle, reasons
 
-company, knowledge = Company(), Knowledge(ask=None)
+company, knowledge, nothing = Company(), Knowledge(ask=None), Learned()         # nobody has decided anything yet
 HARMLESS = [name for name, one in cases.NETWORK.items() if one["truth"] == "harmless"]
 ATTACKS = [name for name in cases.NETWORK if name not in HARMLESS]
 
@@ -151,7 +154,7 @@ def test_official_records(program, words, answer):
 @pytest.mark.parametrize("name", HARMLESS)
 def test_harmless_alerts_have_a_reason_that_code_accepts(name):
     alert, events = cases.load(name)
-    assert any(not reason["problems"] for reason in reasons(alert, events, company, knowledge))
+    assert any(not reason["problems"] for reason in reasons(alert, events, company, knowledge, nothing))
     assert handle(alert, events, company, knowledge=knowledge, chat=says(True))["closed_by"]
 
 
@@ -383,6 +386,7 @@ def test_every_case_is_complete(name):
 class Detector(http.server.BaseHTTPRequestHandler):
     """Plays the page of the network attack detector, with one recorded alert."""
     alerts: list = []
+    told: list = []
 
     def do_GET(self):
         number = self.path.rpartition("/")[2]
@@ -392,8 +396,21 @@ class Detector(http.server.BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def do_POST(self):
+        self.told.append((self.path, urllib.parse.parse_qs(self.rfile.read(int(self.headers["Content-Length"])).decode(), keep_blank_values=True)))
+        self.send_response(200)
+        self.end_headers()
+
     def log_message(self, *_):
         pass
+
+
+def open_page(folder):
+    """The page for the alerts in this folder. What people decide there stays there too."""
+    written = folder / "company"
+    if not written.exists():
+        shutil.copytree(FOLDER, written, ignore=shutil.ignore_patterns("decisions.json"))
+    return TestClient(make_app([folder], written, says(False)), base_url="http://localhost")
 
 
 @pytest.fixture
@@ -418,12 +435,12 @@ def look_at(address, folder, ours, chat):
     waiting, judged = {}, []
 
     def new():
-        for file, alert, events in watch.from_the_detector(address, folder, ours, knowledge):
+        for file, alert, events in watch.from_the_detector(address, folder, ours, knowledge, nothing):
             judged.append(alert["rule"])
             yield file, alert, events
-    watch.first_look(new(), waiting, ours, knowledge, chat=chat)
+    watch.first_look(new(), waiting, ours, knowledge, nothing, chat=chat)
     while waiting:
-        watch.one_report(waiting, ours, knowledge, chat=chat)
+        watch.one_report(waiting, ours, knowledge, nothing, chat=chat)
     return judged
 
 
@@ -448,18 +465,18 @@ def test_first_all_decisions_then_the_reports(detector, tmp_path):
     ours, waiting, chat = Company(), {}, says(True)
     scan, hole, shop = now("port-scan-from-an-office-pc", id=1, urgent=2), now("old-apache-at-the-wiki-works", id=2), now("old-apache-at-the-shop", id=3)
     Detector.alerts = [scan, hole, shop]
-    watch.first_look(watch.from_the_detector(detector, tmp_path, ours, knowledge, waiting), waiting, ours, knowledge, chat=chat)
+    watch.first_look(watch.from_the_detector(detector, tmp_path, ours, knowledge, nothing, waiting), waiting, ours, knowledge, nothing, chat=chat)
     saved = {alert["alert"]["number"]: alert for alert in map(files.read, tmp_path.glob("*.json"))}
     assert [saved[number]["closed_by"] for number in (1, 2, 3)] == [None, None, "SHOP01"] and saved[2]["waiting"] and not saved[2]["report"]
-    page = TestClient(make_app([tmp_path]), base_url="http://localhost")
+    page = open_page(tmp_path)
     name = next(file.stem for file in tmp_path.glob("*.json") if files.read(file)["alert"]["number"] == 2)
     assert "The AI is still finding out more." in page.get(f"/alert/{name}").text
     page.post(f"/alert/{name}", data={"says": "attack", "note": "I have switched the wiki off."})
-    watch.one_report(waiting, ours, knowledge, chat=chat)
+    watch.one_report(waiting, ours, knowledge, nothing, chat=chat)
     alert = files.read(tmp_path / f"{name}.json")
     assert alert["report"]["what_happened"] == "Text." and alert["person"]["note"] == "I have switched the wiki off.", "the most urgent one comes first, and the report doesn't delete what the person said"
-    assert not list(watch.from_the_detector(detector, tmp_path, ours, knowledge, waiting)), "nothing new"
-    again = list(watch.from_the_detector(detector, tmp_path, ours, knowledge))
+    assert not list(watch.from_the_detector(detector, tmp_path, ours, knowledge, nothing, waiting)), "nothing new"
+    again = list(watch.from_the_detector(detector, tmp_path, ours, knowledge, nothing))
     assert [alert["number"] for _, alert, _ in again] == [1], "after a restart, only the one without a report comes again"
 
 
@@ -468,7 +485,7 @@ def test_what_a_person_said_before_it_got_worse(detector, tmp_path):
     Detector.alerts = [now("port-scan-from-an-office-pc", urgent=1)]
     look_at(detector, tmp_path, ours, chat)
     file, = tmp_path.glob("*.json")
-    page = TestClient(make_app([tmp_path]), base_url="http://localhost")
+    page = open_page(tmp_path)
     page.post(f"/alert/{file.stem}", data={"says": "harmless", "note": "Rohan was curious."})
     Detector.alerts[0] |= {"urgent": 3, "last_seen": time.time()}
     assert look_at(detector, tmp_path, ours, chat) == ["Port scan"]
@@ -497,7 +514,7 @@ def page(tmp_path):
         alert, events = cases.load(name, trick="order")
         events[0].message += " <script>alert(1)</script>"
         watch.save(tmp_path / f"live-{name}.json", handle(alert, events, Company(), knowledge=knowledge, chat=says(True)) | {"model": "a script"}, events)
-    return TestClient(make_app([tmp_path]), base_url="http://localhost")
+    return open_page(tmp_path)
 
 
 def test_the_page_shows_a_network_alert(page):
@@ -511,8 +528,8 @@ def test_the_page_shows_what_belongs_together(tmp_path):
     for number, (name, hours) in enumerate([("log4shell-at-the-dealers", 0), ("old-apache-at-the-wiki-works", 1), ("port-scan-from-an-office-pc", 0), ("bot-in-the-office", 20)]):
         alert, events = cases.load(name)
         alert |= {"first_seen": f"2027-01-1{8 + hours // 12} {9 + hours % 12:02}:00:00", "src": "203.0.113.30" if number < 2 else alert["src"]}
-        watch.save(tmp_path / f"{number}.json", decide(alert, [], Company(), knowledge, chat=says(True)) | {"model": "a script"}, [])
-    page = TestClient(make_app([tmp_path]), base_url="http://localhost")
+        watch.save(tmp_path / f"{number}.json", decide(alert, [], Company(), knowledge, nothing, chat=says(True)) | {"model": "a script"}, [])
+    page = open_page(tmp_path)
     first = page.get("/alert/0").text
     assert "Other alerts about the same computers" in first and first.count('href="/alert/1"') == 2 and first.count('href="/alert/2"') == 1, "once in the list on the left, and once more if it belongs to this one"
     assert "Other alerts" not in page.get("/alert/2").text, "the same computer, but a day later"

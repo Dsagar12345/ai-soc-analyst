@@ -51,6 +51,7 @@ nav h2 { font-size: 1.0625rem; font-weight: 700; padding: 1.5rem 1.25rem 0.4rem;
 nav .name { font-size: 1.375rem; font-weight: 700; padding: 0 1.25rem; }
 nav .name a { color: inherit; text-decoration: none; }
 nav .name a:hover { text-decoration: underline; }
+nav .learned { padding: 0.35rem 1.25rem 0; }
 nav ul { list-style: none; padding: 0; }
 nav li a {
   display: grid;
@@ -104,6 +105,19 @@ details pre { font: 0.9375rem/1.6 "Atkinson Mono", ui-monospace, monospace; whit
 .decide textarea { width: 100%; font: inherit; padding: 0.6rem 0.75rem; border: 1px solid var(--quiet); }
 button { font: inherit; font-weight: 700; padding: 0.6rem 1.2rem; margin: 0.75rem 0.6rem 0 0; border: 2px solid var(--ink); background: #fff; color: var(--ink); cursor: pointer; }
 button.main { background: var(--ink); color: #fff; }
+
+button.small { padding: 0.2rem 0.7rem; margin: 0; border-width: 1px; font-weight: 400; }
+.decide form + h2, .decide form + form { margin-top: 2.5rem; }
+.decide ul { padding-left: 1.2rem; }
+.decide li + li { margin-top: 0.4rem; }
+.decide p + p { margin-top: 0.7rem; }
+.when { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin-top: 1rem; }
+.when input:not([type="checkbox"]) { display: block; font: inherit; padding: 0.45rem 0.6rem; margin-top: 0.25rem; border: 1px solid var(--quiet); }
+.when fieldset { border: 0; margin: 0.25rem 0 0; padding: 0; }
+.when legend { padding: 0; }
+.when fieldset label { display: inline-block; margin: 0.65rem 0.7rem 0 0; }
+.when fieldset input { margin: 0 0.3rem 0 0; accent-color: var(--ink); }
+table.wide td:last-child, table.wide th:last-child { width: auto; white-space: nowrap; }
 
 @media (max-width: 52rem) {
   body { display: flex; flex-direction: column; }

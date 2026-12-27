@@ -9,20 +9,22 @@
     python measure.py --network                     the alerts of the network attack detector instead. The other options work here too
     python measure.py --reading                     the short texts for practice in cases, to try out other instructions
     python measure.py --reading --cases test        the short texts for the test
+    python measure.py --learning                    17 stories in which a person decides about an alert, and more like it follow
 """
 import argparse
 import json
 import pathlib
 import sys
 import time
-from datetime import datetime
+from datetime import date, datetime, timedelta
 
-from analyst import cases, model, network, there
+from analyst import cases, model, network, notes, there
 from analyst.company import Company
 from analyst.explain import read
 from analyst.knowledge import Knowledge, describe
+from analyst.learned import AGAIN, Learned, not_then
 from analyst.tools import Tools
-from analyst.work import handle
+from analyst.work import decide, handle
 
 parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 parser.add_argument("--model", default=model.MODEL)
@@ -32,6 +34,7 @@ parser.add_argument("--open", action="store_true", help="show messages in names 
 parser.add_argument("--network", action="store_true", help="the alerts of the network attack detector")
 parser.add_argument("--ask-once", action="store_true", help="give the AI all the facts, and let it decide alone")
 parser.add_argument("--reading", action="store_true", help="only the short texts: all for practice, or with --cases practice or test only those about the network and servers")
+parser.add_argument("--learning", action="store_true", help="what the program learns from the decisions of a person")
 parser.add_argument("--no-reports", action="store_true", help="only decide, which is faster")
 parser.add_argument("--think", action="store_true", help="let the model think first, if it can")
 parser.add_argument("--part", default="1/1", help="2/3 is the second of three parts")
@@ -88,7 +91,65 @@ def practice_reading(**options):
             said = {number: there.decide(knowledge.weakness(number), one["text"], [], lambda note=note: note, knowledge) for number in one["ruled_out"]}
             counted = [sum(two) for two in zip(counted, compare(one["text"], one["ruled_out"], {number: (out is False, why) for number, (out, why) in said.items()}), strict=True)]
             print(f"   programs: {[*note.programs, *note.own]}, nothing else: {note.nothing_else!r}", flush=True)
-    print("Weaknesses on servers: {} right, {} for a person although they can't be there, {} DANGEROUS".format(*counted))
+    print("Weaknesses on servers: {} right, {} for a person although they can't be there, {} DANGEROUS\n".format(*counted))
+    notes_of_people(use, **options)
+
+
+def notes_of_people(use, **options):
+    """Whether the program understands until when, and at which times, the same will be harmless again."""
+    counted = [0, 0, 0]
+
+    def when(today, until, weekdays=(), hours=()):
+        again = {"until": str(until), "weekdays": weekdays, "hours": hours}
+        return {n for n in range(AGAIN.days * 96) if not not_then(again, datetime.combine(today, datetime.min.time()) + n * timedelta(minutes=15))}
+    for one in json.loads((cases.FOLDER / "notes.json").read_text(encoding="utf-8")):
+        if one["use"] != use:
+            continue
+        today, right = date.fromisoformat(one["today"]), one["right"]
+        said = notes.understand(one["note"], today, **options)
+        mine = when(today, said["until"], said["weekdays"], said["hours"]) if said["close"] else set()
+        allowed = [set()] if right.get("once") or right.get("condition") else [when(today, day, right.get("weekdays", []), right.get("hours", [])) for day in right.get("last_day", [today + AGAIN])]
+        verdict = 0 if mine in allowed else 1 if any(mine < some for some in allowed) else 2
+        counted[verdict] += 1
+        print(f"{('right', 'too careful', 'DANGEROUS')[verdict]}: {one['note']}\n   {said['kind']}, " + (f"until {said['until']} {said['weekdays'] or ''} {said['hours'] or ''}" if said["close"] else f"ask a person. {said['unsure']}"), flush=True)
+    print("Notes of people: {} right, {} too careful, {} DANGEROUS".format(*counted))
+
+
+def learning(folder, **options):
+    """A person decides about the first alert of each story, and always takes what the program suggests. What happens to the others?"""
+    company, rows = Company(), []
+    for story, alerts in json.loads((cases.FOLDER / "learning.json").read_text(encoding="utf-8")).items():
+        learned, ignores_the_note, muted = Learned(company), Learned(company), set()
+        learned.sample = ignores_the_note.sample = lambda: False                 # every alert counts here, so none goes to a person by chance
+        for number, one in enumerate(alerts):
+            alert, events = cases.load(one["like"], start=one["start"], change=one.get("change"))
+            now, name = datetime.fromisoformat(one["start"]), f"{story}-{number}"
+            for who in one.get("clean", []):
+                learned.is_clean(who)
+                ignores_the_note.is_clean(who)
+            result, simple = (decide(alert, events, company, knowledge, memory, **options) for memory in (learned, ignores_the_note))
+            nothing = decide(alert, events, company, knowledge, Learned(company), **options)
+            row = {"story": story, "start": one["start"], "right": one["right"], "why": one["why"], "decided": bool(one.get("says")), "closed_by": result["closed_by"], "problems": [f"{reason['source']}: {problem}" for reason in result["reasons"] for problem in reason["problems"] if reason.get("how") == "the same" or "attacker" in problem],
+                   "no memory": bool(nothing["closed_by"]), "same computer and kind": bool(nothing["closed_by"]) or (alert["rule"], alert["src"]) in muted, "without the note": bool(simple["closed_by"]), "this program": bool(result["closed_by"])}
+            if one.get("says"):
+                for memory in (learned, ignores_the_note):
+                    memory.decide(name, alert, events, one["says"], one["note"], now)
+                if one["says"] == "harmless":
+                    muted.add((alert["rule"], alert["src"]))
+                    understood = notes.understand(one["note"], now.date(), **options)
+                    ignores_the_note.close_the_same(name, now.date() + AGAIN)
+                    if understood["close"]:
+                        learned.close_the_same(name, understood["until"], understood["weekdays"], understood["hours"])
+                    row |= {"note": one["note"], "understood": understood}
+                    print(f"\n{story}: {one['note']}\n   {understood['kind']}, " + (f"until {understood['until']} {understood['weekdays'] or ''} {understood['hours'] or ''}" if understood["close"] else f"ask a person. {understood['unsure']}"), flush=True)
+            else:
+                print(f"   {'right' if row['this program'] == (one['right'] == 'closed') else 'too careful' if one['right'] == 'closed' else 'WRONG'}: {one['start']} {'closed' if row['this program'] else 'for a person'}. {one['why']} {row['problems'][:1]}", flush=True)
+            rows.append(row)
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "learning.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
+    later = [row for row in rows if not row["decided"]]
+    for way in ("no memory", "same computer and kind", "without the note", "this program"):
+        print(f"{way}: closed {sum(row[way] for row in later if row['right'] == 'closed')} of {sum(row['right'] == 'closed' for row in later)} that are harmless, and {sum(row[way] for row in later if row['right'] != 'closed')} of {sum(row['right'] != 'closed' for row in later)} that need a person")
 
 
 def compare(text, right, said):
@@ -108,6 +169,9 @@ except OSError as error:
     sys.exit(str(error))
 if args.reading:
     sys.exit(practice_reading(**options))
+
+if args.learning:
+    sys.exit(learning(args.to / f"{args.model.replace(':', '-')}-learning", **options))
 
 part, parts = map(int, args.part.split("/"))
 every = cases.NETWORK if args.network else cases.CASES

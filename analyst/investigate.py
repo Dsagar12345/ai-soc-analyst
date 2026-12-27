@@ -4,6 +4,7 @@ import re
 from . import explain, model, network
 from .explain import times
 from .knowledge import describe
+from .learned import the_day
 from .tools import TOOLS, WEAKNESS, Tools
 
 ROUNDS, QUESTIONS = 3, 6        # how often the AI can ask before it has to write its report, and how much at once
@@ -37,7 +38,7 @@ FORM = {"type": "object", "required": ["what_happened", "why_it_matters", "do_fi
     "techniques": {"type": "array", "items": {"type": "string"}, "description": "The numbers of the techniques in MITRE ATT&CK that fit, for example T1190. Only numbers that you have seen here"}}}
 
 
-def investigate(alert, tried, company, events, knowledge, warn=True, chat=model.chat, **options):
+def investigate(alert, tried, company, events, knowledge, learned, warn=True, chat=model.chat, **options):
     """The report, and the questions that led to it."""
     tools, (first, last) = Tools(company, events, knowledge), times(alert)
     on_the_network = alert.get("sensor") == "network"
@@ -50,6 +51,7 @@ def investigate(alert, tried, company, events, knowledge, warn=True, chat=model.
              *(f"What the company has written down about {address}:\n{tools.ask('search_company', {'word': address})}" for address in [alert["src"], *alert.get("targets", [])[:1]]),
              f"What could have explained the alert, but does not:\n{why_not}",
              *weaknesses(tried, knowledge),
+             *earlier(alert, learned),
              "In short:\n" + "\n".join(f"- {thing}" for thing in ([network.statement(alert, company)] if on_the_network else explain.statements(alert, events))),
              "In MITRE ATT&CK, this is:\n" + "\n".join(tools.ask("look_up_technique", {"words": number}) for number in known[:1]),
              f"What {alert['src']} did, from the logs:\n{tools.ask('search_logs', {'word': alert['src']})}"]
@@ -72,6 +74,13 @@ def investigate(alert, tried, company, events, knowledge, warn=True, chat=model.
     seen = set(re.findall(r"T\d{4}(?:\.\d{3})?", "\n".join(facts + [found for _, found in questions])))
     report["techniques"] = list(dict.fromkeys(known + [number for number in report.get("techniques", []) if number in seen and number in knowledge.techniques]))      # the AI can't make one up
     return report, questions
+
+
+def earlier(alert, learned):
+    """What people have found out about the same computers and accounts before."""
+    found = learned.before(None, alert)[:5]
+    return ["What people have decided about earlier alerts with the same computers or accounts:\n" + "\n".join(
+        f"- {the_day(one['when'])}: {one['rule']}. {one['what']} They said: {'an attack' if one['says'] == 'attack' else 'harmless'}.{' ' + one['note'] if one['note'] else ''}" for _, one in found)] if found else []
 
 
 def technique(alert):

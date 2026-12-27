@@ -1,0 +1,43 @@
+{%- macro entry(case) %}
+      <li><a href="{{ link(case.id) }}"{% if this and case.id == this.id %} aria-current="page"{% endif %}>
+        <time datetime="{{ case.first.isoformat() }}">{{ case.first.strftime("%H:%M") }}</time>
+        <span>{{ case.title or case.alert.rule }}</span>
+        <small>{{ case.first.strftime("%a %d %b") }}, {{ case.computer }}{% if case.person %}. <b>You said: {{ case.person.says }}</b>{% endif %}</small>
+      </a></li>
+{%- endmacro -%}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}AI SOC analyst{% endblock %}</title>
+  <meta name="description" content="Security alerts, and why an AI closed each one or left it to a person.">
+  <link rel="stylesheet" href="{{ static }}/page.css">
+  <link rel="icon" href="{{ static }}/icon.svg">
+{% if reading %}
+  <meta http-equiv="refresh" content="3">
+{% endif %}
+</head>
+<body>
+<nav aria-label="Alerts"{% if this %} class="with-alert"{% endif %}>
+  <p class="name"><a href="{{ home }}">AI SOC analyst</a></p>
+{% if learned %}
+  <p class="learned"><a href="{{ learned }}">What it has learned</a></p>
+{% endif %}
+  <h2>For a person: {{ waiting | length }}</h2>
+  <ul>{% for case in waiting %}{{ entry(case) }}{% endfor %}
+  </ul>
+  {% if decided %}
+  <h2>Decided by a person: {{ decided | length }}</h2>
+  <ul>{% for case in decided %}{{ entry(case) }}{% endfor %}
+  </ul>
+  {% endif %}
+  <h2>Closed: {{ closed | length }}</h2>
+  <ul>{% for case in closed %}{{ entry(case) }}{% endfor %}
+  </ul>
+</nav>
+<main>
+{% block main %}{% endblock %}
+</main>
+</body>
+</html>

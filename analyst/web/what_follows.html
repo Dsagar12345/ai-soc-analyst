@@ -1,0 +1,58 @@
+{% macro list(alerts) %}
+{% for other in alerts %}<a href="{{ link(other.id) }}">{{ other.title or other.alert.rule }} on {{ other.first | the_day }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
+{% endmacro %}
+{% set closed_too = effect | selectattr("closed_by") | list %}
+{% set open_again = effect | rejectattr("closed_by") | list %}
+    {% if decision.says == "attack" %}
+    <h2>What the program does now</h2>
+    <ul>
+      {% for who in decision.taken_over if who not in decision.clean %}
+      <li>Nothing explains the alerts of {{ name_of(who) }} anymore, until somebody <a href="{{ learned }}">says that it is clean again</a>.</li>
+      {% endfor %}
+      {% if reason and reason.how == "not there" %}
+      <li>The program had closed this alert, because of the note about {{ reason.source }}. If the note is wrong, please correct it, or other alerts are closed because of it too.</li>
+      {% endif %}
+      {% if open_again %}
+      <li>These alerts were closed, and are open again: {{ list(open_again) }}.</li>
+      {% endif %}
+    </ul>
+    {% elif decision.again %}
+    <h2>If the same happens again, it will be closed.</h2>
+    <p>That is until {{ decision.again.until | the_day }}{% for one in decision.again.hours %}{{ ", " if loop.first else " and " }}{{ "at " ~ one[0] if one[0] == one[1] else "from " ~ one[0] ~ " to " ~ one[1] }}{% endfor %}{% if decision.again.weekdays %}, only on {{ decision.again.weekdays | join(", ") }}{% endif %}. If there is anything new, like another computer or another weakness, it comes to you. So does one of ten, or nobody would notice a mistake.</p>
+    {% if attacks > every * 0.05 %}
+    <p><mark>But {{ attacks }} of {{ every }} alerts of this kind were attacks.</mark> As long as it is more than one of twenty, the program asks you anyway, and only shows you your note.</p>
+    {% endif %}
+    {% if closed_too %}
+    <p>These alerts were the same, and are closed now: {{ list(closed_too) }}.</p>
+    {% endif %}
+    <form method="post" action="{{ link(this.id) }}/ask"><button>No, always ask me</button></form>
+    {% elif conflict %}
+    <h2>If the same happens again, the program will ask you.</h2>
+    <p>On {{ conflict.at | the_day }}, somebody said that the same was an attack{% if conflict.note %}: “{{ conflict.note }}”{% endif %}. So it is never closed just because it was harmless this time.</p>
+    {% elif reading %}
+    <h2>What if the same happens again?</h2>
+    <p>The AI is reading your note. This can take a minute.</p>
+    {% else %}
+    {% set said = decision.understood or {} %}
+    <form method="post" action="{{ link(this.id) }}/again">
+      <h2>{% if decision.over %}If the same happens again, the program will ask you.{% else %}What if the same happens again?{% endif %}</h2>
+      {% if decision.over %}
+      <p>{{ decision.over }}</p>
+      {% endif %}
+      {% if said.kind == "once" %}
+      <p>Your note sounds as if this was only once. Then there is nothing to do here.</p>
+      {% elif said.kind == "if" %}
+      <p>Your note names a condition{% if said.words %}: “{{ said.words }}”{% endif %}. The program can't check that, so it should ask you every time.</p>
+      {% elif said %}
+      <p>This is how the program has understood your note.{% if said.unsure %} <mark>Please look closely, because {{ said.unsure }}.</mark>{% endif %}</p>
+      {% endif %}
+      <p>The program can close it, but only if it is exactly the same: {{ decision.what }}</p>
+      <div class="when">
+        <label>until<input type="date" name="until" value="{{ (said.until or in_three_months) | string | truncate(10, True, "") }}" min="{{ today }}" max="{{ in_a_year }}" required></label>
+        <label>at this time of day<input type="text" name="hours" value="{% for one in said.hours or [] %}{{ one[0] if one[0] == one[1] else one | join("-") }}{{ ", " if not loop.last }}{% endfor %}" placeholder="any time" pattern="{{ hours_pattern }}" title="02:00, or 02:00-04:00, or both with a comma"></label>
+        <fieldset><legend>on these days</legend>{% for day in weekdays %}<label><input type="checkbox" name="weekdays" value="{{ day }}"{% if day in (said.weekdays or []) %} checked{% endif %}>{{ day[:2] }}</label>{% endfor %}</fieldset>
+      </div>
+      <button{% if said.close or not said %} class="main"{% endif %}>Close it then</button>
+      <button formaction="{{ link(this.id) }}/ask"{% if said and not said.close %} class="main"{% endif %}>Always ask me</button>
+    </form>
+    {% endif %}

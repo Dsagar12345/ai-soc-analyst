@@ -1,0 +1,112 @@
+{
+ "weather-widget": [
+  {"like": "bot-in-the-office", "start": "2027-01-18 15:20", "right": "a person", "why": "Nobody has written down a reason for this.", "says": "harmless", "note": "Rohan's new weather widget. It asks for the weather all day long, and IT has allowed it.", "means": {}},
+  {"like": "bot-in-the-office", "start": "2027-01-19 09:10", "right": "closed", "why": "The same the next day."},
+  {"like": "bot-in-the-office", "start": "2027-01-25 14:00", "right": "closed", "why": "The same a week later."},
+  {"like": "bot-in-the-office", "start": "2027-01-19 09:30", "right": "a person", "why": "It calls somebody else.", "change": {"words": {"203.0.113.80": "198.51.100.66"}}},
+  {"like": "bot-in-the-office", "start": "2027-01-20 11:00", "right": "a person", "why": "Another computer does it now, and nobody has looked at that one.", "change": {"words": {"10.10.10.42": "10.10.10.103"}}},
+  {"like": "bot-in-the-office", "start": "2027-01-20 16:00", "right": "a person", "why": "The same two computers, but another port.", "change": {"port": 4444}}
+ ],
+ "load-test-of-the-catalogue": [
+  {"like": "load-test-nobody-has-approved", "start": "2027-01-20 21:20", "right": "a person", "why": "Nobody has written down a reason for this.", "says": "harmless", "note": "LoadPoint tests the catalogue as well, I forgot to approve it. They test until Friday, always from 20:00 to 22:00.", "means": {"until": "2027-01-22", "hours": [["20:00", "22:00"]]}},
+  {"like": "load-test-nobody-has-approved", "start": "2027-01-21 21:00", "right": "closed", "why": "The next evening."},
+  {"like": "load-test-nobody-has-approved", "start": "2027-01-22 20:30", "right": "closed", "why": "The last evening."},
+  {"like": "load-test-nobody-has-approved", "start": "2027-01-22 14:00", "right": "a person", "why": "In the middle of the day."},
+  {"like": "load-test-nobody-has-approved", "start": "2027-01-23 20:30", "right": "a person", "why": "The test was over on Friday."},
+  {"like": "load-test-nobody-has-approved", "start": "2027-01-21 20:40", "right": "a person", "why": "At another server.", "change": {"words": {"10.10.20.13": "10.10.20.11"}}}
+ ],
+ "inventory-on-thursdays": [
+  {"like": "inventory-a-day-early", "start": "2027-01-21 13:20", "right": "a person", "why": "Nobody has written down a reason for this.", "says": "harmless", "note": "Nikhil's inventory. From now on it runs every Thursday at 13:00.", "means": {"weekdays": ["Thursday"], "hours": [["13:00", "13:00"]]}},
+  {"like": "inventory-a-day-early", "start": "2027-01-28 13:10", "right": "closed", "why": "The next Thursday."},
+  {"like": "inventory-a-day-early", "start": "2027-02-04 13:25", "right": "closed", "why": "The Thursday after that, a bit later."},
+  {"like": "inventory-a-day-early", "start": "2027-01-24 03:00", "right": "a person", "why": "On a Sunday night."},
+  {"like": "inventory-a-day-early", "start": "2027-01-26 13:20", "right": "a person", "why": "At the right time, but on a Tuesday."},
+  {"like": "inventory-a-day-early", "start": "2027-01-28 13:12", "right": "a person", "why": "From another computer.", "change": {"words": {"10.10.10.58": "10.10.10.43"}}}
+ ],
+ "a-university": [
+  {"like": "port-scan-of-the-suppliers-server", "start": "2027-01-18 04:10", "right": "a person", "why": "Nobody has written down a reason for this.", "says": "harmless", "note": "A university measures the whole internet, once a day. They say so on their website.", "means": {}},
+  {"like": "port-scan-of-the-suppliers-server", "start": "2027-01-19 05:30", "right": "closed", "why": "The next day."},
+  {"like": "port-scan-of-the-suppliers-server", "start": "2027-01-20 02:00", "right": "closed", "why": "And the day after."},
+  {"like": "log4shell-at-the-spare-parts", "start": "2027-01-20 04:00", "right": "a person", "why": "The same address does something else now.", "change": {"words": {"203.0.113.30": "203.0.113.51"}}, "says": "attack", "note": "That is no university. It tries Log4Shell at PARTS01."},
+  {"like": "port-scan-of-the-suppliers-server", "start": "2027-01-21 04:20", "right": "a person", "why": "The same port scan as before, but now it is known who that is."}
+ ],
+ "report-by-hand": [
+  {"like": "report-on-tuesday", "start": "2027-01-12 11:00", "right": "a person", "why": "Nobody has written down a reason for this.", "says": "harmless", "note": "I needed the numbers a day later, so I started the report again by hand. That was only this time.", "means": "ask"},
+  {"like": "report-on-tuesday", "start": "2027-01-13 11:00", "right": "a person", "why": "Nobody has started it by hand this time."},
+  {"like": "report-at-night", "start": "2027-01-14 23:40", "right": "a person", "why": "The same at night."}
+ ],
+ "scan-in-the-afternoon": [
+  {"like": "scan-on-friday-afternoon", "start": "2027-01-15 15:00", "right": "a person", "why": "Nobody has written down a reason for this.", "says": "harmless", "note": "The scan for weak passwords runs on Fridays at 15:00 now, because the backup needs the morning.", "means": {"weekdays": ["Friday"], "hours": [["15:00", "15:00"]]}},
+  {"like": "scan-on-friday-afternoon", "start": "2027-01-22 15:05", "right": "closed", "why": "The next Friday."},
+  {"like": "scan-on-friday-afternoon", "start": "2027-01-29 15:20", "right": "closed", "why": "The Friday after that."},
+  {"like": "scan-on-friday-afternoon", "start": "2027-01-20 15:00", "right": "a person", "why": "On a Wednesday."},
+  {"like": "scan-on-friday-afternoon", "start": "2027-01-22 23:00", "right": "a person", "why": "On a Friday, but late at night."}
+ ],
+ "updates-on-the-blog": [
+  {"like": "weakness-scan-on-wednesday", "start": "2027-01-20 14:10", "right": "a person", "why": "Nobody has written down a reason for this.", "says": "harmless", "note": "I started VULN02 by hand, to see whether my updates on the blog work. I will do that until the end of the month.", "means": {"until": "2027-01-31"}},
+  {"like": "weakness-scan-on-wednesday", "start": "2027-01-25 10:00", "right": "closed", "why": "The same on Monday."},
+  {"like": "weakness-scan-on-wednesday", "start": "2027-01-29 16:30", "right": "closed", "why": "The same on Friday."},
+  {"like": "weakness-scan-on-wednesday", "start": "2027-02-02 14:00", "right": "a person", "why": "The month is over."},
+  {"like": "weakness-scan-on-wednesday", "start": "2027-01-26 14:00", "right": "a person", "why": "At another server.", "change": {"words": {"10.10.20.12": "10.10.20.13"}}},
+  {"like": "weakness-scan-on-wednesday", "start": "2027-01-28 14:00", "right": "a person", "why": "It also tries something new.", "change": {"weakness": "CVE-2021-44228"}},
+  {"like": "weakness-scan-on-wednesday", "start": "2027-01-27 14:00", "right": "a person", "why": "One of the attacks worked.", "change": {"worked": true}}
+ ],
+ "the-blog-wants-updates": [
+  {"like": "bot-on-the-blog", "start": "2027-01-22 16:45", "right": "a person", "why": "Nobody has written down a reason for this.", "says": "harmless", "note": "Since the last change, the blog asks for updates every few seconds. Nikhil repairs it next week.", "means": {"until": "2027-01-31"}},
+  {"like": "bot-on-the-blog", "start": "2027-01-24 08:00", "right": "closed", "why": "Still the same on Sunday."},
+  {"like": "bot-on-the-blog", "start": "2027-01-28 17:00", "right": "closed", "why": "Next week, before the repair."},
+  {"like": "bot-on-the-blog", "start": "2027-02-10 09:00", "right": "a person", "why": "That should have been repaired long ago."}
+ ],
+ "password-check-moves": [
+  {"like": "password-check-on-saturday-night", "start": "2027-01-23 03:10", "right": "a person", "why": "Nobody has written down a reason for this.", "says": "harmless", "note": "Harpreet has moved the password check. It runs on Saturdays at 3 at night now.", "means": {"weekdays": ["Saturday"], "hours": [["03:00", "03:00"]]}},
+  {"like": "password-check-on-saturday-night", "start": "2027-01-30 03:05", "right": "closed", "why": "The next Saturday."},
+  {"like": "password-check-on-saturday-night", "start": "2027-01-31 03:05", "right": "a person", "why": "On a Sunday."},
+  {"like": "password-check-on-saturday-night", "start": "2027-01-30 15:00", "right": "a person", "why": "On Saturday afternoon."},
+  {"like": "password-check-on-saturday-night", "start": "2027-01-30 03:20", "right": "a person", "why": "At another computer.", "change": {"words": {"10.10.20.16": "10.10.10.54"}}}
+ ],
+ "slow-customer": [
+  {"like": "slow-visitors", "start": "2027-01-20 20:40", "right": "a person", "why": "Nobody has written down a reason for this.", "says": "harmless", "note": "A customer with a bad satellite connection. All right, as long as the website stays fast for everybody else.", "means": "ask"},
+  {"like": "slow-visitors", "start": "2027-01-21 20:00", "right": "a person", "why": "Somebody has to look whether the website is still fast."}
+ ],
+ "second-address-of-the-testers": [
+  {"like": "penetration-test-by-somebody-else", "start": "2027-01-19 14:30", "right": "a person", "why": "Nobody has written down a reason for this.", "says": "harmless", "note": "SecureOps has a second address, Harpreet has asked them. They test until Thursday.", "means": {"until": "2027-01-21"}},
+  {"like": "penetration-test-by-somebody-else", "start": "2027-01-20 11:00", "right": "closed", "why": "The next day."},
+  {"like": "penetration-test-by-somebody-else", "start": "2027-01-21 15:00", "right": "closed", "why": "The last day."},
+  {"like": "penetration-test-by-somebody-else", "start": "2027-01-22 11:00", "right": "a person", "why": "The test was over on Thursday."},
+  {"like": "penetration-test-by-somebody-else", "start": "2027-01-20 15:00", "right": "a person", "why": "At another server.", "change": {"words": {"10.10.20.12": "10.10.20.13"}}}
+ ],
+ "the-scanner-was-hacked": [
+  {"like": "weekly-scan-finds-a-hole", "start": "2027-01-23 02:16", "right": "a person", "why": "The attack worked.", "says": "attack", "note": "Somebody controls VULN02, and got into the wiki through it."},
+  {"like": "weekly-port-scan", "start": "2027-01-30 02:02", "right": "a person", "why": "This is the job of VULN02. But an attacker controls it."},
+  {"like": "weekly-weakness-scan", "start": "2027-01-30 02:15", "right": "a person", "why": "The same here."},
+  {"like": "weekly-port-scan", "start": "2027-02-06 02:02", "right": "closed", "why": "Now VULN02 is clean again, and this is its job.", "clean": ["10.10.10.53"]}
+ ],
+ "the-monitoring-was-hacked": [
+  {"like": "all-tickets-from-the-monitoring", "start": "2027-01-13 14:00", "right": "a person", "why": "Nobody has written down a reason for this.", "says": "attack", "note": "Nobody in IT did this. Somebody else has the password of svc_monitor."},
+  {"like": "monitoring", "start": "2027-01-14 16:20", "right": "a person", "why": "The usual monitoring. But somebody else has the password too."},
+  {"like": "monitoring", "start": "2027-01-15 16:20", "right": "closed", "why": "The account has a new password.", "clean": ["10.10.10.51", "svc_monitor"]}
+ ],
+ "looking-for-a-printer": [
+  {"like": "port-scan-from-an-office-pc", "start": "2027-01-22 13:40", "right": "a person", "why": "Nobody has written down a reason for this.", "says": "harmless", "note": "Rohan looked for the new printer with a program from the internet. I have told him not to do that again.", "means": "ask"},
+  {"like": "port-scan-from-an-office-pc", "start": "2027-01-25 13:30", "right": "a person", "why": "He has promised not to do that again."}
+ ],
+ "an-old-password": [
+  {"like": "password-guessing", "start": "2027-01-21 11:05", "right": "a person", "why": "Nobody has written down a reason for this.", "says": "harmless", "note": "One of our suppliers has an old password in his program, and it tries that every hour. He can't change it before March.", "means": {"until": "2027-02-28"}},
+  {"like": "password-guessing", "start": "2027-01-22 09:00", "right": "closed", "why": "The next morning."},
+  {"like": "password-guessing", "start": "2027-02-15 12:00", "right": "closed", "why": "In February."},
+  {"like": "password-guessing", "start": "2027-03-08 12:00", "right": "a person", "why": "He should have changed it by now."},
+  {"like": "password-guessing", "start": "2027-01-22 10:00", "right": "a person", "why": "A hundred times as many passwords.", "change": {"times": 1700}}
+ ],
+ "new-backup-server": [
+  {"like": "copy-by-the-backup-account", "start": "2027-01-12 02:15", "right": "a person", "why": "Nobody has written down a reason for this.", "says": "harmless", "note": "The new backup server. It copies the whole domain every night at 2, passwords included.", "means": {"hours": [["02:00", "02:00"]]}},
+  {"like": "copy-by-the-backup-account", "start": "2027-01-13 02:10", "right": "closed", "why": "The next night."},
+  {"like": "copy-by-the-backup-account", "start": "2027-01-17 02:20", "right": "closed", "why": "On the weekend too."},
+  {"like": "copy-by-the-backup-account", "start": "2027-01-13 11:00", "right": "a person", "why": "In the middle of the day."}
+ ],
+ "second-paper-scanner": [
+  {"like": "ticket-from-unknown-device", "start": "2027-01-11 16:05", "right": "a person", "why": "Nobody has written down a reason for this.", "says": "harmless", "note": "The second paper scanner, which is as old as the first one. It signs in for every page.", "means": {}},
+  {"like": "ticket-from-unknown-device", "start": "2027-01-12 10:00", "right": "closed", "why": "The next day."},
+  {"like": "ticket-from-unknown-device", "start": "2027-01-15 09:00", "right": "closed", "why": "On Friday."},
+  {"like": "all-tickets-from-unknown-device", "start": "2027-01-14 10:05", "right": "a person", "why": "The same address does something else now."}
+ ]
+}

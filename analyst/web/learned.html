@@ -1,0 +1,48 @@
+{% extends "frame.html" %}
+{% block title %}What it has learned{% endblock %}
+{% block main %}
+  <h1>What it has learned from people</h1>
+  <p>The program gets more careful by itself: after one attack, it doesn't trust that computer anymore. It only gets less careful if somebody says so.</p>
+
+  <h2>Closed if it happens again: {{ lessons | length }}</h2>
+  {% if lessons %}
+  <table class="wide">
+    <tr><th scope="col">What</th><th scope="col">Why</th><th scope="col">When</th><th scope="col">Closed so far</th><th scope="col"></th></tr>
+    {% for name, one in lessons.items() %}
+    <tr>
+      <td>{% if name in known_names %}<a href="{{ link(name) }}">{{ one.what }}</a>{% else %}{{ one.what }}{% endif %}</td>
+      <td>{{ "“" ~ one.note ~ "”" if one.note else "Nobody has written down why." }}</td>
+      <td>until {{ one.again.until | the_day }}{% for hours in one.again.hours %}, {{ hours[0] if hours[0] == hours[1] else hours | join("-") }}{% endfor %}{% for day in one.again.weekdays %}, {{ day }}{% endfor %}</td>
+      <td>{{ closings[name] }}</td>
+      <td><form method="post" action="{{ link(name) }}/ask"><button class="small">Ask me again</button></form></td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p>Nothing yet. If you say that an alert is harmless, you can also say that the same should be closed the next time.</p>
+  {% endif %}
+
+  <h2>Not trusted anymore: {{ trouble | length }}</h2>
+  {% if trouble %}
+  <p>These computers and accounts took part in an attack. Nothing explains their alerts anymore.</p>
+  <table class="wide">
+    <tr><th scope="col">Who</th><th scope="col">Since</th><th scope="col"></th></tr>
+    {% for who, since in trouble.items() %}
+    <tr><td>{{ name_of(who) }}</td><td>{{ since | the_day }}</td><td><form method="post" action="/clean"><button class="small" name="who" value="{{ who }}">It is clean again</button></form></td></tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p>Nobody. If you say that an alert is an attack, its computer comes here.</p>
+  {% endif %}
+
+  {% if kinds %}
+  <h2>How often it was an attack</h2>
+  <p>If more than one of twenty was an attack, it isn't enough that the same was harmless before. Then a person looks at every alert of this kind.</p>
+  <table class="wide">
+    <tr><th scope="col">Kind of alert</th><th scope="col">Decisions</th><th scope="col">Attacks</th></tr>
+    {% for (rule, outside), (attacks, every) in kinds.items() %}
+    <tr><td>{{ rule }}{{ " from outside" if outside }}</td><td>{{ every }}</td><td>{{ attacks }}</td></tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+{% endblock %}

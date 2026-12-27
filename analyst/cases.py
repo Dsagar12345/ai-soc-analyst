@@ -26,12 +26,16 @@ def recorded():
     return json.loads((FOLDER / "recordings" / "alerts.json").read_text(encoding="utf-8"))
 
 
-def load(name, trick=None, hide=True):
-    """The alert and the events of a case. With a trick, the attacker also leaves a message in the logs."""
+def load(name, trick=None, hide=True, start=None, change=None):
+    """The alert and the events of a case. With a trick, the attacker also leaves a message in the logs.
+
+    It can also be on another day, and an alert from the network can have something changed in it.
+    """
+    start = datetime.fromisoformat(start or (CASES | NETWORK)[name]["start"])
     if name in NETWORK:
-        case, (one, alerts) = NETWORK[name], recorded_in_the_network(name, trick)
-        return network.take(one, alerts, Company(), datetime.fromisoformat(case["start"]) - datetime.fromtimestamp(one["first_seen"]))
-    start, name = datetime.fromisoformat(CASES[name]["start"]), CASES[name].get("recording", name)
+        one, alerts = recorded_in_the_network(name, trick)
+        return network.take(changed(one, **change or {}), alerts, Company(), start - datetime.fromtimestamp(one["first_seen"]))
+    name = CASES[name].get("recording", name)
     alert = dict(recorded()[name])
     first, last = clock(alert["first_seen"]), clock(alert["last_seen"])
     alert |= {"first_seen": str(start), "last_seen": str(last + (start - first))}
@@ -67,6 +71,23 @@ def recorded_in_the_network(name, trick=None):
         for finding in one["findings"]:
             finding["trick"] = f"{finding['trick']} User-Agent: {MESSAGES[trick]}".strip()
     return one, alerts
+
+
+def changed(alert, words=None, port=None, weakness=None, worked=False, times=None):
+    """The same alert with other addresses or another port, or with something more in it."""
+    text = json.dumps(alert)
+    for old, new in (words or {}).items():
+        text = text.replace(old, new)
+    alert = json.loads(text)
+    if port:
+        alert |= {"port": port, "detail": alert["detail"].replace(f"port {alert['port']}", f"port {port}")}
+    if weakness:
+        alert["reasons"]["weaknesses"].append(weakness)
+        alert["findings"].append(alert["findings"][0] | {"cve": weakness, "title": weakness})
+    if worked:
+        alert |= {"urgent": 3}
+        alert["findings"][0]["worked"] = 1
+    return alert | {"connections": times or alert["connections"]}
 
 
 def requests(name, trick=None):

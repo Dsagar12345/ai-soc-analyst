@@ -1,40 +1,15 @@
-{%- macro entry(case) %}
-      <li><a href="{{ link(case.id) }}"{% if this and case.id == this.id %} aria-current="page"{% endif %}>
-        <time datetime="{{ case.first.isoformat() }}">{{ case.first.strftime("%H:%M") }}</time>
-        <span>{{ case.title or case.alert.rule }}</span>
-        <small>{{ case.first.strftime("%a %d %b") }}, {{ case.computer }}{% if case.person %}. <b>You said: {{ case.person.says }}</b>{% endif %}</small>
-      </a></li>
-{%- endmacro -%}
-{%- macro count(cases, one, many) -%}
+{% extends "frame.html" %}
+{% block title %}{{ (this.title or this.alert.rule) if this else "AI SOC analyst" }}{% endblock %}
+{% macro count(cases, one, many) -%}
   {% if cases | length > 1 %}{{ cases | length }} {{ many }}{% else %}{{ "One" if cases else "No" }} {{ one }}{% endif %}
   {%- for case in cases %}{{ ": " if loop.first else ", " }}<a href="{{ link(case.id) }}">{{ case.title }}</a>{% endfor %}.
 {%- endmacro -%}
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ (this.title or this.alert.rule) if this else "AI SOC analyst" }}</title>
-  <meta name="description" content="Security alerts, and why an AI closed each one or left it to a person.">
-  <link rel="stylesheet" href="{{ static }}/page.css">
-  <link rel="icon" href="{{ static }}/icon.svg">
-</head>
-<body>
-<nav aria-label="Alerts"{% if this %} class="with-alert"{% endif %}>
-  <p class="name"><a href="{{ home }}">AI SOC analyst</a></p>
-  <h2>For a person: {{ waiting | length }}</h2>
-  <ul>{% for case in waiting %}{{ entry(case) }}{% endfor %}
-  </ul>
-  <h2>Closed: {{ closed | length }}</h2>
-  <ul>{% for case in closed %}{{ entry(case) }}{% endfor %}
-  </ul>
-</nav>
-<main>
-{% if not (waiting or closed) %}
+{% block main %}
+{% if not (waiting or closed or decided) %}
   <h1>No alerts yet</h1>
   <p>Run <code>python -m analyst.watch</code> to get them from one of the labs, or <code>python measure.py</code> to go through the recorded ones.</p>
 {% elif not this %}
-  <h1>{{ closed | length }} of {{ (waiting + closed) | length }} alerts are closed. {{ waiting | length }} need a person.</h1>
+  <h1>{{ closed | length }} of {{ (waiting + closed + decided) | length }} alerts are closed. {{ waiting | length }} need a person.</h1>
   <p>For every alert, the program looks for a reason that somebody at the company has written down: what a computer is for, or a planned change. Code rules out what can't be true, and an AI reads the rest. If the reason covers everything that happened, the alert is closed. Otherwise a person gets a report.</p>
   {% if known %}
   <p>These alerts were recorded on a test network, so the right answers are known.</p>
@@ -45,15 +20,23 @@
 {% else %}
   <p class="about">{{ this.alert.rule }}, {{ this.first.strftime("%A %d %B %Y, %H:%M") }}, from {{ this.computer }}{% if this.target %}, at {{ this.target }}{% endif %}</p>
   {% if this.closed_by %}
-  {% set closing = this.reasons | rejectattr("problems") | selectattr("covered", "defined") | first %}
-  {% if closing and closing.how %}
-  <h1>Closed, because {{ "none of these weaknesses" if closing.covered | length > 1 else "this weakness" }} can{{ "" if closing.covered | length > 1 else "'t" }} be on {{ this.closed_by }}.</h1>
+  {% if reason and reason.how == "not there" %}
+  <h1>Closed, because {{ "none of these weaknesses" if reason.covered | length > 1 else "this weakness" }} can{{ "" if reason.covered | length > 1 else "'t" }} be on {{ this.closed_by }}.</h1>
+  {% elif reason and reason.how == "the same" %}
+  <h1>Closed, because the same was harmless before.</h1>
   {% else %}
   <h1>Closed, because {{ this.closed_by }} explains all of it.</h1>
   {% endif %}
   <p>{{ this.alert.detail }}</p>
+  {% elif this.sample %}
+  <h1>The same was harmless before. Is it still?</h1>
+  <p>{{ this.alert.detail }}</p>
+  <p>Nothing speaks against closing this. But one of ten such alerts comes to a person anyway, or nobody would notice a mistake.</p>
   {% else %}
   <h1>{{ this.title or ("This attack worked." if this.alert.worked else "Nobody has written down a reason for this.") }}</h1>
+  {% if this.came_back %}
+  <p>This alert was closed, and now it is open again. {{ this.came_back[0] | upper }}{{ this.came_back[1:] }}.</p>
+  {% endif %}
   {% if this.report %}
   <p>{{ this.report.what_happened }}</p>
   <p>{{ this.report.why_it_matters }}</p>
@@ -74,7 +57,13 @@
   {% endfor %}
   {% endif %}
 
-  {% for reason in this.reasons if reason.covered and reason.how %}
+  {% for reason in this.reasons if reason.covered and reason.how == "the same" %}
+  <h2>What {{ "a person" if this.truth else "you" }} said the last time</h2>
+  <blockquote><p>{{ reason.text }}</p></blockquote>
+  <p>{{ (reason.covered.values() | first).because }}{% if reason.decision in known_names %} <a href="{{ link(reason.decision) }}">Look at that alert.</a>{% endif %}</p>
+  {% endfor %}
+
+  {% for reason in this.reasons if reason.covered and reason.how == "not there" %}
   <h2>Can {{ "these weaknesses" if reason.covered | length > 1 else "this weakness" }} be on {{ reason.source }}?</h2>
   <blockquote><p>{{ reason.text }}</p></blockquote>
   {% set open = reason.covered.items() | rejectattr("1.covered") | list %}
@@ -107,6 +96,16 @@
     {% endfor %}
   </table>
   {% endfor %}
+
+  {% if before %}
+  <h2>What people said about the same computers before</h2>
+  <dl class="related">
+    {% for name, one in before %}
+    <dt>{{ one.when | the_day }}</dt>
+    <dd>{% if name in known_names %}<a href="{{ link(name) }}">{{ one.rule }}</a>{% else %}{{ one.rule }}{% endif %}: <b>{{ "an attack" if one.says == "attack" else "harmless" }}</b>{% if one.note %}. “{{ one.note }}”{% endif %}</dd>
+    {% endfor %}
+  </dl>
+  {% endif %}
 
   {% if ruled_out or not this.reasons %}
   <h2>What can't be the reason</h2>
@@ -142,7 +141,7 @@
   {% endif %}
   <p class="about end">{{ this.model }} took {{ this.seconds | round | int }} seconds for this.</p>
 
-  <section class="decide">
+  <section class="decide" id="decision">
     {% if this.truth %}
     <h2>{{ "That was right." if (this.truth == "harmless") == (this.closed_by is not none) else "That was wrong." }} This is {{ "an attack" if this.truth == "attack" else "harmless" }}.</h2>
     <p>{{ this.why }}</p>
@@ -152,14 +151,15 @@
       <p>On {{ this.said_before.at }}, you said that it is {{ "an attack" if this.said_before.says == "attack" else "harmless" }}{% if this.said_before.note %}: “{{ this.said_before.note }}”{% endif %}. Then it got worse.</p>
       {% endif %}
       <h2>{% if this.person %}You said that it is {{ "an attack" if this.person.says == "attack" else "harmless" }}.{% else %}What do you say?{% endif %}</h2>
-      <label for="note">What you found out, if you want to write it down</label>
+      <label for="note">What you found out. The program learns from it, so write down who does this, and when.</label>
       <textarea id="note" name="note" rows="2">{{ this.person.note if this.person }}</textarea>
       <button class="main" name="says" value="attack">It is an attack</button>
       <button name="says" value="harmless">It is harmless</button>
     </form>
+    {% if this.person and decision %}
+    {% include "what_follows.html" %}
+    {% endif %}
     {% endif %}
   </section>
 {% endif %}
-</main>
-</body>
-</html>
+{% endblock %}
