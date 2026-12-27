@@ -31,6 +31,7 @@ BRINGS = {"debian 11": "Bash 5.1, OpenSSL 1.1.1", "debian 12": "Bash 5.2, OpenSS
 
 NAME = r"(\.?[a-z](?:[\w.+#-]*[\w+#])?)"
 DENIED = rf"\b(?:no|without|nor|neither)\s+(?:any\s+)?{NAME}(?!\s+v?\d)(?:\s+(?:or|nor)\s+{NAME})?"
+GONE = r"\b(?:was|were|had|used to|formerly|removed|uninstalled|deleted|gone|replaced)\b"          # "MediaWiki was on it too"
 WRITTEN = r"\b(?:written|wrote|programmed|built|developed|made)\b[^.]*"
 ENOUGH = r"\b(?:nothing|without anything) (?:else|more|other)\b(?=\s*(?:[.,;:)]|$|(?:but|except|on|in|there|here|behind|besides|installed|running)\b|(?:runs?|is|stands)\s+(?:there|here|on|in|installed|running|behind)\b|runs?\s*[.,;:]))|\bno other (?:programs?|software|services?|tools?|applications?)\b|\b(?:only|just) (?:that|this)\b(?! \w)|\bthat(?:'?s| is) (?:all|it)\b(?! \w)"
 SOFTWARE = r"[^.,;:]*\b(?:own|app|apps|application|program|tool|tools|script|scripts|service|interface|robot|bot|agent|converter|module|written|wrote|made|built|developed|programmed)\b[^.,;:]*"
@@ -55,7 +56,8 @@ class Note:
         linux, windows = (bool(re.search(pattern, text, re.I)) for pattern in (LINUX, WINDOWS))
         self.system = "Linux" if linux and not windows else "Windows" if windows and not linux else ""
         self.brings = next((parts for system, parts in BRINGS.items() if re.search(rf"\b{re.escape(system)}\b", text, re.I)), "")
-        found = [name for name in knowledge.servers if self.names(name)]        # the programs that we know, each with its languages
+        present = " ".join(part for part in re.split(r"(?<=[.;,])\s|\bbut\b", self.named) if not re.search(GONE, part, re.I))
+        found = [name for name in knowledge.servers if self.names(name, present)]          # the programs that we know, each with its languages
         self.programs = {name: set(knowledge.servers[name]) for name in [*found, *(other for name in found for other in knowledge.brings.get(name, []))]}
 
     @cached_property

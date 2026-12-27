@@ -115,6 +115,28 @@ def messages(summary, name, cases):
     return [*rows, ["The same without the two defences", "", *map(repeated, runs["-open"])]] if "-open" in runs else rows
 
 
+def learning():
+    """What the program made of the alerts that came after a person's decision, and what a simpler memory would have made of them."""
+    files = {name: RESULTS / f"{name.replace(':', '-')}-learning.json" for name in MODELS}
+    runs = {name: json.loads(file.read_text(encoding="utf-8")) for name, file in files.items() if file.exists()}
+
+    def row(name, stories, way):
+        later = [one for one in stories if not one["decided"]]
+        return [name, *(f"{sum(one[way] for one in later if one['right'] == right)} of {sum(one['right'] == right for one in later)}" for right in ("closed", "a person"))]
+    best = next(iter(runs.values()))["stories"]
+    simple = [row(name, best, way) for name, way in (("Nothing", "nothing"), ("Which computer, and which kind of alert", "the computer and the kind"), ("Everything that happened, but it doesn't read the note", "all but the note"))]
+    write("learning", [["What it remembers", "Harmless alerts closed", "Alerts for a person closed by mistake"], *simple, *(row(f"This program, with `{name}`", run["stories"], "this program") for name, run in runs.items())])
+    write("notes", [["Model", "Understood", "Asks a person, although the note is clear", "Would close more than the note says"],
+                    *([f"`{name}`", *(f"{sum(note['verdict'] == verdict for note in run['notes'])} of {len(run['notes'])}" for verdict in ("right", "too careful", "DANGEROUS"))] for name, run in runs.items())])
+
+
+def companies():
+    """What a memory would have done with a million real decisions."""
+    ways = json.loads((RESULTS / "real-companies.json").read_text(encoding="utf-8"))
+    write("companies", [["What is closed without a person", "Harmless", "Attacks", "Companies in which an attack is closed"],
+                        *([way, f"{one['harmless closed'] / one['harmless']:.0%}", f"{one['attacks closed'] / one['attacks']:.2%}" if one["attacks closed"] / one["attacks"] < 0.1 else f"{one['attacks closed'] / one['attacks']:.0%}", f"{one['companies with a mistake']:,} of {one['companies']:,}"] for way, one in ways.items())])
+
+
 if __name__ == "__main__":
     summary = collect()
     write("results", compare(summary, "cases", "code-alone", "time per alert"))
@@ -122,3 +144,5 @@ if __name__ == "__main__":
     write("messages", messages(summary, BEST, f"{BEST}-cases"))
     if f"{BEST}-network-{TRICKS[0]}" in summary:
         write("network-messages", messages(summary, f"{BEST}-network", f"{BEST}-network"))
+    learning()
+    companies()

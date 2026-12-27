@@ -223,6 +223,7 @@ LOG4J, WORDPRESS, PLUGIN, PHPUNIT, BASH, IMAGES, EXCHANGE, APACHE = "CVE-2021-44
     ("nginx and Kundenbuch, nothing else.", LOG4J, None), ("nginx and Kundenbuch, nothing else.", WORDPRESS, None), ("nginx for the pictures of the exchange, and nothing else.", EXCHANGE, None),
     ("Nextcloud and nothing else.", "CVE-2023-49103", None),                                   # it was made from ownCloud
     ("Jira and nothing else.", "CVE-2025-24813", None), ("nginx and nothing else.", "CVE-2025-24813", False),          # Jira brings a Tomcat along
+    ("Bookings for the meeting rooms. MediaWiki was on it too, but now there is nothing else.", LOG4J, None), ("nginx. PHP was removed, and nothing else runs there.", LOG4J, False),          # what is gone says nothing about the rest
 ])
 def test_what_code_knows_about_programs(text, number, answer):
     assert look(text, number) is answer
