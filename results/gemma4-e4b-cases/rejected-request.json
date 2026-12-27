@@ -23,6 +23,7 @@
    "problems": [
     "it was planned for 10:00 to 11:00",
     "it is about other computers",
+    "it doesn't mention Domain Admins",
     "it doesn't mention tenzin.dorje"
    ]
   },
@@ -32,6 +33,7 @@
    "problems": [
     "it was planned for 14:00 to 18:00",
     "it is about other computers",
+    "it doesn't mention Domain Admins",
     "it doesn't mention tenzin.dorje"
    ]
   },
@@ -45,12 +47,16 @@
   }
  ],
  "report": {
-  "what_happened": "The account labadmin was used to add the user tenzin.dorje to the group Domain Admins at 12:05:00 on Thursday, 2027-01-14. This action originated from the computer with the address 10.10.10.103.",
-  "why_it_matters": "This is a critical security event as it involves adding a user to the highly privileged Domain Admins group.",
-  "do_first": "The immediate priority is to investigate the labadmin account and the user tenzin.dorje. You should temporarily disable or restrict the labadmin account to prevent further unauthorized changes. Additionally, investigate who tenzin.dorje is and if they are authorized to be a Domain Admin. Review karan.malhotra's activity on the same machine (10.10.10.103) immediately before and after the event to check for involvement or related activity."
+  "what_happened": "The account labadmin was used to add the user tenzin.dorje to the group Domain Admins at 12:05:00 on Thursday, 2027-01-14. This action corresponds to MITRE ATT&CK technique T1098.007 Account Manipulation: Additional Local or Domain Groups.",
+  "why_it_matters": "This is a privilege escalation event, granting tenzin.dorje elevated domain access.",
+  "do_first": "Immediately isolate the host 10.10.10.103 (SALES-PC-01) from the network. Then, investigate the labadmin account and the tenzin.dorje account.",
+  "techniques": [
+   "T1098.007"
+  ]
  },
  "questions": [],
- "seconds": 127.7,
+ "decided_after": 0.0,
+ "seconds": 108.0,
  "model": "gemma4:e4b",
  "events": [
   {
@@ -60,6 +66,7 @@
    "text": "karan.malhotra signed in",
    "number": 10,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -69,6 +76,7 @@
    "text": "karan.malhotra asked for a ticket to DC01$",
    "number": 11,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -78,6 +86,7 @@
    "text": "karan.malhotra asked for a ticket to svc_web",
    "number": 12,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -87,6 +96,7 @@
    "text": "labadmin signed in with administrator rights",
    "number": 66,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -96,6 +106,7 @@
    "text": "labadmin added tenzin.dorje to the group Domain Admins",
    "number": 67,
    "member": "tenzin.dorje",
+   "group": "Domain Admins",
    "message": ""
   },
   {
@@ -105,6 +116,7 @@
    "text": "karan.malhotra signed in",
    "number": 93,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -114,6 +126,7 @@
    "text": "karan.malhotra asked for a ticket to DC01$",
    "number": 94,
    "member": "",
+   "group": "",
    "message": ""
   }
  ]

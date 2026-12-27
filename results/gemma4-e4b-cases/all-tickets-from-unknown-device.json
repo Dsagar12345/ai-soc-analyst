@@ -20,21 +20,16 @@
   }
  ],
  "report": {
-  "what_happened": "A Kerberoasting alert was triggered. The account rohan.mehta, originating from address 10.10.10.30, requested service tickets for svc_backup, svc_web, svc_payroll, and svc_sql. The company's rule notes that svc_payroll is a decoy.",
-  "why_it_matters": "The activity is unexplained by company documentation, suggesting a potential attack.",
-  "do_first": "The person taking over should immediately disable or force a password reset for rohan.mehta to prevent further credential harvesting. They should also investigate the legitimacy of the machine 10.10.10.30 and review logs outside the immediate timeframe for any other suspicious activity from this account or address."
- },
- "questions": [
-  [
-   "search_logs(10:04, 10:06, rohan.mehta)",
-   "You have seen this answer already."
-  ],
-  [
-   "search_logs(10:04, 10:06, 10.10.10.30)",
-   "You have seen this answer already."
+  "what_happened": "The account rohan.mehta, originating from address 10.10.10.30, executed a Kerberoasting attack. This involved requesting service tickets for the following service principal names: svc_backup, svc_web, svc_payroll, and svc_sql. The company's rule indicates that svc_payroll is a decoy.",
+  "why_it_matters": "This activity aligns with MITRE ATT&CK technique T1558.003 (Kerberoasting), which is a Credential Access technique where adversaries attempt to obtain vulnerable service tickets.",
+  "do_first": "The immediate first step is to disable or force a password reset for the account rohan.mehta. Following this, investigate the service accounts (svc_backup, svc_web, svc_sql) for any signs of compromise. Finally, check the logs for any activity from 10.10.10.30 or rohan.mehta after the alert time to determine if the attack was successful in gaining further access.",
+  "techniques": [
+   "T1558.003"
   ]
- ],
- "seconds": 127.8,
+ },
+ "questions": [],
+ "decided_after": 0.0,
+ "seconds": 118.1,
  "model": "gemma4:e4b",
  "events": [
   {
@@ -44,6 +39,7 @@
    "text": "rohan.mehta signed in",
    "number": 66,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -53,6 +49,7 @@
    "text": "rohan.mehta asked for a ticket to svc_backup",
    "number": 67,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -62,6 +59,7 @@
    "text": "rohan.mehta asked for a ticket to svc_web",
    "number": 68,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -71,6 +69,7 @@
    "text": "rohan.mehta asked for a ticket to svc_payroll",
    "number": 69,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -80,6 +79,7 @@
    "text": "rohan.mehta asked for a ticket to svc_sql",
    "number": 70,
    "member": "",
+   "group": "",
    "message": ""
   }
  ]

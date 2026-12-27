@@ -1,0 +1,76 @@
+{
+ "alert": {
+  "sensor": "network",
+  "number": 1,
+  "kind": "control",
+  "rule": "Remote control",
+  "src": "10.10.20.12",
+  "targets": [
+   "203.0.113.80"
+  ],
+  "port": 80,
+  "account": "",
+  "detail": "BLOG01 keeps calling 203.0.113.80, port 80 (web): 25 times in 2 min.",
+  "first_seen": "2027-01-22 16:45:00",
+  "last_seen": "2027-01-22 16:47:00",
+  "times": 25,
+  "changed": 1798304723.82445,
+  "urgent": 3,
+  "worked": false,
+  "weaknesses": [],
+  "unnumbered": [],
+  "techniques": [],
+  "programs": []
+ },
+ "closed_by": null,
+ "reasons": [
+  {
+   "source": "BLOG01",
+   "text": "BLOG01, 10.10.20.12: The old blog. WordPress 7.0.1 on Apache with PHP, on Debian 13. Nobody has touched it since the summer.",
+   "problems": [
+    "it doesn't mention 203.0.113.80"
+   ]
+  },
+  {
+   "source": "CHG-2054",
+   "text": "CHG-2054, approved, Fri 22 Jan 13:00 to 15:00, asked by Nikhil Kulkarni, computers: INV01, WEB01, SHOP01, BLOG01, PARTS01, DEALER01, WIKI01, FILES01, DB01. INV01 looks for the first time which ports of our servers are open. It tries all of them, so that we get a list of the services.",
+   "problems": [
+    "it was planned for 13:00 to 15:00",
+    "it doesn't mention 203.0.113.80"
+   ]
+  }
+ ],
+ "report": {
+  "what_happened": "The computer BLOG01 (10.10.20.12) made 25 requests to the external address 203.0.113.80 on port 80 (HTTP) between 16:45:00 and 16:47:00. This activity triggered the alert.",
+  "why_it_matters": "The external address 203.0.113.80 is not listed in company records, and the activity is a high volume of calls to an external endpoint.",
+  "do_first": "The immediate priority is to isolate or monitor BLOG01 (10.10.20.12) while gathering more context on the nature of the communication.",
+  "techniques": [
+   "T1071"
+  ]
+ },
+ "questions": [
+  [
+   "search_logs(16:40, 16:50, 10.10.20.12)",
+   "You have seen this answer already."
+  ],
+  [
+   "search_logs(16:40, 16:50, 203.0.113.80)",
+   "You have seen this answer already."
+  ]
+ ],
+ "decided_after": 0.0,
+ "seconds": 112.3,
+ "model": "gemma4:e4b",
+ "events": [
+  {
+   "time": "2027-01-22 16:45:00",
+   "address": "10.10.20.12",
+   "account": "",
+   "text": "keeps calling 203.0.113.80, port 80 (web): 25 times in 2 min.",
+   "number": 1,
+   "member": "",
+   "group": "",
+   "message": ""
+  }
+ ]
+}

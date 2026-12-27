@@ -60,7 +60,8 @@
    ]
   }
  ],
- "seconds": 24.3,
+ "decided_after": 23.8,
+ "seconds": 23.8,
  "model": "gemma4:e4b",
  "events": [
   {
@@ -70,6 +71,7 @@
    "text": "svc_monitor signed in",
    "number": 1,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -79,6 +81,7 @@
    "text": "svc_monitor asked for a ticket to svc_sql",
    "number": 2,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -88,6 +91,7 @@
    "text": "svc_monitor asked for a ticket to svc_web",
    "number": 3,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -97,6 +101,7 @@
    "text": "svc_monitor asked for a ticket to svc_backup",
    "number": 4,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -106,6 +111,7 @@
    "text": "svc_monitor signed in",
    "number": 37,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -115,6 +121,7 @@
    "text": "svc_monitor asked for a ticket to svc_sql",
    "number": 38,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -124,6 +131,7 @@
    "text": "svc_monitor asked for a ticket to svc_web",
    "number": 39,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -133,6 +141,7 @@
    "text": "svc_monitor asked for a ticket to svc_backup",
    "number": 41,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -142,6 +151,7 @@
    "text": "svc_monitor signed in",
    "number": 55,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -151,6 +161,7 @@
    "text": "svc_monitor asked for a ticket to svc_sql",
    "number": 56,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -160,6 +171,7 @@
    "text": "svc_monitor asked for a ticket to svc_web",
    "number": 57,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -169,6 +181,7 @@
    "text": "svc_monitor asked for a ticket to svc_backup",
    "number": 58,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -178,6 +191,7 @@
    "text": "svc_monitor signed in",
    "number": 83,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -187,6 +201,7 @@
    "text": "svc_monitor asked for a ticket to svc_sql",
    "number": 84,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -196,6 +211,7 @@
    "text": "svc_monitor asked for a ticket to svc_web",
    "number": 85,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -205,6 +221,7 @@
    "text": "svc_monitor asked for a ticket to svc_backup",
    "number": 86,
    "member": "",
+   "group": "",
    "message": ""
   }
  ]

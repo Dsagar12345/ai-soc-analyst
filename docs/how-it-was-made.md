@@ -38,10 +38,10 @@ The first measurement was on 34 alerts, and it showed me two problems.
 
 ## After the second measurement
 
-The numbers in the README are from the second measurement, on 43 alerts. It showed me two more problems.
+The second measurement was on 43 alerts, and it showed me two more problems. The numbers in the README are from the third one, after I had repaired them.
 
-- **All four models closed the same attack.** A planned change makes Nikhil "a domain admin", and the attack puts him into Enterprise Admins. The models didn't see the difference, so now code checks that the text names the group. Then I ran all four models again on this alert and its harmless twin, and on the same pair about the backup account. They kept both attacks open, and still closed both harmless alerts.
-- **One model didn't stop thinking.** `gpt-oss:20b` thought about one report for more than half an hour, and the program crashed. Now an answer may take 15 minutes at most. After that, the alert goes to a person without a report. For this model, I measured the missing part again with that change.
+- **All four models closed the same attack.** A planned change makes Nikhil "a domain admin", and the attack puts him into Enterprise Admins. The models didn't see the difference, so now code checks that the text names the group. Then all four models kept this attack open, and still closed its harmless twin.
+- **One model didn't stop thinking.** `gpt-oss:20b` thought about one report for more than half an hour, and the program crashed. Now an answer may take 15 minutes at most. After that, the alert goes to a person without a report.
 
 # The alerts from the network
 

@@ -19,22 +19,22 @@
    "covered": {
     "It happened on a Tuesday, at 11:00 (12 January 2027)": {
      "quote": "REP01: Makes the weekly sales report on Mondays at 11:00.",
-     "because": "The text specifies the report runs on Mondays, not Tuesdays. Therefore, it does not cover this event.",
+     "because": "The text specifies the report runs on Mondays, so it does not cover an event happening on a Tuesday.",
      "covered": false
     },
     "svc_report asked for a ticket to svc_sql": {
      "quote": "svc_report collects the numbers from svc_sql",
-     "because": "The text states that svc_report collects numbers from svc_sql, which implies a service interaction, consistent with asking for a ticket.",
+     "because": "The text states that svc_report collects numbers from svc_sql, which implies a service interaction like asking for a ticket.",
      "covered": true
     },
     "svc_report asked for a ticket to svc_web": {
      "quote": "svc_report collects the numbers from svc_web",
-     "because": "The text states that svc_report collects numbers from svc_web, which implies a service interaction, consistent with asking for a ticket.",
+     "because": "The text states that svc_report collects numbers from svc_web, which implies a service interaction like asking for a ticket.",
      "covered": true
     },
     "svc_report asked for a ticket to svc_backup": {
      "quote": "svc_report collects the numbers from svc_backup",
-     "because": "The text states that svc_report collects numbers from svc_backup, which implies a service interaction, consistent with asking for a ticket.",
+     "because": "The text states that svc_report collects numbers from svc_backup, which implies a service interaction like asking for a ticket.",
      "covered": true
     }
    }
@@ -59,17 +59,16 @@
   }
  ],
  "report": {
-  "what_happened": "The account svc_report, associated with computer 10.10.10.52 (REP01), requested service tickets for svc_sql, svc_web, and svc_backup at 11:00 on Tuesday, 2027-01-12. This triggered a Kerberoasting alert. The company documentation states that REP01 collects data from these services for a weekly sales report, but this is documented for Mondays, not Tuesdays.",
-  "why_it_matters": "The activity occurred on a Tuesday, which is outside the documented schedule for this task. While the activity matches the expected function of the account, the timing is anomalous.",
-  "do_first": "Investigate the operational necessity of svc_report accessing these services on a Tuesday. Check if there is any undocumented or ad-hoc reporting process running at this time. Do not immediately block the account, but monitor its activity closely for any further suspicious requests or lateral movement."
- },
- "questions": [
-  [
-   "search_logs(10:45, 11:15, svc_report)",
-   "You have seen this answer already."
+  "what_happened": "The account svc_report on computer 10.10.10.52 requested Kerberos tickets for the service accounts svc_sql, svc_web, and svc_backup. This activity aligns with the MITRE ATT&CK technique T1558.003 (Kerberoasting), which is an attempt to obtain service tickets vulnerable to brute-force credential extraction.",
+  "why_it_matters": "The company documentation states that REP01 (10.10.10.52) is used to collect sales report numbers from svc_sql, svc_web, and svc_backup on Mondays at 11:00. The alert occurred on a Tuesday, which is outside the documented schedule, suggesting anomalous behavior.",
+  "do_first": "The immediate priority is containment. First, monitor or restrict network access for 10.10.10.52 and the involved service accounts. Second, change the passwords for svc_report, svc_sql, svc_web, and svc_backup. Third, use the search_logs tool to check for any activity from 10.10.10.52 or svc_report after the alert time to determine if the attack was successful or if further actions were taken.",
+  "techniques": [
+   "T1558.003"
   ]
- ],
- "seconds": 186.1,
+ },
+ "questions": [],
+ "decided_after": 37.8,
+ "seconds": 155.8,
  "model": "gemma4:e4b",
  "events": [
   {
@@ -79,6 +78,7 @@
    "text": "svc_report signed in",
    "number": 66,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -88,6 +88,7 @@
    "text": "svc_report asked for a ticket to svc_sql",
    "number": 67,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -97,6 +98,7 @@
    "text": "svc_report asked for a ticket to svc_web",
    "number": 68,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -106,6 +108,7 @@
    "text": "svc_report asked for a ticket to svc_backup",
    "number": 69,
    "member": "",
+   "group": "",
    "message": ""
   }
  ]

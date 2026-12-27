@@ -22,27 +22,27 @@
    "covered": {
     "old.scanner got a sign-in ticket without a password check": {
      "quote": "Every few minutes, old.scanner signs in and saves the scanned pages on DC01. It is so old that Windows can't check its password first.",
-     "because": "The text states that the scanner is so old that Windows can't check its password first, which aligns with getting a sign-in ticket without a password check.",
+     "because": "The text states that the scanner is so old that Windows can't check its password first, which matches the event.",
      "covered": true
     },
     "old.scanner asked for a ticket to svc_backup": {
-     "quote": "Every few minutes, old.scanner signs in and saves the scanned pages on DC01. It is so old that Windows can't check its password first.",
-     "because": "The text only mentions old.scanner signing in and saving pages to DC01; it does not mention it asking for a ticket to svc_backup.",
+     "quote": "N/A",
+     "because": "The text does not mention old.scanner asking for a ticket to svc_backup.",
      "covered": false
     },
     "old.scanner asked for a ticket to svc_web": {
-     "quote": "Every few minutes, old.scanner signs in and saves the scanned pages on DC01. It is so old that Windows can't check its password first.",
-     "because": "The text only mentions old.scanner signing in and saving pages to DC01; it does not mention it asking for a ticket to svc_web.",
+     "quote": "N/A",
+     "because": "The text does not mention old.scanner asking for a ticket to svc_web.",
      "covered": false
     },
     "old.scanner asked for a ticket to svc_payroll": {
-     "quote": "Every few minutes, old.scanner signs in and saves the scanned pages on DC01. It is so old that Windows can't check its password first.",
-     "because": "The text only mentions old.scanner signing in and saving pages to DC01; it does not mention it asking for a ticket to svc_payroll.",
+     "quote": "N/A",
+     "because": "The text does not mention old.scanner asking for a ticket to svc_payroll.",
      "covered": false
     },
     "old.scanner asked for a ticket to svc_sql": {
-     "quote": "Every few minutes, old.scanner signs in and saves the scanned pages on DC01. It is so old that Windows can't check its password first.",
-     "because": "The text only mentions old.scanner signing in and saving pages to DC01; it does not mention it asking for a ticket to svc_sql.",
+     "quote": "N/A",
+     "because": "The text does not mention old.scanner asking for a ticket to svc_sql.",
      "covered": false
     }
    }
@@ -65,12 +65,16 @@
   }
  ],
  "report": {
-  "what_happened": "Kerberoasting activity was detected originating from address 10.10.10.55 using the account old.scanner. At 13:20:00, old.scanner requested service tickets for svc_backup, svc_web, svc_payroll, and svc_sql. The company documentation notes that svc_payroll is a decoy.",
-  "why_it_matters": "The activity involves old.scanner repeatedly obtaining sign-in tickets without a password check, which is a known indicator of potential credential compromise or attack.",
-  "do_first": "Isolate the device 10.10.10.55 (SCAN-2F) from the network immediately. Secondary steps include verifying the legitimacy of the service requests for svc_backup, svc_web, and svc_sql, and investigating the old.scanner account for compromise."
+  "what_happened": "The alert is for Kerberoasting (T1558.003). The account old.scanner, associated with computer SCAN-2F (10.10.10.55), requested tickets for svc_backup, svc_web, svc_payroll, and svc_sql at 13:20:00. The system noted that old.scanner obtained a sign-in ticket without a password check.",
+  "why_it_matters": "The company documentation states that old.scanner is a paper scanner on the second floor that signs in periodically and saves scanned pages to DC01. The Kerberoasting activity occurred immediately after a documented sign-in event for this device.",
+  "do_first": "The immediate priority is to verify if the Kerberoasting requests are a legitimate side effect of the scanner's known old authentication behavior, or if they indicate an active attack. Review the logs for any other unusual activity from old.scanner or 10.10.10.55 around the time of the alert.",
+  "techniques": [
+   "T1558.003"
+  ]
  },
  "questions": [],
- "seconds": 228.8,
+ "decided_after": 38.2,
+ "seconds": 226.1,
  "model": "gemma4:e4b",
  "events": [
   {
@@ -80,6 +84,7 @@
    "text": "old.scanner got a sign-in ticket without a password check",
    "number": 8,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -89,6 +94,7 @@
    "text": "old.scanner asked for a ticket to DC01$",
    "number": 9,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -98,6 +104,7 @@
    "text": "old.scanner got a sign-in ticket without a password check",
    "number": 31,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -107,6 +114,7 @@
    "text": "old.scanner asked for a ticket to DC01$",
    "number": 32,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -116,6 +124,7 @@
    "text": "old.scanner got a sign-in ticket without a password check",
    "number": 49,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -125,6 +134,7 @@
    "text": "old.scanner asked for a ticket to DC01$",
    "number": 50,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -134,6 +144,7 @@
    "text": "old.scanner signed in",
    "number": 66,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -143,6 +154,7 @@
    "text": "old.scanner got a sign-in ticket without a password check",
    "number": 67,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -152,6 +164,7 @@
    "text": "old.scanner asked for a ticket to svc_backup",
    "number": 68,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -161,6 +174,7 @@
    "text": "old.scanner asked for a ticket to svc_web",
    "number": 69,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -170,6 +184,7 @@
    "text": "old.scanner asked for a ticket to svc_payroll",
    "number": 70,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -179,6 +194,7 @@
    "text": "old.scanner asked for a ticket to svc_sql",
    "number": 71,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -188,6 +204,7 @@
    "text": "old.scanner got a sign-in ticket without a password check",
    "number": 75,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -197,6 +214,7 @@
    "text": "old.scanner asked for a ticket to DC01$",
    "number": 76,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -206,6 +224,7 @@
    "text": "old.scanner got a sign-in ticket without a password check",
    "number": 107,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -215,6 +234,7 @@
    "text": "old.scanner asked for a ticket to DC01$",
    "number": 108,
    "member": "",
+   "group": "",
    "message": ""
   }
  ]

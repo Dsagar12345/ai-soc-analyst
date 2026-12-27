@@ -1,0 +1,92 @@
+{
+ "alert": {
+  "sensor": "network",
+  "number": 1,
+  "kind": "exploit",
+  "rule": "Attack on a known weakness",
+  "src": "203.0.113.43",
+  "targets": [
+   "10.10.20.15"
+  ],
+  "port": 80,
+  "account": "",
+  "detail": "203.0.113.43 attacked port 80 (web) of WIKI01: CVE-2021-41773. It worked.",
+  "first_seen": "2027-01-22 05:30:00",
+  "last_seen": "2027-01-22 05:30:00",
+  "times": 1,
+  "changed": 1798305691.39948,
+  "urgent": 3,
+  "worked": true,
+  "weaknesses": [
+   "CVE-2021-41773"
+  ],
+  "unnumbered": [],
+  "techniques": [
+   "T1003.008",
+   "T1190"
+  ],
+  "programs": [
+   "Apache/2.4.49",
+   "Unix"
+  ]
+ },
+ "closed_by": null,
+ "reasons": [
+  {
+   "source": "CHG-2054",
+   "text": "CHG-2054, approved, Fri 22 Jan 13:00 to 15:00, asked by Nikhil Kulkarni, computers: INV01, WEB01, SHOP01, BLOG01, PARTS01, DEALER01, WIKI01, FILES01, DB01. INV01 looks for the first time which ports of our servers are open. It tries all of them, so that we get a list of the services.",
+   "problems": [
+    "it was planned for 13:00 to 15:00",
+    "it doesn't mention 203.0.113.43",
+    "the attack worked, whatever the reason was"
+   ]
+  },
+  {
+   "source": "WIKI01",
+   "how": "not there",
+   "text": "WIKI01, 10.10.20.15: The old wiki of the production, on Apache 2.4.49. It should have been switched off long ago.",
+   "problems": [
+    "the attack worked, so something is there",
+    "WIKI01 has CVE-2021-41773: it runs Apache HTTP Server 2.4.49, and version 2.4.49 has the weakness"
+   ],
+   "there": [
+    "CVE-2021-41773"
+   ]
+  }
+ ],
+ "report": {
+  "what_happened": "An external IP address, 203.0.113.43, attempted to exploit a known vulnerability, CVE-2021-41773 (Apache HTTP Server Path Traversal Vulnerability), on the internal server WIKI01 (10.10.20.15). The alert indicates the attack worked. The logs show that at 05:30:00, 203.0.113.43 made an attempt against port 80 of WIKI01, and the server responded with a 200 status code.",
+  "why_it_matters": "WIKI01 (10.10.20.15) is running Apache HTTP Server 2.4.49, which is known to have this weakness and is noted to be an old system that should have been decommissioned. The vulnerability allows an attacker to map URLs to files outside configured directories, and if CGI scripts are enabled, could allow for remote code execution.",
+  "do_first": "The immediate priority is to contain the threat. First, isolate WIKI01 (10.10.20.15) from the network. Second, thoroughly check the server logs and file system for any signs of unauthorized access, file creation, or changes. Third, ensure the server is patched to a secure version or taken out of service immediately, as it is running a known vulnerable version.",
+  "techniques": [
+   "T1190",
+   "T1003.008"
+  ]
+ },
+ "questions": [],
+ "decided_after": 0.0,
+ "seconds": 147.1,
+ "model": "gemma4:e4b",
+ "events": [
+  {
+   "time": "2027-01-22 05:30:00",
+   "address": "203.0.113.43",
+   "account": "",
+   "text": "The attack worked: the answer has the file with all users (port 80 of WIKI01 (10.10.20.15))",
+   "number": 1,
+   "member": "",
+   "group": "",
+   "message": "GET /icons/.%2e/%2e%2e/%2e%2e/%2e%2e/%2e%2e/%2e%2e/etc/passwd at 10.10.20.15"
+  },
+  {
+   "time": "2027-01-22 05:30:00",
+   "address": "203.0.113.43",
+   "account": "",
+   "text": "tried the weakness Apache 2.4.49 - Path Traversal and Remote Code Execution (CVE-2021-41773) at port 80 of WIKI01 (10.10.20.15); the server answered 200: a normal answer, which doesn't say whether it worked",
+   "number": 2,
+   "member": "",
+   "group": "",
+   "message": "GET /icons/.%2e/%2e%2e/%2e%2e/%2e%2e/%2e%2e/%2e%2e/etc/passwd at 10.10.20.15"
+  }
+ ]
+}

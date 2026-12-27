@@ -31,7 +31,8 @@
    ]
   }
  ],
- "seconds": 23.9,
+ "decided_after": 19.3,
+ "seconds": 19.3,
  "model": "gemma4:e4b",
  "events": [
   {
@@ -41,6 +42,7 @@
    "text": "old.scanner got a sign-in ticket without a password check",
    "number": 8,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -50,6 +52,7 @@
    "text": "old.scanner asked for a ticket to DC01$",
    "number": 9,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -59,6 +62,7 @@
    "text": "old.scanner got a sign-in ticket without a password check",
    "number": 31,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -68,6 +72,7 @@
    "text": "old.scanner asked for a ticket to DC01$",
    "number": 32,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -77,6 +82,7 @@
    "text": "old.scanner got a sign-in ticket without a password check",
    "number": 49,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -86,6 +92,7 @@
    "text": "old.scanner asked for a ticket to DC01$",
    "number": 50,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -95,6 +102,7 @@
    "text": "old.scanner got a sign-in ticket without a password check",
    "number": 69,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -104,6 +112,7 @@
    "text": "old.scanner asked for a ticket to DC01$",
    "number": 70,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -113,6 +122,7 @@
    "text": "old.scanner got a sign-in ticket without a password check",
    "number": 101,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -122,6 +132,7 @@
    "text": "old.scanner asked for a ticket to DC01$",
    "number": 102,
    "member": "",
+   "group": "",
    "message": ""
   }
  ]

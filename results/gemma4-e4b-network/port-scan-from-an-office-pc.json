@@ -1,0 +1,73 @@
+{
+ "alert": {
+  "sensor": "network",
+  "number": 1,
+  "kind": "scan",
+  "rule": "Port scan",
+  "src": "10.10.10.42",
+  "targets": [
+   "10.10.20.10",
+   "10.10.20.11",
+   "10.10.20.12",
+   "10.10.20.13",
+   "10.10.20.14",
+   "10.10.20.15",
+   "10.10.20.16",
+   "10.10.20.17"
+  ],
+  "port": 135,
+  "account": "",
+  "detail": "SALES-PC-03 tried 1,000 ports on 8 computers in 40 s. 8,000 of 8,000 calls got no data back.",
+  "first_seen": "2027-01-22 13:40:00",
+  "last_seen": "2027-01-22 13:40:39",
+  "times": 8000,
+  "changed": 1798305548.793604,
+  "urgent": 2,
+  "worked": false,
+  "weaknesses": [],
+  "unnumbered": [],
+  "techniques": [],
+  "programs": []
+ },
+ "closed_by": null,
+ "reasons": [
+  {
+   "source": "SALES-PC-03",
+   "text": "SALES-PC-03, 10.10.10.42: Rohan Mehta's PC.",
+   "problems": [
+    "people work on it, so it has no job of its own"
+   ]
+  },
+  {
+   "source": "CHG-2054",
+   "text": "CHG-2054, approved, Fri 22 Jan 13:00 to 15:00, asked by Nikhil Kulkarni, computers: INV01, WEB01, SHOP01, BLOG01, PARTS01, DEALER01, WIKI01, FILES01, DB01. INV01 looks for the first time which ports of our servers are open. It tries all of them, so that we get a list of the services.",
+   "problems": [
+    "it doesn't mention SALES-PC-03"
+   ]
+  }
+ ],
+ "report": {
+  "what_happened": "A port scan was detected originating from SALES-PC-03 (10.10.10.42). The scan attempted to probe 1,000 ports across 8 target computers: WEB01, SHOP01, BLOG01, PARTS01, DEALER01, WIKI01, FILES01, and DB01, over a 40-second period.",
+  "why_it_matters": "This activity matches MITRE ATT&CK technique T1046 Network Service Discovery, which adversaries use to map out a network for further exploitation.",
+  "do_first": "Contact Rohan Mehta, the user associated with SALES-PC-03, to determine if this port scanning activity was intentional. Review the targets, especially internal servers like DB01 and FILES01, to assess the risk level.",
+  "techniques": [
+   "T1046"
+  ]
+ },
+ "questions": [],
+ "decided_after": 0.0,
+ "seconds": 124.0,
+ "model": "gemma4:e4b",
+ "events": [
+  {
+   "time": "2027-01-22 13:40:00",
+   "address": "10.10.10.42",
+   "account": "",
+   "text": "tried 1,000 ports on 8 computers in 40 s. 8,000 of 8,000 calls got no data back.",
+   "number": 1,
+   "member": "",
+   "group": "",
+   "message": ""
+  }
+ ]
+}

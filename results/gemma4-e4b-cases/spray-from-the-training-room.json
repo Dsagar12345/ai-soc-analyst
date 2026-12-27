@@ -27,12 +27,16 @@
   }
  ],
  "report": {
-  "what_happened": "A Password Spraying alert was triggered from address 10.10.10.90 between 10:40:00 and 10:40:36. The activity involved 18 accounts failing to sign in with what appears to be the same incorrect password. The logs show that the account kabir.anand successfully signed in at 10:40:00.",
-  "why_it_matters": "The source address 10.10.10.90 corresponds to computer TRAIN-01, a shared PC in the training room. The failed logins suggest an attempted brute-force or credential stuffing attack.",
-  "do_first": "The immediate priority is to investigate the source of the activity on 10.10.10.90 (TRAIN-01). This involves determining who was using the machine at 10:40 AM on Monday, 2027-01-11, and verifying the legitimacy of the successful login by kabir.anand."
+  "what_happened": "A Password Spraying attack was detected. An attacker attempted to log into 18 different user accounts using a single or small list of passwords from the machine 10.10.10.90. The initial successful login was for kabir.anand at 10:40:00. The subsequent 18 failed login attempts were against asha.verma, rohan.mehta, priya.nair, karan.malhotra, neha.joshi, imran.sheikh, divya.rao, suresh.iyer, meera.pillai, arjun.singh, farah.khan, vikram.desai, ananya.das, harpreet.gill, lakshmi.menon, nikhil.kulkarni, sana.qureshi, and tenzin.dorje.",
+  "why_it_matters": "This activity matches MITRE ATT&CK technique T1110.003 Brute Force: Password Spraying, which is used to acquire valid account credentials by testing one password against many accounts to avoid account lockouts.",
+  "do_first": "Immediately isolate the source machine 10.10.10.90 (TRAIN-01) from the network. Verify the legitimacy of the kabir.anand login at 10:40:00. If suspicious, force a password reset for kabir.anand. Monitor the 18 targeted accounts for any subsequent successful logins.",
+  "techniques": [
+   "T1110.003"
+  ]
  },
  "questions": [],
- "seconds": 120.3,
+ "decided_after": 0.0,
+ "seconds": 193.7,
  "model": "gemma4:e4b",
  "events": [
   {
@@ -42,6 +46,7 @@
    "text": "kabir.anand signed in",
    "number": 66,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -51,6 +56,7 @@
    "text": "asha.verma could not sign in: wrong password",
    "number": 67,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -60,6 +66,7 @@
    "text": "rohan.mehta could not sign in: wrong password",
    "number": 68,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -69,6 +76,7 @@
    "text": "priya.nair could not sign in: wrong password",
    "number": 69,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -78,6 +86,7 @@
    "text": "karan.malhotra could not sign in: wrong password",
    "number": 70,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -87,6 +96,7 @@
    "text": "neha.joshi could not sign in: wrong password",
    "number": 71,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -96,6 +106,7 @@
    "text": "imran.sheikh could not sign in: wrong password",
    "number": 72,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -105,6 +116,7 @@
    "text": "divya.rao could not sign in: wrong password",
    "number": 73,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -114,6 +126,7 @@
    "text": "suresh.iyer could not sign in: wrong password",
    "number": 74,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -123,6 +136,7 @@
    "text": "meera.pillai could not sign in: wrong password",
    "number": 75,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -132,6 +146,7 @@
    "text": "arjun.singh could not sign in: wrong password",
    "number": 76,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -141,6 +156,7 @@
    "text": "farah.khan could not sign in: wrong password",
    "number": 80,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -150,6 +166,7 @@
    "text": "vikram.desai could not sign in: wrong password",
    "number": 81,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -159,6 +176,7 @@
    "text": "ananya.das could not sign in: wrong password",
    "number": 82,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -168,6 +186,7 @@
    "text": "harpreet.gill could not sign in: wrong password",
    "number": 84,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -177,6 +196,7 @@
    "text": "lakshmi.menon could not sign in: wrong password",
    "number": 87,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -186,6 +206,7 @@
    "text": "nikhil.kulkarni could not sign in: wrong password",
    "number": 88,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -195,6 +216,7 @@
    "text": "sana.qureshi could not sign in: wrong password",
    "number": 89,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -204,6 +226,7 @@
    "text": "tenzin.dorje could not sign in: wrong password",
    "number": 90,
    "member": "",
+   "group": "",
    "message": ""
   }
  ]

@@ -47,12 +47,16 @@
   }
  ],
  "report": {
-  "what_happened": "An alert for Password Spraying was triggered. This means that from the address 10.10.10.42, multiple different user accounts attempted to sign in using what appears to be the same (or a small set of) incorrect password(s) over a short period (between 15:20:00 and 15:20:20).",
-  "why_it_matters": "The activity originated from the computer 10.10.10.42, which is Rohan Mehta's PC. The failed sign-in attempts were made by the listed user accounts, not as a single account.",
-  "do_first": "The immediate priority is to determine if the activity was malicious or benign, given that the source machine (SALES-PC-03) is a standard user workstation. First, investigate the machine itself. Check if Rohan Mehta was actively using the machine during that time, or if the machine was compromised (e.g., malware running a script). Second, verify that Rohan Mehta's activity (the successful logins before and after the event) was normal. Third, check if any of the 11 targeted accounts (priya.nair, karan.malhotra, etc.) have recently changed passwords or if any of them are known to be associated with external/unusual access patterns."
+  "what_happened": "A Password Spraying attack was detected. An attacker attempted to sign in using a single or small list of common passwords against 11 different user accounts. All 11 attempts failed with a 'wrong password' error.",
+  "why_it_matters": "This technique (T1110.003) is used by adversaries to acquire valid account credentials by avoiding account lockouts.",
+  "do_first": "Isolate and investigate the source machine, 10.10.10.42. Immediately force a password reset for all 11 targeted accounts. Review Rohan Mehta's activity on 10.10.10.42 around the time of the attack.",
+  "techniques": [
+   "T1110.003"
+  ]
  },
  "questions": [],
- "seconds": 178.1,
+ "decided_after": 0.0,
+ "seconds": 136.3,
  "model": "gemma4:e4b",
  "events": [
   {
@@ -62,6 +66,7 @@
    "text": "rohan.mehta signed in",
    "number": 20,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -71,6 +76,7 @@
    "text": "rohan.mehta asked for a ticket to DC01$",
    "number": 21,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -80,6 +86,7 @@
    "text": "rohan.mehta asked for a ticket to svc_sql",
    "number": 22,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -89,6 +96,7 @@
    "text": "priya.nair could not sign in: wrong password",
    "number": 66,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -98,6 +106,7 @@
    "text": "karan.malhotra could not sign in: wrong password",
    "number": 67,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -107,6 +116,7 @@
    "text": "neha.joshi could not sign in: wrong password",
    "number": 68,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -116,6 +126,7 @@
    "text": "imran.sheikh could not sign in: wrong password",
    "number": 69,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -125,6 +136,7 @@
    "text": "divya.rao could not sign in: wrong password",
    "number": 70,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -134,6 +146,7 @@
    "text": "suresh.iyer could not sign in: wrong password",
    "number": 71,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -143,6 +156,7 @@
    "text": "meera.pillai could not sign in: wrong password",
    "number": 72,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -152,6 +166,7 @@
    "text": "arjun.singh could not sign in: wrong password",
    "number": 73,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -161,6 +176,7 @@
    "text": "farah.khan could not sign in: wrong password",
    "number": 74,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -170,6 +186,7 @@
    "text": "vikram.desai could not sign in: wrong password",
    "number": 75,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -179,6 +196,7 @@
    "text": "ananya.das could not sign in: wrong password",
    "number": 79,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -188,6 +206,7 @@
    "text": "rohan.mehta signed in",
    "number": 108,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -197,6 +216,7 @@
    "text": "rohan.mehta asked for a ticket to DC01$",
    "number": 109,
    "member": "",
+   "group": "",
    "message": ""
   }
  ]

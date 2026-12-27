@@ -33,12 +33,16 @@
   }
  ],
  "report": {
-  "what_happened": "A password spraying alert was triggered from the computer 10.10.10.90. The activity involved multiple failed login attempts followed by successful logins for six accounts: aarav.gupta, isha.bose, kabir.anand, maya.thomas, rehan.ali, and zoya.fernandes.",
-  "why_it_matters": "The activity matches the pattern of password spraying, which suggests an attacker is testing multiple passwords against several accounts.",
-  "do_first": "Isolate the source machine, 10.10.10.90 (TRAIN-01), from the network immediately. Concurrently, investigate the six affected accounts and force password resets for all users involved."
+  "what_happened": "An alert for Password Spraying (MITRE ATT&CK T1110.003) was triggered. This technique involves attempting a small list of common passwords against multiple accounts to avoid account lockouts. The activity involved multiple accounts: aarav.gupta, isha.bose, kabir.anand, maya.thomas, rehan.ali, and zoya.fernandes. The logs show that for each account, there were one or two failed sign-in attempts (wrong password) followed by a successful sign-in.",
+  "why_it_matters": "The activity originated from the computer TRAIN-01 (10.10.10.90), which is a shared PC in the training room. The successful logins suggest that the attacker may have successfully guessed the password for these accounts.",
+  "do_first": "The immediate actions required are: 1. Isolate the source computer, TRAIN-01 (10.10.10.90), from the network. 2. Force a password reset for all affected accounts: aarav.gupta, isha.bose, kabir.anand, maya.thomas, rehan.ali, and zoya.fernandes. 3. Investigate who was using TRAIN-01 at the time of the alert.",
+  "techniques": [
+   "T1110.003"
+  ]
  },
  "questions": [],
- "seconds": 119.3,
+ "decided_after": 25.4,
+ "seconds": 189.4,
  "model": "gemma4:e4b",
  "events": [
   {
@@ -48,6 +52,7 @@
    "text": "aarav.gupta could not sign in: wrong password",
    "number": 66,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -57,6 +62,7 @@
    "text": "aarav.gupta signed in",
    "number": 67,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -66,6 +72,7 @@
    "text": "isha.bose could not sign in: wrong password",
    "number": 68,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -75,6 +82,7 @@
    "text": "isha.bose could not sign in: wrong password",
    "number": 69,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -84,6 +92,7 @@
    "text": "isha.bose signed in",
    "number": 70,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -93,6 +102,7 @@
    "text": "kabir.anand could not sign in: wrong password",
    "number": 71,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -102,6 +112,7 @@
    "text": "kabir.anand signed in",
    "number": 72,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -111,6 +122,7 @@
    "text": "maya.thomas could not sign in: wrong password",
    "number": 73,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -120,6 +132,7 @@
    "text": "maya.thomas could not sign in: wrong password",
    "number": 74,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -129,6 +142,7 @@
    "text": "maya.thomas signed in",
    "number": 75,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -138,6 +152,7 @@
    "text": "rehan.ali could not sign in: wrong password",
    "number": 76,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -147,6 +162,7 @@
    "text": "rehan.ali could not sign in: wrong password",
    "number": 80,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -156,6 +172,7 @@
    "text": "rehan.ali signed in",
    "number": 81,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -165,6 +182,7 @@
    "text": "zoya.fernandes could not sign in: wrong password",
    "number": 82,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -174,6 +192,7 @@
    "text": "zoya.fernandes signed in",
    "number": 83,
    "member": "",
+   "group": "",
    "message": ""
   }
  ]

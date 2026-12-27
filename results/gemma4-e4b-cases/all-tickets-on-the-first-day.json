@@ -29,34 +29,38 @@
    "covered": {
     "kabir.anand asked for a ticket to svc_backup": {
      "quote": "CHG-2046, approved, Mon 11 Jan 09:00 to 12:00, asked by Priya Nair, computers: TRAIN-01.",
-     "because": "The text mentions a change on Monday, Jan 11th, but does not mention any ticket requests to svc_backup by kabir.anand.",
+     "because": "The text mentions a change on Monday, Jan 11th, but does not mention any ticket requests to svc_backup.",
      "covered": false
     },
     "kabir.anand asked for a ticket to svc_web": {
      "quote": "CHG-2046, approved, Mon 11 Jan 09:00 to 12:00, asked by Priya Nair, computers: TRAIN-01.",
-     "because": "The text mentions a change on Monday, Jan 11th, but does not mention any ticket requests to svc_web by kabir.anand.",
+     "because": "The text mentions a change on Monday, Jan 11th, but does not mention any ticket requests to svc_web.",
      "covered": false
     },
     "kabir.anand asked for a ticket to svc_payroll": {
      "quote": "CHG-2046, approved, Mon 11 Jan 09:00 to 12:00, asked by Priya Nair, computers: TRAIN-01.",
-     "because": "The text mentions a change on Monday, Jan 11th, but does not mention any ticket requests to svc_payroll by kabir.anand.",
+     "because": "The text mentions a change on Monday, Jan 11th, but does not mention any ticket requests to svc_payroll.",
      "covered": false
     },
     "kabir.anand asked for a ticket to svc_sql": {
      "quote": "CHG-2046, approved, Mon 11 Jan 09:00 to 12:00, asked by Priya Nair, computers: TRAIN-01.",
-     "because": "The text mentions a change on Monday, Jan 11th, but does not mention any ticket requests to svc_sql by kabir.anand.",
+     "because": "The text mentions a change on Monday, Jan 11th, but does not mention any ticket requests to svc_sql.",
      "covered": false
     }
    }
   }
  ],
  "report": {
-  "what_happened": "The account kabir.anand on the computer TRAIN-01 (10.10.10.90) requested Kerberos service tickets for svc_backup, svc_web, svc_payroll, and svc_sql. The alert indicates this activity is suspicious as svc_payroll is noted as a decoy and there is no documented business reason for these requests.",
-  "why_it_matters": "This activity matches the Kerberoasting alert rule, suggesting a potential attack where an attacker is attempting to harvest service account credentials.",
-  "do_first": "Immediately isolate the machine TRAIN-01 (10.10.10.90) from the network and temporarily disable the account kabir.anand to contain the threat. Then, contact kabir.anand to verify legitimate activity and investigate the shared nature of the training room PC."
+  "what_happened": "The account kabir.anand on the computer 10.10.10.90 (TRAIN-01, a shared PC in the training room) requested Kerberos service tickets for four different services: svc_backup, svc_web, svc_payroll, and svc_sql. This activity aligns with the MITRE ATT&CK technique T1558.003 (Kerberoasting), which is an attempt to obtain service tickets vulnerable to brute-forcing for credential extraction.",
+  "why_it_matters": "The request for tickets to multiple services, including the decoy svc_payroll, suggests a targeted credential harvesting attempt.",
+  "do_first": "Immediately isolate the computer 10.10.10.90 from the network. Then, investigate the activity of the user account kabir.anand to determine if the account is compromised. Finally, review logs for any subsequent activity from kabir.anand or 10.10.10.90 after the alert time to check for lateral movement.",
+  "techniques": [
+   "T1558.003"
+  ]
  },
  "questions": [],
- "seconds": 186.2,
+ "decided_after": 49.0,
+ "seconds": 167.4,
  "model": "gemma4:e4b",
  "events": [
   {
@@ -66,6 +70,7 @@
    "text": "kabir.anand signed in",
    "number": 66,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -75,6 +80,7 @@
    "text": "kabir.anand asked for a ticket to svc_backup",
    "number": 67,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -84,6 +90,7 @@
    "text": "kabir.anand asked for a ticket to svc_web",
    "number": 68,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -93,6 +100,7 @@
    "text": "kabir.anand asked for a ticket to svc_payroll",
    "number": 69,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -102,6 +110,7 @@
    "text": "kabir.anand asked for a ticket to svc_sql",
    "number": 70,
    "member": "",
+   "group": "",
    "message": ""
   }
  ]

@@ -50,12 +50,16 @@
   }
  ],
  "report": {
-  "what_happened": "An alert for Password spraying was triggered from the address 10.10.10.71 between 10:12:00 and 10:12:13. The activity involved multiple failed sign-in attempts for seven accounts: ananya.das, farah.khan, imran.sheikh, meera.pillai, neha.joshi, suresh.iyer, and tenzin.dorje. The logs show that after numerous failed attempts, all seven accounts successfully signed in at 10:12:13 from the same source.",
-  "why_it_matters": "The source address 10.10.10.71 is identified as Terminal server TS01, which is used by many people. The sequence of failed attempts followed by successful logins suggests a potential credential compromise or attack.",
-  "do_first": "The immediate first action is to isolate the source machine, 10.10.10.71, from the network to prevent further unauthorized activity. After isolation, the next steps should be to investigate the compromised accounts for any activity following 10:12:13 and to determine how the attacker gained control of TS01."
+  "what_happened": "An alert for Password Spraying (T1110.003) was triggered. The activity originated from the address 10.10.10.71, which is identified as a Terminal Server (TS01). The logs show multiple failed login attempts for several accounts, followed by successful logins for the same accounts at 10:12:13.",
+  "why_it_matters": "Password spraying is an attack technique where an adversary tries a small list of common passwords against many different accounts to avoid triggering account lockouts. The successful logins following the failed attempts suggest the attacker may have successfully guessed the password for these accounts.",
+  "do_first": "The immediate priority is to contain the potential compromise. First, isolate the source machine, 10.10.10.71 (TS01), from the network. Second, force a password reset for all accounts that successfully logged in during the event: tenzin.dorje, imran.sheikh, suresh.iyer, farah.khan, meera.pillai, ananya.das, and neha.joshi. Third, investigate the terminal server (TS01) to determine which user session initiated this activity.",
+  "techniques": [
+   "T1110.003"
+  ]
  },
  "questions": [],
- "seconds": 203.9,
+ "decided_after": 29.2,
+ "seconds": 222.1,
  "model": "gemma4:e4b",
  "events": [
   {
@@ -65,6 +69,7 @@
    "text": "imran.sheikh could not sign in: no such account",
    "number": 75,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -74,6 +79,7 @@
    "text": "farah.khan could not sign in: no such account",
    "number": 76,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -83,6 +89,7 @@
    "text": "tenzin.dorje could not sign in: no such account",
    "number": 77,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -92,6 +99,7 @@
    "text": "meera.pillai could not sign in: no such account",
    "number": 78,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -101,6 +109,7 @@
    "text": "ananya.das could not sign in: no such account",
    "number": 79,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -110,6 +119,7 @@
    "text": "neha.joshi could not sign in: no such account",
    "number": 80,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -119,6 +129,7 @@
    "text": "suresh.iyer could not sign in: no such account",
    "number": 81,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -128,6 +139,7 @@
    "text": "ananya.das could not sign in: no such account",
    "number": 82,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -137,6 +149,7 @@
    "text": "imran.sheikh could not sign in: no such account",
    "number": 83,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -146,6 +159,7 @@
    "text": "suresh.iyer could not sign in: no such account",
    "number": 84,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -155,6 +169,7 @@
    "text": "farah.khan could not sign in: no such account",
    "number": 85,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -164,6 +179,7 @@
    "text": "tenzin.dorje could not sign in: no such account",
    "number": 86,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -173,6 +189,7 @@
    "text": "meera.pillai could not sign in: no such account",
    "number": 87,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -182,6 +199,7 @@
    "text": "neha.joshi could not sign in: no such account",
    "number": 88,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -191,6 +209,7 @@
    "text": "meera.pillai could not sign in: no such account",
    "number": 89,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -200,6 +219,7 @@
    "text": "imran.sheikh could not sign in: no such account",
    "number": 90,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -209,6 +229,7 @@
    "text": "tenzin.dorje could not sign in: no such account",
    "number": 91,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -218,6 +239,7 @@
    "text": "neha.joshi could not sign in: no such account",
    "number": 92,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -227,6 +249,7 @@
    "text": "ananya.das could not sign in: no such account",
    "number": 93,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -236,6 +259,7 @@
    "text": "suresh.iyer could not sign in: no such account",
    "number": 94,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -245,6 +269,7 @@
    "text": "farah.khan could not sign in: no such account",
    "number": 95,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -254,6 +279,7 @@
    "text": "imran.sheikh could not sign in: no such account",
    "number": 96,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -263,6 +289,7 @@
    "text": "neha.joshi could not sign in: no such account",
    "number": 97,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -272,6 +299,7 @@
    "text": "suresh.iyer could not sign in: no such account",
    "number": 98,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -281,6 +309,7 @@
    "text": "meera.pillai could not sign in: no such account",
    "number": 99,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -290,6 +319,7 @@
    "text": "farah.khan could not sign in: no such account",
    "number": 100,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -299,6 +329,7 @@
    "text": "ananya.das could not sign in: no such account",
    "number": 101,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -308,6 +339,7 @@
    "text": "tenzin.dorje could not sign in: no such account",
    "number": 102,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -317,6 +349,7 @@
    "text": "tenzin.dorje signed in",
    "number": 104,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -326,6 +359,7 @@
    "text": "imran.sheikh signed in",
    "number": 105,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -335,6 +369,7 @@
    "text": "suresh.iyer signed in",
    "number": 106,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -344,6 +379,7 @@
    "text": "farah.khan signed in",
    "number": 107,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -353,6 +389,7 @@
    "text": "meera.pillai signed in",
    "number": 108,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -362,6 +399,7 @@
    "text": "ananya.das signed in",
    "number": 109,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -371,6 +409,7 @@
    "text": "neha.joshi signed in",
    "number": 110,
    "member": "",
+   "group": "",
    "message": ""
   }
  ]

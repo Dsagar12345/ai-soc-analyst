@@ -27,12 +27,16 @@
   }
  ],
  "report": {
-  "what_happened": "The alert is for Password Spraying. This means an attacker or compromised user attempted to log into multiple accounts using a single, likely incorrect, password from the source address 10.10.10.71. The logs show a pattern where each of the seven targeted accounts experienced one or more failed login attempts followed by a successful login.",
-  "why_it_matters": "The activity targeted seven accounts: ananya.das, farah.khan, imran.sheikh, karan.malhotra, neha.joshi, sana.qureshi, and suresh.iyer. All seven accounts successfully logged in after the failed attempts. After logging in, all successful users immediately requested a ticket to DC01$.",
-  "do_first": "The immediate priority is to monitor the source computer, 10.10.10.71, closely for any further suspicious activity. Next, force a password reset for all seven affected accounts. Finally, investigate the local session logs on TS01 to determine which specific user session initiated these login attempts."
+  "what_happened": "A Password Spraying attack (MITRE ATT&CK T1110.003) was detected. This involved multiple failed login attempts followed by successful logins for several user accounts, indicating an attempt to use a single, common password against many accounts.",
+  "why_it_matters": "The activity originated from the terminal server 10.10.10.71 (TS01). The targeted accounts were ananya.das, farah.khan, imran.sheikh, karan.malhotra, neha.joshi, sana.qureshi, and suresh.iyer. All these accounts successfully logged in after the spraying attempts.",
+  "do_first": "The immediate priority is containment and remediation. First, force a password reset for all seven affected accounts. Second, isolate and investigate the source machine, 10.10.10.71 (TS01), to determine if it was compromised or if a legitimate user was involved in the activity.",
+  "techniques": [
+   "T1110.003"
+  ]
  },
  "questions": [],
- "seconds": 253.3,
+ "decided_after": 0.0,
+ "seconds": 210.0,
  "model": "gemma4:e4b",
  "events": [
   {
@@ -42,6 +46,7 @@
    "text": "imran.sheikh could not sign in: wrong password",
    "number": 66,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -51,6 +56,7 @@
    "text": "karan.malhotra could not sign in: wrong password",
    "number": 67,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -60,6 +66,7 @@
    "text": "imran.sheikh could not sign in: wrong password",
    "number": 68,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -69,6 +76,7 @@
    "text": "karan.malhotra signed in",
    "number": 69,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -78,6 +86,7 @@
    "text": "karan.malhotra asked for a ticket to DC01$",
    "number": 70,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -87,6 +96,7 @@
    "text": "imran.sheikh signed in",
    "number": 71,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -96,6 +106,7 @@
    "text": "imran.sheikh asked for a ticket to DC01$",
    "number": 72,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -105,6 +116,7 @@
    "text": "farah.khan could not sign in: wrong password",
    "number": 76,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -114,6 +126,7 @@
    "text": "neha.joshi could not sign in: wrong password",
    "number": 77,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -123,6 +136,7 @@
    "text": "farah.khan signed in",
    "number": 78,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -132,6 +146,7 @@
    "text": "farah.khan asked for a ticket to DC01$",
    "number": 79,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -141,6 +156,7 @@
    "text": "neha.joshi could not sign in: wrong password",
    "number": 80,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -150,6 +166,7 @@
    "text": "sana.qureshi could not sign in: wrong password",
    "number": 83,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -159,6 +176,7 @@
    "text": "neha.joshi signed in",
    "number": 84,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -168,6 +186,7 @@
    "text": "neha.joshi asked for a ticket to DC01$",
    "number": 85,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -177,6 +196,7 @@
    "text": "suresh.iyer could not sign in: wrong password",
    "number": 86,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -186,6 +206,7 @@
    "text": "sana.qureshi signed in",
    "number": 87,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -195,6 +216,7 @@
    "text": "sana.qureshi asked for a ticket to DC01$",
    "number": 88,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -204,6 +226,7 @@
    "text": "suresh.iyer could not sign in: wrong password",
    "number": 89,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -213,6 +236,7 @@
    "text": "suresh.iyer signed in",
    "number": 91,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -222,6 +246,7 @@
    "text": "suresh.iyer asked for a ticket to DC01$",
    "number": 92,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -231,6 +256,7 @@
    "text": "ananya.das could not sign in: wrong password",
    "number": 95,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -240,6 +266,7 @@
    "text": "ananya.das signed in",
    "number": 97,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -249,6 +276,7 @@
    "text": "ananya.das asked for a ticket to DC01$",
    "number": 98,
    "member": "",
+   "group": "",
    "message": ""
   }
  ]

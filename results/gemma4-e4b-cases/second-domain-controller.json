@@ -42,7 +42,8 @@
    ]
   }
  ],
- "seconds": 24.1,
+ "decided_after": 19.0,
+ "seconds": 19.0,
  "model": "gemma4:e4b",
  "events": [
   {
@@ -52,6 +53,7 @@
    "text": "dc02$ signed in",
    "number": 66,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -61,6 +63,7 @@
    "text": "dc02$ copied passwords from the domain",
    "number": 67,
    "member": "",
+   "group": "",
    "message": ""
   }
  ]

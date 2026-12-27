@@ -35,21 +35,16 @@
   }
  ],
  "report": {
-  "what_happened": "An AS-REP roasting alert was triggered against the account old.scanner at 15:30:00 from the address 10.10.10.108. This indicates the account received a sign-in ticket without a password check, which is a technique used for offline password guessing.",
-  "why_it_matters": "This is a potential attack against the old.scanner account.",
-  "do_first": "Immediately disable or force a password reset for the account old.scanner. Also, investigate the source IP 10.10.10.108, which belongs to Meera Pillai's PC, to ensure the workstation is not compromised. Monitor old.scanner and the other observed source IP, 10.10.10.55, for further suspicious activity."
- },
- "questions": [
-  [
-   "search_logs(15:20, 15:40, 10.10.10.108)",
-   "You have seen this answer already."
-  ],
-  [
-   "search_logs(15:20, 15:40, old.scanner)",
-   "#8 15:23:19 10.10.10.55: old.scanner got a sign-in ticket without a password check\n#9 15:23:20 10.10.10.55: old.scanner asked for a ticket to DC01$\n#31 15:25:49 10.10.10.55: old.scanner got a sign-in ticket without a password check\n#32 15:25:50 10.10.10.55: old.scanner asked for a ticket to DC01$\n#49 15:28:09 10.10.10.55: old.scanner got a sign-in ticket without a password check\n#50 15:28:10 10.10.10.55: old.scanner asked for a ticket to DC01$\n#67 15:30:00 10.10.10.108: old.scanner got a sign-in ticket without a password check\n#71 15:30:29 10.10.10.55: old.scanner got a sign-in ticket without a password check\n#72 15:30:30 10.10.10.55: old.scanner asked for a ticket to DC01$\n#103 15:33:19 10.10.10.55: old.scanner got a sign-in ticket without a password check\n#104 15:33:20 10.10.10.55: old.scanner asked for a ticket to DC01$"
+  "what_happened": "An AS-REP Roasting attempt was detected against the account old.scanner. This means a sign-in ticket was obtained for old.scanner without requiring a password check, which is a technique used for offline password cracking (MITRE ATT&CK T1558.004).",
+  "why_it_matters": "This indicates a potential credential access attempt against the old.scanner account.",
+  "do_first": "Immediately disable or force a password reset for the old.scanner account. Then, investigate the activity from the source address 10.10.10.108 (Meera Pillai's PC) to determine if the activity was legitimate or malicious.",
+  "techniques": [
+   "T1558.004"
   ]
- ],
- "seconds": 145.6,
+ },
+ "questions": [],
+ "decided_after": 0.0,
+ "seconds": 126.3,
  "model": "gemma4:e4b",
  "events": [
   {
@@ -59,6 +54,7 @@
    "text": "meera.pillai signed in",
    "number": 5,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -68,6 +64,7 @@
    "text": "meera.pillai asked for a ticket to DC01$",
    "number": 6,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -77,6 +74,7 @@
    "text": "meera.pillai asked for a ticket to svc_web",
    "number": 7,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -86,6 +84,7 @@
    "text": "meera.pillai signed in",
    "number": 66,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -95,6 +94,7 @@
    "text": "old.scanner got a sign-in ticket without a password check",
    "number": 67,
    "member": "",
+   "group": "",
    "message": ""
   }
  ]

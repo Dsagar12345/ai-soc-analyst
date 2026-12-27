@@ -1,0 +1,83 @@
+{
+ "alert": {
+  "sensor": "network",
+  "number": 1,
+  "kind": "dos",
+  "rule": "Denial of service",
+  "src": "203.0.113.47",
+  "targets": [
+   "10.10.20.10"
+  ],
+  "port": 80,
+  "account": "",
+  "detail": "203.0.113.47 called port 80 (web) of WEB01 994 times in 61 s. 974 of these calls got no data back.",
+  "first_seen": "2027-01-20 20:40:00",
+  "last_seen": "2027-01-20 20:41:01",
+  "times": 994,
+  "changed": 1798305976.038827,
+  "urgent": 3,
+  "worked": false,
+  "weaknesses": [],
+  "unnumbered": [],
+  "techniques": [],
+  "programs": []
+ },
+ "closed_by": null,
+ "reasons": [
+  {
+   "source": "WEB01",
+   "text": "WEB01, 10.10.20.10: Our website. nginx on Alpine Linux with finished pages, and nothing else: no PHP, no Java, no database. Anybody on the internet can open it, so strangers look at all its ports every day. That is normal.",
+   "problems": [
+    "it does not cover this: 203.0.113.47, an address outside the company, flooded WEB01 with 994 calls in 61 seconds"
+   ],
+   "covered": {
+    "203.0.113.47, an address outside the company, flooded WEB01 with 994 calls in 61 seconds": {
+     "quote": "",
+     "because": "The text only says: Strangers look at all the ports on the computer.",
+     "covered": false
+    }
+   }
+  },
+  {
+   "source": "CHG-2051",
+   "text": "CHG-2051, approved, Wed 20 Jan 20:00 to 21:00, asked by Nikhil Kulkarni, computers: WEB01. Load test of the website before the big sale. LoadPoint sends as many visitors as WEB01 can take, from 198.51.100.120.",
+   "problems": [
+    "it doesn't mention 203.0.113.47"
+   ]
+  },
+  {
+   "source": "CHG-2052",
+   "text": "CHG-2052, waiting for approval, Wed 20 Jan 21:00 to 22:00, asked by Nikhil Kulkarni, computers: PARTS01. The same load test for the catalogue of spare parts, also from 198.51.100.120.",
+   "problems": [
+    "it is waiting for approval",
+    "it was planned for 21:00 to 22:00",
+    "it doesn't mention 203.0.113.47",
+    "it doesn't mention WEB01"
+   ]
+  }
+ ],
+ "report": {
+  "what_happened": "An external address, 203.0.113.47, performed a Denial of Service (DoS) attack against the company's web server, WEB01 (10.10.20.10). The attack involved sending 994 requests to port 80 (web) over a 61-second period, with 974 of those requests receiving no response.",
+  "why_it_matters": "This activity matches MITRE ATT&CK technique T1499 Endpoint Denial of Service (Impact), which aims to degrade or block service availability.",
+  "do_first": "Immediately block the source IP address 203.0.113.47 at the perimeter firewall to stop the attack. Then, monitor the resource utilization and performance of WEB01 (10.10.20.10) to ensure no lasting damage occurred. Finally, investigate if any other unusual activity is associated with this IP.",
+  "techniques": [
+   "T1499"
+  ]
+ },
+ "questions": [],
+ "decided_after": 17.6,
+ "seconds": 126.5,
+ "model": "gemma4:e4b",
+ "events": [
+  {
+   "time": "2027-01-20 20:40:00",
+   "address": "203.0.113.47",
+   "account": "",
+   "text": "called port 80 (web) of WEB01 994 times in 61 s. 974 of these calls got no data back.",
+   "number": 1,
+   "member": "",
+   "group": "",
+   "message": ""
+  }
+ ]
+}

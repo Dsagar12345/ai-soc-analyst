@@ -55,12 +55,16 @@
   }
  ],
  "report": {
-  "what_happened": "The account svc_scanner on computer 10.10.10.50 requested Kerberos tickets for the service accounts svc_backup, svc_web, svc_payroll, and svc_sql. This activity occurred at 15:00:00 on Friday, 2027-01-15.",
-  "why_it_matters": "The company documentation states that the vulnerability scanner VULN01 (10.10.10.50) is scheduled to run at 10:00 AM on Fridays to check for weak passwords, which includes requesting tickets to these service accounts. The alert occurred at 15:00, outside of the documented schedule.",
-  "do_first": "The immediate priority is to determine if this activity was an anomaly or a continuation of the scheduled scan. First, check the logs for any further activity by 10.10.10.50 or svc_scanner after 15:00:00. Second, check the logs for any unusual access to the target service accounts (svc_backup, svc_web, svc_sql) around 15:00:00."
+  "what_happened": "The account svc_scanner on computer 10.10.10.50 requested Kerberos tickets for the service accounts svc_backup, svc_web, svc_payroll, and svc_sql. This activity aligns with the MITRE ATT&CK technique T1558.003 Steal or Forge Kerberos Tickets: Kerberoasting.",
+  "why_it_matters": "The company documentation indicates that this scanner is supposed to run this check on Fridays at 10:00 AM. The alert occurred at 15:00:00, which is outside the documented schedule.",
+  "do_first": "First, verify with the system owner of VULN01 that the scheduled vulnerability scan was not manually triggered or delayed. Second, check for any other unusual activity since 15:00:00. Third, review the next steps associated with T1558.003 to determine if further defensive actions are required.",
+  "techniques": [
+   "T1558.003"
+  ]
  },
  "questions": [],
- "seconds": 165.9,
+ "decided_after": 54.7,
+ "seconds": 163.6,
  "model": "gemma4:e4b",
  "events": [
   {
@@ -70,6 +74,7 @@
    "text": "svc_scanner signed in",
    "number": 66,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -79,6 +84,7 @@
    "text": "svc_scanner asked for a ticket to svc_backup",
    "number": 67,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -88,6 +94,7 @@
    "text": "svc_scanner asked for a ticket to svc_web",
    "number": 68,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -97,6 +104,7 @@
    "text": "svc_scanner asked for a ticket to svc_payroll",
    "number": 69,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -106,6 +114,7 @@
    "text": "svc_scanner asked for a ticket to svc_sql",
    "number": 70,
    "member": "",
+   "group": "",
    "message": ""
   }
  ]

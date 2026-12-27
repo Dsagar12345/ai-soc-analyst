@@ -1,0 +1,73 @@
+{
+ "alert": {
+  "sensor": "network",
+  "number": 1,
+  "kind": "exploit",
+  "rule": "Attack on a known weakness",
+  "src": "203.0.113.45",
+  "targets": [
+   "10.10.20.11"
+  ],
+  "port": 80,
+  "account": "",
+  "detail": "203.0.113.45 attacked port 80 (web) of SHOP01 4 times in less than a second: CVE-2024-4577. It is not clear whether one of them worked.",
+  "first_seen": "2027-01-22 23:50:00",
+  "last_seen": "2027-01-22 23:50:00",
+  "times": 1,
+  "changed": 1798303893.914556,
+  "urgent": 2,
+  "worked": false,
+  "weaknesses": [
+   "CVE-2024-4577"
+  ],
+  "unnumbered": [],
+  "techniques": [
+   "T1190"
+  ],
+  "programs": [
+   "Apache/2.4.72",
+   "Debian",
+   "PHP/8.4.29"
+  ]
+ },
+ "closed_by": "SHOP01",
+ "reasons": [
+  {
+   "source": "CHG-2054",
+   "text": "CHG-2054, approved, Fri 22 Jan 13:00 to 15:00, asked by Nikhil Kulkarni, computers: INV01, WEB01, SHOP01, BLOG01, PARTS01, DEALER01, WIKI01, FILES01, DB01. INV01 looks for the first time which ports of our servers are open. It tries all of them, so that we get a list of the services.",
+   "problems": [
+    "it was planned for 13:00 to 15:00",
+    "it doesn't mention 203.0.113.45"
+   ]
+  },
+  {
+   "source": "SHOP01",
+   "how": "not there",
+   "text": "SHOP01, 10.10.20.11: The online shop. WordPress 7.2.0 without plugins and nothing else, on Apache 2.4.72 with PHP 8.4.29, on Debian 13. Its database is on DB01.",
+   "problems": [],
+   "there": [],
+   "covered": {
+    "CVE-2024-4577, PHP-CGI OS Command Injection Vulnerability": {
+     "quote": "",
+     "because": "only PHP on Windows has it, and this is Linux",
+     "covered": true
+    }
+   }
+  }
+ ],
+ "decided_after": 0.0,
+ "seconds": 0.0,
+ "model": "gemma4:e4b",
+ "events": [
+  {
+   "time": "2027-01-22 23:50:00",
+   "address": "203.0.113.45",
+   "account": "",
+   "text": "tried the weakness PHP CGI - Argument Injection (CVE-2024-4577) at port 80 of SHOP01 (10.10.20.11); the server answered 200: a normal answer, which doesn't say whether it worked (4 times)",
+   "number": 1,
+   "member": "",
+   "group": "",
+   "message": "POST /index.php?%ADd+cgi.force_redirect%3d0+%ADd+cgi.redirect_status_env+%ADd+allow_url_include%3d1+%ADd+auto_prepend_file%3dphp://input at 10.10.20.11"
+  }
+ ]
+}

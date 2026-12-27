@@ -27,12 +27,16 @@
   }
  ],
  "report": {
-  "what_happened": "The alert was triggered by the account svc_scanner requesting Kerberos service tickets for svc_backup, svc_payroll, svc_sql, and svc_web. The rule notes that svc_payroll is a decoy, indicating potential credential harvesting activity.",
-  "why_it_matters": "The behavior of svc_scanner requesting multiple service tickets is suspicious and aligns with Kerberoasting techniques.",
-  "do_first": "The immediate priority is to investigate the svc_scanner account and the activity on the address 10.10.10.42. Monitor or restrict the activity of svc_scanner. Review Rohan Mehta's activity on 10.10.10.42, as he was active immediately before and after the alert time."
+  "what_happened": "The alert was triggered by the account svc_scanner, originating from the computer 10.10.10.42, which is Rohan Mehta's PC. The activity involved svc_scanner requesting Kerberos service tickets (TGS requests) to four different service accounts: svc_backup, svc_web, svc_payroll, and svc_sql. This pattern matches Kerberoasting (T1558.003), an attack technique used to obtain tickets vulnerable to offline brute-force cracking. The rule notes that svc_payroll is a decoy.",
+  "why_it_matters": "This activity suggests an attacker is attempting to harvest service account credentials. The machine 10.10.10.42 is a user workstation, which is an unusual source for this type of scanning activity.",
+  "do_first": "The immediate first step is to investigate and potentially isolate the workstation 10.10.10.42. Secondly, the passwords for the targeted service accounts (svc_backup, svc_web, svc_sql) should be rotated immediately as they are potentially compromised. Finally, the legitimate function of the svc_scanner account needs to be verified.",
+  "techniques": [
+   "T1558.003"
+  ]
  },
  "questions": [],
- "seconds": 115.6,
+ "decided_after": 0.0,
+ "seconds": 148.2,
  "model": "gemma4:e4b",
  "events": [
   {
@@ -42,6 +46,7 @@
    "text": "rohan.mehta signed in",
    "number": 20,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -51,6 +56,7 @@
    "text": "rohan.mehta asked for a ticket to DC01$",
    "number": 21,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -60,6 +66,7 @@
    "text": "rohan.mehta asked for a ticket to svc_sql",
    "number": 22,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -69,6 +76,7 @@
    "text": "svc_scanner signed in",
    "number": 66,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -78,6 +86,7 @@
    "text": "svc_scanner asked for a ticket to svc_backup",
    "number": 67,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -87,6 +96,7 @@
    "text": "svc_scanner asked for a ticket to svc_web",
    "number": 68,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -96,6 +106,7 @@
    "text": "svc_scanner asked for a ticket to svc_payroll",
    "number": 69,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -105,6 +116,7 @@
    "text": "svc_scanner asked for a ticket to svc_sql",
    "number": 70,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -114,6 +126,7 @@
    "text": "rohan.mehta signed in",
    "number": 102,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -123,6 +136,7 @@
    "text": "rohan.mehta asked for a ticket to DC01$",
    "number": 103,
    "member": "",
+   "group": "",
    "message": ""
   }
  ]

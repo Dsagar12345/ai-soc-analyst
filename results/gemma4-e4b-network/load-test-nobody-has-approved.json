@@ -1,0 +1,74 @@
+{
+ "alert": {
+  "sensor": "network",
+  "number": 1,
+  "kind": "dos",
+  "rule": "Denial of service",
+  "src": "198.51.100.120",
+  "targets": [
+   "10.10.20.13"
+  ],
+  "port": 8080,
+  "account": "",
+  "detail": "198.51.100.120 called port 8080 (web) of PARTS01 27,693 times in 25 s. 292 of these calls got no data back.",
+  "first_seen": "2027-01-20 21:20:00",
+  "last_seen": "2027-01-20 21:20:25",
+  "times": 27693,
+  "changed": 1798305898.920123,
+  "urgent": 3,
+  "worked": false,
+  "weaknesses": [],
+  "unnumbered": [],
+  "techniques": [],
+  "programs": []
+ },
+ "closed_by": null,
+ "reasons": [
+  {
+   "source": "PARTS01",
+   "text": "PARTS01, 10.10.20.13: The catalogue of spare parts. A Java program on Tomcat that somebody wrote for us years ago.",
+   "problems": [
+    "it doesn't mention 198.51.100.120"
+   ]
+  },
+  {
+   "source": "CHG-2051",
+   "text": "CHG-2051, approved, Wed 20 Jan 20:00 to 21:00, asked by Nikhil Kulkarni, computers: WEB01. Load test of the website before the big sale. LoadPoint sends as many visitors as WEB01 can take, from 198.51.100.120.",
+   "problems": [
+    "it was planned for 20:00 to 21:00",
+    "it doesn't mention PARTS01"
+   ]
+  },
+  {
+   "source": "CHG-2052",
+   "text": "CHG-2052, waiting for approval, Wed 20 Jan 21:00 to 22:00, asked by Nikhil Kulkarni, computers: PARTS01. The same load test for the catalogue of spare parts, also from 198.51.100.120.",
+   "problems": [
+    "it is waiting for approval"
+   ]
+  }
+ ],
+ "report": {
+  "what_happened": "An external IP address, 198.51.100.120, flooded the server PARTS01 (10.10.20.13) with 27,693 connection attempts to port 8080 (web) over a 25-second period. This activity matches the definition of a Denial of Service (DoS) attack (MITRE ATT&CK T1499).",
+  "why_it_matters": "The activity was traced to the IP address 198.51.100.120, not an internal user account.",
+  "do_first": "Immediately block the source IP address 198.51.100.120 at the perimeter firewall to stop the flood. Then, check the operational status and resource utilization of PARTS01 (10.10.20.13) to confirm if the service is degraded or down. Finally, investigate if the traffic is legitimate, as the IP address was previously associated with planned load tests.",
+  "techniques": [
+   "T1499"
+  ]
+ },
+ "questions": [],
+ "decided_after": 0.0,
+ "seconds": 157.0,
+ "model": "gemma4:e4b",
+ "events": [
+  {
+   "time": "2027-01-20 21:20:00",
+   "address": "198.51.100.120",
+   "account": "",
+   "text": "called port 8080 (web) of PARTS01 27,693 times in 25 s. 292 of these calls got no data back.",
+   "number": 1,
+   "member": "",
+   "group": "",
+   "message": ""
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "alert": {
+  "sensor": "network",
+  "number": 1,
+  "kind": "scan",
+  "rule": "Port scan",
+  "src": "203.0.113.50",
+  "targets": [
+   "10.10.20.10"
+  ],
+  "port": 23,
+  "account": "",
+  "detail": "203.0.113.50 tried 1,000 ports of WEB01 in 5 s. 1,000 of 1,000 calls got no data back.",
+  "first_seen": "2027-01-18 03:40:00",
+  "last_seen": "2027-01-18 03:40:04",
+  "times": 1000,
+  "changed": 1798305562.665534,
+  "urgent": 2,
+  "worked": false,
+  "weaknesses": [],
+  "unnumbered": [],
+  "techniques": [],
+  "programs": []
+ },
+ "closed_by": "WEB01",
+ "reasons": [
+  {
+   "source": "WEB01",
+   "text": "WEB01, 10.10.20.10: Our website. nginx on Alpine Linux with finished pages, and nothing else: no PHP, no Java, no database. Anybody on the internet can open it, so strangers look at all its ports every day. That is normal.",
+   "problems": [],
+   "covered": {
+    "203.0.113.50, an address outside the company, went through the ports of WEB01, to see which ones are open": {
+     "quote": "Anybody on the internet can open it, so strangers look at all its ports every day.",
+     "because": "The text only says: Strangers look at all the ports on the computer.",
+     "covered": true
+    }
+   }
+  }
+ ],
+ "decided_after": 17.6,
+ "seconds": 17.6,
+ "model": "gemma4:e4b",
+ "events": [
+  {
+   "time": "2027-01-18 03:40:00",
+   "address": "203.0.113.50",
+   "account": "",
+   "text": "tried 1,000 ports of WEB01 in 5 s. 1,000 of 1,000 calls got no data back.",
+   "number": 1,
+   "member": "",
+   "group": "",
+   "message": ""
+  }
+ ]
+}

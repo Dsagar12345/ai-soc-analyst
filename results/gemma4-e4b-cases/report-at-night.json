@@ -69,12 +69,16 @@
   }
  ],
  "report": {
-  "what_happened": "The account svc_report on computer 10.10.10.52 requested Kerberos service tickets for svc_sql, svc_web, and svc_backup. This occurred on Thursday, January 14, 2027, at 23:40:00.",
-  "why_it_matters": "The documented function for this account is to collect sales report numbers from svc_sql, svc_web, and svc_backup, but this activity occurred outside of the scheduled Monday 11:00 reporting window.",
-  "do_first": "The immediate priority is to investigate the legitimacy of these ticket requests given the unusual time. Check the logs for any other activity by svc_report or 10.10.10.52 immediately before or after 23:40:00 to determine if this was part of a larger pattern."
+  "what_happened": "The account svc_report on computer 10.10.10.52 performed Kerberoasting activity by requesting service tickets for svc_sql, svc_web, and svc_backup at 23:40:00 on Thursday, 2027-01-14. This activity aligns with MITRE ATT&CK technique T1558.003 (Kerberoasting).",
+  "why_it_matters": "Kerberoasting is a credential access technique where an attacker attempts to obtain service tickets that can be vulnerable to brute-force attacks to extract service account credentials.",
+  "do_first": "Immediately monitor or temporarily restrict the activity of the account svc_report and the host 10.10.10.52. The next step should be to investigate the service accounts svc_sql, svc_web, and svc_backup for signs of compromise. Check logs for any activity from this account or host after the alert time.",
+  "techniques": [
+   "T1558.003"
+  ]
  },
  "questions": [],
- "seconds": 146.3,
+ "decided_after": 41.8,
+ "seconds": 154.8,
  "model": "gemma4:e4b",
  "events": [
   {
@@ -84,6 +88,7 @@
    "text": "svc_report signed in",
    "number": 23,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -93,6 +98,7 @@
    "text": "svc_report asked for a ticket to svc_sql",
    "number": 24,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -102,6 +108,7 @@
    "text": "svc_report asked for a ticket to svc_web",
    "number": 25,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -111,6 +118,7 @@
    "text": "svc_report asked for a ticket to svc_backup",
    "number": 26,
    "member": "",
+   "group": "",
    "message": ""
   }
  ]

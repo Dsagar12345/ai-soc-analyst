@@ -27,12 +27,16 @@
   }
  ],
  "report": {
-  "what_happened": "A Password Spraying attempt was detected originating from the address 10.10.10.70, which is the VPN gateway (VPN01). The attempt involved multiple failed login attempts against 16 different user accounts. During this period, the account rohan.mehta successfully signed in at 10:25:02.",
-  "why_it_matters": "The alert indicates a potential brute-force or credential stuffing attack targeting multiple users.",
-  "do_first": "The immediate priority is to monitor the connection from 10.10.10.70. If the activity persists or escalates, consider restricting the VPN connection from this source. Additionally, verify the legitimacy of the successful login by rohan.mehta at 10:25:02 and review the security status of the 16 targeted accounts."
+  "what_happened": "A password spraying attack was detected originating from address 10.10.10.70. This attack involved multiple failed login attempts against 16 different user accounts using what appears to be a single or small list of passwords. The logs also show that the account rohan.mehta successfully signed in from this address at 10:25:02, which occurred during the period of failed attempts.",
+  "why_it_matters": "The successful login by rohan.mehta during a credential spraying event is highly suspicious and requires immediate investigation to determine if the credentials were compromised.",
+  "do_first": "The incoming analyst must immediately investigate the successful login by rohan.mehta at 10:25:02 from 10.10.10.70. Contact rohan.mehta to verify the login. If the login is not legitimate, force a password reset for rohan.mehta and monitor the activity of 10.10.10.70.",
+  "techniques": [
+   "T1110.003"
+  ]
  },
  "questions": [],
- "seconds": 134.3,
+ "decided_after": 0.0,
+ "seconds": 165.6,
  "model": "gemma4:e4b",
  "events": [
   {
@@ -42,6 +46,7 @@
    "text": "asha.verma could not sign in: wrong password",
    "number": 66,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -51,6 +56,7 @@
    "text": "rohan.mehta signed in",
    "number": 67,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -60,6 +66,7 @@
    "text": "priya.nair could not sign in: wrong password",
    "number": 68,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -69,6 +76,7 @@
    "text": "karan.malhotra could not sign in: wrong password",
    "number": 69,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -78,6 +86,7 @@
    "text": "neha.joshi could not sign in: wrong password",
    "number": 70,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -87,6 +96,7 @@
    "text": "imran.sheikh could not sign in: wrong password",
    "number": 71,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -96,6 +106,7 @@
    "text": "divya.rao could not sign in: wrong password",
    "number": 72,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -105,6 +116,7 @@
    "text": "suresh.iyer could not sign in: wrong password",
    "number": 73,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -114,6 +126,7 @@
    "text": "meera.pillai could not sign in: wrong password",
    "number": 74,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -123,6 +136,7 @@
    "text": "arjun.singh could not sign in: wrong password",
    "number": 75,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -132,6 +146,7 @@
    "text": "farah.khan could not sign in: wrong password",
    "number": 76,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -141,6 +156,7 @@
    "text": "vikram.desai could not sign in: wrong password",
    "number": 80,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -150,6 +166,7 @@
    "text": "ananya.das could not sign in: wrong password",
    "number": 81,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -159,6 +176,7 @@
    "text": "harpreet.gill could not sign in: wrong password",
    "number": 82,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -168,6 +186,7 @@
    "text": "lakshmi.menon could not sign in: wrong password",
    "number": 83,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -177,6 +196,7 @@
    "text": "nikhil.kulkarni could not sign in: wrong password",
    "number": 84,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -186,6 +206,7 @@
    "text": "sana.qureshi could not sign in: wrong password",
    "number": 87,
    "member": "",
+   "group": "",
    "message": ""
   }
  ]

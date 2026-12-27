@@ -77,12 +77,16 @@
   }
  ],
  "report": {
-  "what_happened": "An alert for Kerberoasting was triggered at 09:15:00 on Thursday 2027-01-14. The account svc_dirsync, associated with computer 10.10.10.60 (SYNC01), requested service tickets for svc_backup, svc_web, svc_payroll, and svc_sql.",
-  "why_it_matters": "The company documentation states that SYNC01 copies accounts and passwords from the domain to Microsoft 365 every few minutes. The requested tickets are for service accounts, which is unusual for a standard sync operation.",
-  "do_first": "The immediate priority is to verify if the ticket requests for svc_backup, svc_web, and svc_sql are part of a legitimate, undocumented requirement of the directory synchronization process. If these requests are not expected behavior for svc_dirsync, treat this as a potential attack and begin containment procedures."
+  "what_happened": "An alert for Kerberoasting was triggered. The account svc_dirsync on computer 10.10.10.60 requested Kerberos tickets for svc_backup, svc_web, svc_payroll, and svc_sql. The rule notes that svc_payroll is a decoy.",
+  "why_it_matters": "This activity aligns with MITRE ATT&CK technique T1558.003 (Kerberoasting), which involves adversaries obtaining vulnerable TGS tickets.",
+  "do_first": "The person taking over should first verify with system owners if svc_dirsync is legitimately supposed to request tickets for svc_backup, svc_web, svc_payroll, and svc_sql as part of its synchronization process. They should also monitor svc_dirsync and 10.10.10.60 for any further unusual ticket requests.",
+  "techniques": [
+   "T1558.003"
+  ]
  },
  "questions": [],
- "seconds": 192.6,
+ "decided_after": 36.1,
+ "seconds": 178.4,
  "model": "gemma4:e4b",
  "events": [
   {
@@ -92,6 +96,7 @@
    "text": "svc_dirsync signed in",
    "number": 23,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -101,6 +106,7 @@
    "text": "svc_dirsync copied passwords from the domain",
    "number": 24,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -110,6 +116,7 @@
    "text": "svc_dirsync signed in",
    "number": 51,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -119,6 +126,7 @@
    "text": "svc_dirsync copied passwords from the domain",
    "number": 52,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -128,6 +136,7 @@
    "text": "svc_dirsync signed in",
    "number": 66,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -137,6 +146,7 @@
    "text": "svc_dirsync asked for a ticket to svc_backup",
    "number": 67,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -146,6 +156,7 @@
    "text": "svc_dirsync asked for a ticket to svc_web",
    "number": 68,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -155,6 +166,7 @@
    "text": "svc_dirsync asked for a ticket to svc_payroll",
    "number": 69,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -164,6 +176,7 @@
    "text": "svc_dirsync asked for a ticket to svc_sql",
    "number": 70,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -173,6 +186,7 @@
    "text": "svc_dirsync signed in",
    "number": 92,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -182,6 +196,7 @@
    "text": "svc_dirsync copied passwords from the domain",
    "number": 93,
    "member": "",
+   "group": "",
    "message": ""
   }
  ]

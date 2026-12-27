@@ -45,17 +45,21 @@
   }
  ],
  "report": {
-  "what_happened": "The account imran.sheikh, using the terminal server 10.10.10.71, requested Kerberos service tickets for four service accounts: svc_backup, svc_web, svc_payroll, and svc_sql at 10:35:00. The rule notes that svc_payroll is a decoy.",
-  "why_it_matters": "This activity matches the Kerberoasting alert criteria, as the account requested tickets for multiple service accounts.",
-  "do_first": "Immediately isolate the host 10.10.10.71 from the network to prevent further credential harvesting attempts. Then, force a password reset for the account imran.sheikh."
+  "what_happened": "The account imran.sheikh, operating from the terminal server 10.10.10.71, requested Kerberos tickets for four service accounts: svc_backup, svc_web, svc_payroll, and svc_sql at 10:35:00. The rule notes that svc_payroll is a decoy.",
+  "why_it_matters": "This activity matches MITRE ATT&CK technique T1558.003 (Kerberoasting), which is a credential access technique where an attacker requests service tickets that can be vulnerable to brute-force attacks to obtain service account credentials.",
+  "do_first": "The person taking over should immediately investigate the account imran.sheikh and the machine 10.10.10.71. They should check if imran.sheikh has any unusual access patterns or if the service accounts (svc_backup, svc_web, svc_sql) have been recently compromised or are being targeted by other means. They should also check if any other accounts or addresses have performed similar ticket requests before or after this event.",
+  "techniques": [
+   "T1558.003"
+  ]
  },
  "questions": [
   [
-   "search_logs(10:30, 10:40, imran.sheikh)",
+   "search_logs(imran.sheikh)",
    "#47 10:33:05 10.10.10.105: imran.sheikh signed in\n#48 10:33:06 10.10.10.105: imran.sheikh asked for a ticket to DC01$\n#66 10:34:59 10.10.10.71: imran.sheikh signed in\n#67 10:35:00 10.10.10.71: imran.sheikh asked for a ticket to svc_backup\n#68 10:35:00 10.10.10.71: imran.sheikh asked for a ticket to svc_web\n#69 10:35:00 10.10.10.71: imran.sheikh asked for a ticket to svc_payroll\n#70 10:35:00 10.10.10.71: imran.sheikh asked for a ticket to svc_sql"
   ]
  ],
- "seconds": 80.9,
+ "decided_after": 0.0,
+ "seconds": 102.7,
  "model": "gemma4:e4b",
  "events": [
   {
@@ -65,6 +69,7 @@
    "text": "imran.sheikh signed in",
    "number": 66,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -74,6 +79,7 @@
    "text": "imran.sheikh asked for a ticket to svc_backup",
    "number": 67,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -83,6 +89,7 @@
    "text": "imran.sheikh asked for a ticket to svc_web",
    "number": 68,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -92,6 +99,7 @@
    "text": "imran.sheikh asked for a ticket to svc_payroll",
    "number": 69,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -101,6 +109,7 @@
    "text": "imran.sheikh asked for a ticket to svc_sql",
    "number": 70,
    "member": "",
+   "group": "",
    "message": ""
   }
  ]

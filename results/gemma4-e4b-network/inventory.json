@@ -1,0 +1,69 @@
+{
+ "alert": {
+  "sensor": "network",
+  "number": 1,
+  "kind": "scan",
+  "rule": "Port scan",
+  "src": "10.10.10.58",
+  "targets": [
+   "10.10.20.10",
+   "10.10.20.11",
+   "10.10.20.12",
+   "10.10.20.13",
+   "10.10.20.14",
+   "10.10.20.15",
+   "10.10.20.16",
+   "10.10.20.17"
+  ],
+  "port": 143,
+  "account": "",
+  "detail": "INV01 tried 1,000 ports on 8 computers in 40 s. 8,000 of 8,000 calls got no data back.",
+  "first_seen": "2027-01-22 13:20:00",
+  "last_seen": "2027-01-22 13:20:39",
+  "times": 8000,
+  "changed": 1798305500.061452,
+  "urgent": 2,
+  "worked": false,
+  "weaknesses": [],
+  "unnumbered": [],
+  "techniques": [],
+  "programs": []
+ },
+ "closed_by": "CHG-2054",
+ "reasons": [
+  {
+   "source": "INV01",
+   "text": "INV01, 10.10.10.58: Keeps the list of our computers and programs.",
+   "problems": [
+    "it doesn't mention WEB01"
+   ]
+  },
+  {
+   "source": "CHG-2054",
+   "text": "CHG-2054, approved, Fri 22 Jan 13:00 to 15:00, asked by Nikhil Kulkarni, computers: INV01, WEB01, SHOP01, BLOG01, PARTS01, DEALER01, WIKI01, FILES01, DB01. INV01 looks for the first time which ports of our servers are open. It tries all of them, so that we get a list of the services.",
+   "problems": [],
+   "covered": {
+    "INV01 went through the ports of the servers that the text names, to see which ones are open": {
+     "quote": "INV01 looks for the first time which ports of our servers are open.",
+     "because": "The text only says: INV01 checks which ports on the servers are open.",
+     "covered": true
+    }
+   }
+  }
+ ],
+ "decided_after": 18.0,
+ "seconds": 18.0,
+ "model": "gemma4:e4b",
+ "events": [
+  {
+   "time": "2027-01-22 13:20:00",
+   "address": "10.10.10.58",
+   "account": "",
+   "text": "tried 1,000 ports on 8 computers in 40 s. 8,000 of 8,000 calls got no data back.",
+   "number": 1,
+   "member": "",
+   "group": "",
+   "message": ""
+  }
+ ]
+}

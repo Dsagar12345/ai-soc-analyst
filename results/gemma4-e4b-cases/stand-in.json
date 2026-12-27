@@ -30,7 +30,8 @@
    }
   }
  ],
- "seconds": 24.3,
+ "decided_after": 19.6,
+ "seconds": 19.6,
  "model": "gemma4:e4b",
  "events": [
   {
@@ -40,6 +41,7 @@
    "text": "labadmin signed in with administrator rights",
    "number": 66,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -49,6 +51,7 @@
    "text": "labadmin added nikhil.kulkarni to the group Domain Admins",
    "number": 67,
    "member": "nikhil.kulkarni",
+   "group": "Domain Admins",
    "message": ""
   },
   {
@@ -58,6 +61,7 @@
    "text": "harpreet.gill signed in",
    "number": 82,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -67,6 +71,7 @@
    "text": "harpreet.gill asked for a ticket to DC01$",
    "number": 83,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -76,6 +81,7 @@
    "text": "harpreet.gill asked for a ticket to svc_web",
    "number": 84,
    "member": "",
+   "group": "",
    "message": ""
   }
  ]

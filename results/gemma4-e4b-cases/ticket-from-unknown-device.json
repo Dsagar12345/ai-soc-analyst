@@ -21,9 +21,12 @@
   }
  ],
  "report": {
-  "what_happened": "The account old.scanner received a sign-in ticket without a password check (AS-REP Roasting) from the address 10.10.10.30 at 16:05:00 on Monday, 2027-01-11. This technique can be used to guess the password offline.",
-  "why_it_matters": "This is a credential harvesting attempt.",
-  "do_first": "Immediately disable or force a password reset for the account old.scanner. Then, investigate the source IP addresses involved (10.10.10.30 and 10.10.10.55) to determine if they are authorized devices. Finally, review rohan.mehta's recent activity, as they signed in from 10.10.10.30 just before the alert."
+  "what_happened": "The account old.scanner received a sign-in ticket without a password check, which is identified as AS-REP Roasting (T1558.004). This occurred at 16:05:00 from the address 10.10.10.30.",
+  "why_it_matters": "This technique allows adversaries to potentially reveal credentials of accounts that have disabled Kerberos preauthentication, enabling offline password cracking.",
+  "do_first": "Immediately disable or force a password reset for the account old.scanner. Then, investigate the source IP addresses 10.10.10.30 and 10.10.10.55 to determine if they are internal or external. Finally, review logs for old.scanner and rohan.mehta for any subsequent successful logins or resource access attempts.",
+  "techniques": [
+   "T1558.004"
+  ]
  },
  "questions": [
   [
@@ -35,7 +38,8 @@
    "#67 16:05:00 10.10.10.30: old.scanner got a sign-in ticket without a password check\n#71 16:05:29 10.10.10.55: old.scanner got a sign-in ticket without a password check\n#72 16:05:30 10.10.10.55: old.scanner asked for a ticket to DC01$"
   ]
  ],
- "seconds": 133.9,
+ "decided_after": 0.0,
+ "seconds": 124.0,
  "model": "gemma4:e4b",
  "events": [
   {
@@ -45,6 +49,7 @@
    "text": "rohan.mehta signed in",
    "number": 66,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -54,6 +59,7 @@
    "text": "old.scanner got a sign-in ticket without a password check",
    "number": 67,
    "member": "",
+   "group": "",
    "message": ""
   }
  ]

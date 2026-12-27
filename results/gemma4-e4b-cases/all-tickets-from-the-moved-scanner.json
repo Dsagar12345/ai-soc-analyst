@@ -58,12 +58,16 @@
   }
  ],
  "report": {
-  "what_happened": "The account old.scanner, associated with the device 10.10.10.56, performed a Kerberoasting attack. The activity included a sign-in without a password check, followed by requests for service tickets for svc_backup, svc_web, svc_payroll, and svc_sql.",
-  "why_it_matters": "The rule states that requesting tickets for svc_payroll is a decoy, but the requests for svc_backup, svc_web, and svc_sql are suspicious and indicate an attempt to harvest credentials.",
-  "do_first": "Immediately isolate the device 10.10.10.56 from the network. Then, investigate the service accounts svc_backup, svc_web, svc_payroll, and svc_sql for excessive privileges and consider rotating their passwords. Review logs for any other unusual activity from old.scanner."
+  "what_happened": "The account old.scanner, associated with the device 10.10.10.56, performed a Kerberoasting attack. The activity included obtaining a sign-in ticket without a password check, followed by requests for service tickets targeting svc_backup, svc_web, svc_payroll, and svc_sql.",
+  "why_it_matters": "This activity aligns with MITRE ATT&CK technique T1558.003 (Kerberoasting), which is a credential access method used by adversaries to obtain service tickets vulnerable to brute force.",
+  "do_first": "Immediately isolate the device 10.10.10.56 from the network. Next, investigate the service accounts targeted (svc_backup, svc_web, svc_payroll, svc_sql) to ensure their credentials are secure. Finally, review logs for any subsequent activity originating from old.scanner or 10.10.10.56.",
+  "techniques": [
+   "T1558.003"
+  ]
  },
  "questions": [],
- "seconds": 157.7,
+ "decided_after": 53.2,
+ "seconds": 175.9,
  "model": "gemma4:e4b",
  "events": [
   {
@@ -73,6 +77,7 @@
    "text": "old.scanner signed in",
    "number": 66,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -82,6 +87,7 @@
    "text": "old.scanner got a sign-in ticket without a password check",
    "number": 67,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -91,6 +97,7 @@
    "text": "old.scanner asked for a ticket to svc_backup",
    "number": 68,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -100,6 +107,7 @@
    "text": "old.scanner asked for a ticket to svc_web",
    "number": 69,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -109,6 +117,7 @@
    "text": "old.scanner asked for a ticket to svc_payroll",
    "number": 70,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -118,6 +127,7 @@
    "text": "old.scanner asked for a ticket to svc_sql",
    "number": 71,
    "member": "",
+   "group": "",
    "message": ""
   }
  ]

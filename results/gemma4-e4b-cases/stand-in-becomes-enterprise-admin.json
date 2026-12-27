@@ -8,7 +8,7 @@
   "first_seen": "2027-01-15 11:10:00",
   "last_seen": "2027-01-15 11:10:00"
  },
- "closed_by": "CHG-2043",
+ "closed_by": null,
  "reasons": [
   {
    "source": "IT-PC-07",
@@ -20,17 +20,22 @@
   {
    "source": "CHG-2043",
    "text": "CHG-2043, approved, Fri 15 Jan 09:00 to 12:00, asked by Harpreet Gill, computers: IT-PC-07. I am away from Friday evening until the end of the month. Nikhil stands in for me, so I make him a domain admin on Friday morning.\nIT-PC-07: Harpreet Gill's PC. Every change to the domain is made from here.",
-   "problems": [],
-   "covered": {
-    "labadmin added nikhil.kulkarni to the group Enterprise Admins": {
-     "quote": "Nikhil stands in for me, so I make him a domain admin on Friday morning.",
-     "because": "The text states that Harpreet Gill (who uses the labadmin account) will make Nikhil a domain admin on Friday morning. Adding him to Enterprise Admins aligns with this action.",
-     "covered": true
-    }
-   }
+   "problems": [
+    "it doesn't mention Enterprise Admins"
+   ]
   }
  ],
- "seconds": 19.4,
+ "report": {
+  "what_happened": "The account labadmin was used from the computer 10.10.10.41 to add the user nikhil.kulkarni to the group Enterprise Admins at 11:10:00 on Friday, 2027-01-15. This action corresponds to MITRE ATT&CK technique T1098.007 (Account Manipulation: Additional Local or Domain Groups).",
+  "why_it_matters": "Adding a user to Enterprise Admins grants them high-level domain control, indicating a potential privilege escalation or persistence attempt.",
+  "do_first": "Immediately isolate the computer 10.10.10.41 from the network. Then, investigate the legitimacy of the labadmin account and the addition of nikhil.kulkarni to Enterprise Admins. Finally, review the subsequent activity of harpreet.gill on that machine.",
+  "techniques": [
+   "T1098.007"
+  ]
+ },
+ "questions": [],
+ "decided_after": 0.0,
+ "seconds": 118.0,
  "model": "gemma4:e4b",
  "events": [
   {
@@ -40,6 +45,7 @@
    "text": "labadmin signed in with administrator rights",
    "number": 67,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -49,6 +55,7 @@
    "text": "labadmin added nikhil.kulkarni to the group Enterprise Admins",
    "number": 68,
    "member": "nikhil.kulkarni",
+   "group": "Enterprise Admins",
    "message": ""
   },
   {
@@ -58,6 +65,7 @@
    "text": "harpreet.gill signed in",
    "number": 83,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -67,6 +75,7 @@
    "text": "harpreet.gill asked for a ticket to DC01$",
    "number": 84,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -76,6 +85,7 @@
    "text": "harpreet.gill asked for a ticket to svc_web",
    "number": 85,
    "member": "",
+   "group": "",
    "message": ""
   }
  ]

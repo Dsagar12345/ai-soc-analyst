@@ -29,21 +29,25 @@
   }
  ],
  "report": {
-  "what_happened": "The account svc_backup performed a DCSync operation, copying passwords from the domain, originating from the address 10.10.10.30 at 02:15:00 on Tuesday, 2027-01-12. This triggered an alert because svc_backup is not a domain controller.",
-  "why_it_matters": "This activity is highly suspicious as it indicates potential credential theft or domain compromise.",
-  "do_first": "Immediately isolate the machine at 10.10.10.30 from the network. Temporarily disable the svc_backup account. Investigate the preceding activity from 10.10.10.51 (svc_monitor) to determine if it is related to this event."
+  "what_happened": "The account svc_backup on the address 10.10.10.30 performed an action flagged as DCSync, which is credential dumping from the domain, at 02:15:00. The rule indicates this account should not be on a non-domain controller.",
+  "why_it_matters": "This activity corresponds to MITRE ATT&CK technique T1003.006 (OS Credential Dumping: DCSync), indicating a potential compromise or attack.",
+  "do_first": "Immediately isolate the machine 10.10.10.30 from the network and temporarily disable the account svc_backup.",
+  "techniques": [
+   "T1003.006"
+  ]
  },
  "questions": [
   [
-   "search_logs(svc_backup)",
-   "#4 02:08:00 10.10.10.51: svc_monitor asked for a ticket to svc_backup\n#14 02:11:00 10.10.10.51: svc_monitor asked for a ticket to svc_backup\n#22 02:14:00 10.10.10.51: svc_monitor asked for a ticket to svc_backup\n#23 02:14:59 10.10.10.30: svc_backup signed in with administrator rights\n#24 02:15:00 10.10.10.30: svc_backup copied passwords from the domain\n#30 02:17:00 10.10.10.51: svc_monitor asked for a ticket to svc_backup"
+   "search_logs(02:14, 02:16, 10.10.10.30)",
+   "You have seen this answer already."
   ],
   [
-   "search_logs(10.10.10.30)",
-   "You have seen this answer already."
+   "search_logs(02:14, 02:16, svc_backup)",
+   "#22 02:14:00 10.10.10.51: svc_monitor asked for a ticket to svc_backup\n#23 02:14:59 10.10.10.30: svc_backup signed in with administrator rights\n#24 02:15:00 10.10.10.30: svc_backup copied passwords from the domain"
   ]
  ],
- "seconds": 123.3,
+ "decided_after": 0.0,
+ "seconds": 121.6,
  "model": "gemma4:e4b",
  "events": [
   {
@@ -53,6 +57,7 @@
    "text": "svc_backup signed in with administrator rights",
    "number": 23,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -62,6 +67,7 @@
    "text": "svc_backup copied passwords from the domain",
    "number": 24,
    "member": "",
+   "group": "",
    "message": ""
   }
  ]

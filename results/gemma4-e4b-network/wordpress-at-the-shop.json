@@ -1,0 +1,74 @@
+{
+ "alert": {
+  "sensor": "network",
+  "number": 1,
+  "kind": "exploit",
+  "rule": "Attack on a known weakness",
+  "src": "203.0.113.44",
+  "targets": [
+   "10.10.20.11"
+  ],
+  "port": 80,
+  "account": "",
+  "detail": "203.0.113.44 attacked port 80 (web) of SHOP01: CVE-2026-63030. It is not clear whether it worked.",
+  "first_seen": "2027-01-21 18:05:00",
+  "last_seen": "2027-01-21 18:05:00",
+  "times": 1,
+  "changed": 1798303873.799299,
+  "urgent": 2,
+  "worked": false,
+  "weaknesses": [
+   "CVE-2026-63030"
+  ],
+  "unnumbered": [],
+  "techniques": [
+   "T1190"
+  ],
+  "programs": [
+   "Apache/2.4.72",
+   "Debian",
+   "PHP/8.4.29"
+  ]
+ },
+ "closed_by": "SHOP01",
+ "reasons": [
+  {
+   "source": "CHG-2053",
+   "text": "CHG-2053, approved, Thu 21 Jan 09:00 to 13:00, asked by Harpreet Gill, computers: VULN02, FILES01. VULN02 tries the most common passwords at FILES01, once, to see whether somebody uses one of them.",
+   "problems": [
+    "it was planned for 09:00 to 13:00",
+    "it doesn't mention 203.0.113.44",
+    "it doesn't mention SHOP01"
+   ]
+  },
+  {
+   "source": "SHOP01",
+   "how": "not there",
+   "text": "SHOP01, 10.10.20.11: The online shop. WordPress 7.2.0 without plugins and nothing else, on Apache 2.4.72 with PHP 8.4.29, on Debian 13. Its database is on DB01.",
+   "problems": [],
+   "there": [],
+   "covered": {
+    "CVE-2026-63030, WordPress Core Interpretation Conflict Vulnerability": {
+     "quote": "",
+     "because": "it runs WordPress 7.2.0, and only the versions 6.9.0 to before 6.9.5 and 7.0.0 to before 7.0.2 have the weakness",
+     "covered": true
+    }
+   }
+  }
+ ],
+ "decided_after": 0.0,
+ "seconds": 0.0,
+ "model": "gemma4:e4b",
+ "events": [
+  {
+   "time": "2027-01-21 18:05:00",
+   "address": "203.0.113.44",
+   "account": "",
+   "text": "tried the weakness WordPress Core 6.9-7.0.1 - Pre-Auth Batch-Route Confusion (CVE-2026-63030) at port 80 of SHOP01 (10.10.20.11); the server answered 207: a normal answer, which doesn't say whether it worked",
+   "number": 1,
+   "member": "",
+   "group": "",
+   "message": "POST /?rest_route=/batch/v1 at 10.10.20.11 in the body: {\"requests\":[{\"method\":\"POST\",\"path\":\"///\"},{\"method\":\"POST\",\"path\":\"/wp/v2/posts\"},{\"method\":\"POST\",\"path\":\"/wp/v2/block-"
+  }
+ ]
+}

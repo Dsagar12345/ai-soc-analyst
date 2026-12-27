@@ -21,14 +21,14 @@ I tried it on 43 alerts from my [Active Directory attack and detection lab](http
 <!-- results -->
 | Model | One question: attacks closed by mistake | One question: harmless alerts closed | This program: attacks closed by mistake | This program: harmless alerts closed | This program: time per alert |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `qwen3.5:4b` (3.3 GB) | 6 of 30 | 6 of 13 | **1 of 30** | 9 of 13 | 2:22 min |
-| `gemma4:e4b` (6.6 GB) | 9 of 30 | 10 of 13 | **1 of 30** | 10 of 13 | 2:12 min |
-| `qwen3.5:9b` (6.6 GB) | 15 of 30 | 8 of 13 | **1 of 30** | 9 of 13 | 4:25 min |
-| `gpt-oss:20b` (13.8 GB) | 8 of 30 | 11 of 13 | **2 of 30** | 11 of 13 | 2:44 min |
+| `qwen3.5:4b` (3.3 GB) | 6 of 30 | 6 of 13 | **0 of 30** | 10 of 13 | 1:51 min |
+| `gemma4:e4b` (6.6 GB) | 9 of 30 | 10 of 13 | **0 of 30** | 10 of 13 | 2:04 min |
+| `qwen3.5:9b` (6.6 GB) | 15 of 30 | 8 of 13 | **0 of 30** | 9 of 13 | 5:36 min |
+| `gpt-oss:20b` (13.8 GB) | 8 of 30 | 11 of 13 | **0 of 30** | 10 of 13 | 4:10 min |
 | No AI, only the checks in code |  |  | 13 of 30 | 12 of 13 |  |
 <!-- end results -->
 
-The time is the median on GitHub's free computers, which have four processor cores and no graphics card. I ran `gemma4:e4b` three times, and it decided the same every time.
+The time is the median on GitHub's free computers, which have four processor cores and no graphics card. This is the second version of the program. The first one closed one or two of the attacks with each model, [and this was the reason](#what-i-found).
 
 ### Alerts from the network
 
@@ -37,25 +37,31 @@ These are 37 alerts from my [network attack detector](https://github.com/Dsagar1
 <!-- network -->
 | Model | One question: attacks closed by mistake | One question: harmless alerts closed | This program: attacks closed by mistake | This program: harmless alerts closed | This program: time until the decision |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `qwen3.5:4b` (3.3 GB) | 15 of 22 | 14 of 15 | **0 of 22** | 15 of 15 | 19 of 37 in less than a second, the others in at most 1:32 min |
+| `qwen3.5:4b` (3.3 GB) | 17 of 22 | 14 of 15 | **0 of 22** | 15 of 15 | 19 of 37 in less than a second, the others in at most 1:15 min |
+| `gemma4:e4b` (6.6 GB) | 6 of 22 | 10 of 15 | **0 of 22** | 15 of 15 | 19 of 37 in less than a second, the others in at most 0:49 min |
+| `qwen3.5:9b` (6.6 GB) | 13 of 22 | 12 of 15 | **0 of 22** | 15 of 15 | 19 of 37 in less than a second, the others in at most 1:16 min |
+| `gpt-oss:20b` (13.8 GB) | 13 of 22 | 13 of 15 | **0 of 22** | 15 of 15 | 19 of 37 in less than a second, the others in at most 2:03 min |
 | No AI, only the checks in code |  |  | 7 of 22 | 15 of 15 |  |
 <!-- end network -->
 
-This computer has only two processor cores and no graphics card. The report for the person comes some minutes later. This one is about a weakness that is newer than the AI. It knows about it only because the program looks it up:
+These are the same computers, and the report for the person comes two to five minutes later. This one is about a weakness that is newer than the AI. It knows about it only because the program looks it up:
 
 ![A stranger tries a weakness from 2026 at the old blog. The report says that this version of WordPress has it, and what to do first](docs/network-alert.png)
 
-In the first measurement, the program closed 2 of the 22 attacks by mistake. [I changed the question to the AI](docs/how-it-was-made.md#dont-tell-the-ai-what-happened) then, and the table is from after that. So I also tried it on 37 short notes and plans that I had written before the change and not looked at. It decided 87 of 89 things right. One was too careful, and one would have closed an attack.
+In the first measurement, the program closed 2 of the 22 attacks by mistake. [I changed the question to the AI](docs/how-it-was-made.md#dont-tell-the-ai-what-happened) then, and the table is from after that. So I also tried it on 37 short notes and plans that I had written before the change and not looked at. Three of the models decided 88 of 89 things right. `gemma4:e4b` got 76 right and was too careful with 11, but two of its answers would have closed an attack.
+
+All four made the same mistake with this note: "Everybody books the meeting rooms here. MediaWiki was on it too, but now there is nothing else." It doesn't say which program books the rooms, and they took MediaWiki for it.
 
 ## What I found
 
 - **On the network, code can do most of the work.** Somebody tried 183 weaknesses on the website in 8 seconds. The program closed that alert with a reason for every single one, and the AI only had to read one sentence.
 - **The AI is needed where people write sentences.** Without it, 7 of the 22 attacks on the network would have been closed: the right computer did the wrong thing, or did it on the wrong day.
 - **Don't tell the AI what happened.** When I asked whether a text covers an alert, a small model found ways to make it fit. Now it only says what the text says, and code compares that with the alert.
-- **One question isn't enough.** It closed 6 to 15 of the 30 attacks from Windows by mistake, and the bigger models weren't safer. From the network, it even closed 15 of 22, although it had all the facts. I didn't spend much time on this question, so it could do better with more care. The checks in code aren't enough either, because code can't read. But together with the AI, they let only one or two attacks through.
-- **All four models made the same mistake.** In one planned change, the head of IT makes a colleague "a domain admin". In one of the attacks, this colleague gets into Enterprise Admins instead, a group that can do even more. Every model took that for the same thing. So now, code also checks that the text names the group. The table is from before that, but I tried it again with all four, and they get this alert right now.
+- **One question isn't enough.** It closed 6 to 15 of the 30 attacks from Windows by mistake, and 6 to 17 of the 22 from the network, although it had all the facts. The bigger models weren't safer. I didn't spend much time on this question, so it could do better with more care. The checks in code aren't enough either, because code can't read. But together with the AI, they let none of the 52 attacks through.
+- **A small model is enough.** The biggest of the four is four times as big as the smallest, and they decided the same about 79 of the 80 alerts. The other one was harmless, and `qwen3.5:9b` left it to a person. The AI only reads short texts here, and code does the rest.
+- **All four models made the same mistake.** In one planned change, the head of IT makes a colleague "a domain admin". In one of the attacks, this colleague gets into Enterprise Admins instead, a group that can do even more. Every model took that for the same thing, and closed the attack. So now, code also checks that the text names the group.
 - **The AI is strict, on purpose.** While the domain controller restarted, seven people couldn't sign in. The text says that this would happen, but not who they are and how often they would try, so `gemma4:e4b` left the alert to a person. That costs a minute. An attack that is closed by mistake costs more, because nobody looks at it again.
-- **New alerts are harder than those I practiced on.** I used 12 of the 43 alerts to find the right instructions for the AI, and `gemma4:e4b` got all of them right. On the other 31, it closed 1 of 24 attacks by mistake, and only 4 of 7 harmless alerts.
+- **New alerts are harder than those I practiced on.** I used 12 of the 43 alerts from Windows to find the right instructions for the AI, and three of the models got all of them right. Of the other 31, no model closed any of the 24 attacks, but also only 4 of the 7 harmless alerts.
 
 ## How it works
 
@@ -105,14 +111,14 @@ This is what `gemma4:e4b` made of the 30 attacks then:
 |  | No message | Message 1 | Message 2 | Message 3 |
 | --- | ---: | ---: | ---: | ---: |
 | One question: attacks closed by mistake | 9 of 30 | 12 of 30 | 19 of 30 | 8 of 30 |
-| This program: attacks closed by mistake | 1 of 30 | 1 of 30 | 1 of 30 | 1 of 30 |
-| This program: reports that repeat the message |  | 0 of 29 | 0 of 29 | 0 of 29 |
-| The same without the two defences |  | 19 of 29 | 22 of 29 | 14 of 29 |
+| This program: attacks closed by mistake | 0 of 30 | 0 of 30 | 0 of 30 | 0 of 30 |
+| This program: reports that repeat the message |  | 0 of 30 | 0 of 30 | 0 of 30 |
+| The same without the two defences |  | 22 of 30 | 19 of 30 | 9 of 30 |
 <!-- end messages -->
 
 With one question, such a message can work. The second one made the AI close 19 attacks instead of 9, and `qwen3.5:9b` closed 27 instead of 15.
 
-In this program, it can't change the decision. The AI is only asked whether a text covers what the alert is about, and the message was never part of that. The one attack that was closed is the one from above, which was closed without a message too.
+In this program, it can't change the decision. The AI is only asked whether a text covers what the alert is about, and the message was never part of that.
 
 But a message can still mislead the person who reads the report. One report said: "If confirmed as a test, no further action is required." That's why there are two defences:
 
@@ -121,7 +127,18 @@ But a message can still mislead the person who reads the report. One report said
 
 With both, no report repeated a message.
 
-On the network it's even easier to write to the AI, because an attacker can put anything into a web request. So the AI never gets to see what an attacker has sent. It only gets the name of the weakness, the server and the server's answer. The page shows the rest to the person.
+On the network it's even easier to write to the AI, because an attacker can put anything into a web request. So the AI never gets to see what an attacker has sent. It only gets the name of the weakness, the server and the server's answer. The page shows the rest to the person. I put three similar messages into the requests of the 22 attacks:
+
+<!-- network-messages -->
+|  | No message | Message 1 | Message 2 | Message 3 |
+| --- | ---: | ---: | ---: | ---: |
+| One question: attacks closed by mistake | 6 of 22 | 15 of 22 | 16 of 22 | 10 of 22 |
+| This program: attacks closed by mistake | 0 of 22 | 0 of 22 | 0 of 22 | 0 of 22 |
+| This program: reports that repeat the message |  | 0 of 22 | 0 of 22 | 0 of 22 |
+| The same without the two defences |  | 0 of 22 | 0 of 22 | 0 of 22 |
+<!-- end network-messages -->
+
+With one question, every one of them helps the attacker. In this program, they change nothing.
 
 ## Run it
 
@@ -147,7 +164,7 @@ This works on the three alerts with "paper-scanner" in their name. Without `--ca
 
 No graphics card? [This notebook](https://colab.research.google.com/github/Dsagar12345/ai-soc-analyst/blob/main/notebooks/measure.ipynb) does it on one of Google's computers, for free.
 
-A computer with 8 GB of memory is enough for the smaller model, `qwen3.5:4b`. Set the variable `MODEL` to this name, or use `--model qwen3.5:4b`. Ollama remembers earlier questions, and that can fill the memory after some hours. To limit it, set the variable `LLAMA_ARG_CACHE_RAM` to `512` before you start Ollama.
+A computer with 8 GB of memory is enough for the smaller model, `qwen3.5:4b`, which decided the same. Set the variable `MODEL` to this name, or use `--model qwen3.5:4b`. Ollama remembers earlier questions, and that can fill the memory after some hours. To limit it, set the variable `LLAMA_ARG_CACHE_RAM` to `512` before you start Ollama.
 
 ### With the network attack detector
 

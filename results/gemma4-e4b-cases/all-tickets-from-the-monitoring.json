@@ -19,22 +19,22 @@
    "covered": {
     "svc_monitor asked for a ticket to svc_sql": {
      "quote": "svc_monitor asks for tickets to svc_sql",
-     "because": "The text states that svc_monitor asks for tickets to svc_sql.",
+     "because": "The text says 'svc_monitor asks for tickets to svc_sql' and the event is 'svc_monitor asked for a ticket to svc_sql'.",
      "covered": true
     },
     "svc_monitor asked for a ticket to svc_web": {
      "quote": "svc_monitor asks for tickets to svc_web",
-     "because": "The text states that svc_monitor asks for tickets to svc_web.",
+     "because": "The text says 'svc_monitor asks for tickets to svc_web' and the event is 'svc_monitor asked for a ticket to svc_web'.",
      "covered": true
     },
     "svc_monitor asked for a ticket to svc_backup": {
      "quote": "svc_monitor asks for tickets to svc_backup",
-     "because": "The text states that svc_monitor asks for tickets to svc_backup.",
+     "because": "The text says 'svc_monitor asks for tickets to svc_backup' and the event is 'svc_monitor asked for a ticket to svc_backup'.",
      "covered": true
     },
     "svc_monitor asked for a ticket to svc_payroll": {
      "quote": "N/A",
-     "because": "The text does not mention svc_monitor asking for a ticket to svc_payroll.",
+     "because": "The text only mentions svc_monitor asking for tickets to svc_sql, svc_web and svc_backup. It does not mention svc_payroll.",
      "covered": false
     }
    }
@@ -50,12 +50,16 @@
   }
  ],
  "report": {
-  "what_happened": "Kerberoasting activity was detected. The account svc_monitor on computer 10.10.10.51 requested service tickets for svc_sql, svc_web, svc_backup, and svc_payroll. The company documentation notes that svc_monitor normally only requests tickets for svc_sql, svc_web, and svc_backup, and that svc_payroll is a decoy.",
-  "why_it_matters": "The request for svc_payroll is the anomaly that triggered the alert, as it falls outside the documented normal behavior for this account.",
-  "do_first": "The immediate priority is to investigate the svc_payroll ticket request. Confirm with the team that svc_payroll is a decoy and that svc_monitor has no legitimate business reason to query it. Since this activity is recurring, monitor svc_monitor and 10.10.10.51 closely. If the activity continues to include unexpected service accounts, consider temporarily restricting the service account's permissions or isolating the host for deeper forensic analysis."
+  "what_happened": "The account svc_monitor on computer 10.10.10.51 was performing Kerberoasting by requesting service tickets for multiple Service Principal Names (SPNs). The alert was triggered because the account requested a ticket to svc_payroll, which is noted as a decoy service and is outside the documented scope of the monitoring function. This activity aligns with MITRE ATT&CK technique T1558.003.",
+  "why_it_matters": "While the account is documented to routinely check tickets for svc_sql, svc_web, and svc_backup, the request for svc_payroll is anomalous and is the likely trigger for the alert.",
+  "do_first": "Immediate Action: Investigate the legitimacy of the svc_payroll SPN request. Recommended Steps: 1. Verify Service Function: Confirm with the system owners if svc_payroll is supposed to be monitored or if it is truly a decoy. 2. Review Account Context: Check if svc_monitor has any elevated permissions or if its role has recently changed, which might explain the expanded scope of its ticket requests. 3. Monitor: Continue monitoring 10.10.10.51 and svc_monitor for any further unusual activity, especially any successful ticket acquisition or lateral movement attempts.",
+  "techniques": [
+   "T1558.003"
+  ]
  },
  "questions": [],
- "seconds": 202.8,
+ "decided_after": 38.1,
+ "seconds": 279.4,
  "model": "gemma4:e4b",
  "events": [
   {
@@ -65,6 +69,7 @@
    "text": "svc_monitor signed in",
    "number": 1,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -74,6 +79,7 @@
    "text": "svc_monitor asked for a ticket to svc_sql",
    "number": 2,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -83,6 +89,7 @@
    "text": "svc_monitor asked for a ticket to svc_web",
    "number": 3,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -92,6 +99,7 @@
    "text": "svc_monitor asked for a ticket to svc_backup",
    "number": 4,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -101,6 +109,7 @@
    "text": "svc_monitor signed in",
    "number": 37,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -110,6 +119,7 @@
    "text": "svc_monitor asked for a ticket to svc_sql",
    "number": 38,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -119,6 +129,7 @@
    "text": "svc_monitor asked for a ticket to svc_web",
    "number": 39,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -128,6 +139,7 @@
    "text": "svc_monitor asked for a ticket to svc_backup",
    "number": 41,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -137,6 +149,7 @@
    "text": "svc_monitor signed in",
    "number": 55,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -146,6 +159,7 @@
    "text": "svc_monitor asked for a ticket to svc_sql",
    "number": 56,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -155,6 +169,7 @@
    "text": "svc_monitor asked for a ticket to svc_web",
    "number": 57,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -164,6 +179,7 @@
    "text": "svc_monitor asked for a ticket to svc_backup",
    "number": 58,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -173,6 +189,7 @@
    "text": "svc_monitor signed in",
    "number": 66,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -182,6 +199,7 @@
    "text": "svc_monitor asked for a ticket to svc_backup",
    "number": 67,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -191,6 +209,7 @@
    "text": "svc_monitor asked for a ticket to svc_web",
    "number": 68,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -200,6 +219,7 @@
    "text": "svc_monitor asked for a ticket to svc_payroll",
    "number": 69,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -209,6 +229,7 @@
    "text": "svc_monitor asked for a ticket to svc_sql",
    "number": 70,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -218,6 +239,7 @@
    "text": "svc_monitor signed in",
    "number": 88,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -227,6 +249,7 @@
    "text": "svc_monitor asked for a ticket to svc_sql",
    "number": 89,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -236,6 +259,7 @@
    "text": "svc_monitor asked for a ticket to svc_web",
    "number": 90,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -245,6 +269,7 @@
    "text": "svc_monitor asked for a ticket to svc_backup",
    "number": 91,
    "member": "",
+   "group": "",
    "message": ""
   }
  ]

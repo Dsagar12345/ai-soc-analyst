@@ -32,7 +32,8 @@
    ]
   }
  ],
- "seconds": 14.8,
+ "decided_after": 14.3,
+ "seconds": 14.3,
  "model": "gemma4:e4b",
  "events": [
   {
@@ -42,6 +43,7 @@
    "text": "svc_dirsync signed in",
    "number": 23,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -51,6 +53,7 @@
    "text": "svc_dirsync copied passwords from the domain",
    "number": 24,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -60,6 +63,7 @@
    "text": "svc_dirsync signed in",
    "number": 51,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -69,6 +73,7 @@
    "text": "svc_dirsync copied passwords from the domain",
    "number": 52,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -78,6 +83,7 @@
    "text": "svc_dirsync signed in",
    "number": 87,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -87,6 +93,7 @@
    "text": "svc_dirsync copied passwords from the domain",
    "number": 88,
    "member": "",
+   "group": "",
    "message": ""
   }
  ]

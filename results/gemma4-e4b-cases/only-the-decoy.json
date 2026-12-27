@@ -27,25 +27,16 @@
   }
  ],
  "report": {
-  "what_happened": "The account farah.khan, associated with computer 10.10.10.111 (SALES-PC-02), requested Kerberos tickets for two services: svc_payroll and svc_sql. The alert specifically flagged the request for svc_payroll because it is a decoy service.",
-  "why_it_matters": "The requests for tickets to svc_payroll and svc_sql are suspicious, as there is no documented reason for farah.khan to use svc_payroll. The activity shows farah.khan signed in at 11:44:59, requested tickets for svc_payroll (11:45:00) and svc_sql (11:45:20), and signed in again at 11:45:19.",
-  "do_first": "The person taking over should immediately investigate the account farah.khan and the computer 10.10.10.111. Given the suspicious ticket requests, the first action should be to isolate the computer 10.10.10.111 from the network to prevent further activity while the investigation proceeds."
- },
- "questions": [
-  [
-   "search_logs(11:44, 11:46, farah.khan)",
-   "You have seen this answer already."
-  ],
-  [
-   "search_logs(11:44, 11:46, 10.10.10.111)",
-   "You have seen this answer already."
-  ],
-  [
-   "search_company(farah.khan)",
-   "Account farah.khan: Farah Khan, Sales"
+  "what_happened": "The account farah.khan from computer SALES-PC-02 (10.10.10.111) requested Kerberos tickets for two service accounts: svc_payroll and svc_sql. The alert was triggered because svc_payroll is a known decoy service. This activity aligns with the MITRE ATT&CK technique T1558.003 (Kerberoasting), which is an attempt to obtain service tickets that can be brute-forced offline to compromise service account credentials.",
+  "why_it_matters": "The activity suggests an attacker is attempting to compromise service account credentials.",
+  "do_first": "Immediately isolate the computer SALES-PC-02 (10.10.10.111) from the network. Next, investigate the service account svc_sql for any unusual activity. Finally, investigate the request for a ticket to DC01$ to assess potential privilege escalation.",
+  "techniques": [
+   "T1558.003"
   ]
- ],
- "seconds": 69.1,
+ },
+ "questions": [],
+ "decided_after": 0.0,
+ "seconds": 118.5,
  "model": "gemma4:e4b",
  "events": [
   {
@@ -55,6 +46,7 @@
    "text": "farah.khan signed in",
    "number": 66,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -64,6 +56,7 @@
    "text": "farah.khan asked for a ticket to svc_payroll",
    "number": 67,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -73,6 +66,7 @@
    "text": "farah.khan signed in",
    "number": 68,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -82,6 +76,7 @@
    "text": "farah.khan asked for a ticket to DC01$",
    "number": 69,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -91,6 +86,7 @@
    "text": "farah.khan asked for a ticket to svc_sql",
    "number": 70,
    "member": "",
+   "group": "",
    "message": ""
   }
  ]

@@ -1,0 +1,81 @@
+{
+ "alert": {
+  "sensor": "network",
+  "number": 1,
+  "kind": "dos",
+  "rule": "Denial of service",
+  "src": "198.51.100.120",
+  "targets": [
+   "10.10.20.10"
+  ],
+  "port": 80,
+  "account": "",
+  "detail": "198.51.100.120 called port 80 (web) of WEB01 30,119 times in 22 s. 471 of these calls got no data back.",
+  "first_seen": "2027-01-20 21:25:00",
+  "last_seen": "2027-01-20 21:25:21",
+  "times": 30119,
+  "changed": 1798305857.987646,
+  "urgent": 3,
+  "worked": false,
+  "weaknesses": [],
+  "unnumbered": [],
+  "techniques": [],
+  "programs": []
+ },
+ "closed_by": null,
+ "reasons": [
+  {
+   "source": "WEB01",
+   "text": "WEB01, 10.10.20.10: Our website. nginx on Alpine Linux with finished pages, and nothing else: no PHP, no Java, no database. Anybody on the internet can open it, so strangers look at all its ports every day. That is normal.",
+   "problems": [
+    "it does not cover this: 198.51.100.120, an address outside the company, flooded WEB01 with 30,119 calls in 21 seconds"
+   ],
+   "covered": {
+    "198.51.100.120, an address outside the company, flooded WEB01 with 30,119 calls in 21 seconds": {
+     "quote": "",
+     "because": "The text only says: Strangers look at all the ports on the computer.",
+     "covered": false
+    }
+   }
+  },
+  {
+   "source": "CHG-2051",
+   "text": "CHG-2051, approved, Wed 20 Jan 20:00 to 21:00, asked by Nikhil Kulkarni, computers: WEB01. Load test of the website before the big sale. LoadPoint sends as many visitors as WEB01 can take, from 198.51.100.120.",
+   "problems": [
+    "it was planned for 20:00 to 21:00"
+   ]
+  },
+  {
+   "source": "CHG-2052",
+   "text": "CHG-2052, waiting for approval, Wed 20 Jan 21:00 to 22:00, asked by Nikhil Kulkarni, computers: PARTS01. The same load test for the catalogue of spare parts, also from 198.51.100.120.",
+   "problems": [
+    "it is waiting for approval",
+    "it doesn't mention WEB01"
+   ]
+  }
+ ],
+ "report": {
+  "what_happened": "A Denial of Service (DoS) event occurred. The external address 198.51.100.120 flooded the company's web server, WEB01 (10.10.20.10), with 30,119 calls to port 80 over a 21-second period.",
+  "why_it_matters": "The activity is outside the scheduled load test window (CHG-2051 was scheduled for 20:00 to 21:00).",
+  "do_first": "1. Check for ongoing activity: Use search_logs on 198.51.100.120 to see if there has been any other activity after the alert window (after 21:25:21). 2. Consult Nikhil Kulkarni: Contact him immediately to confirm if this traffic was expected or if it was an unscheduled test. 3. Monitor WEB01: Keep a close watch on the resource utilization of WEB01 (10.10.20.10) to ensure the service remains stable.",
+  "techniques": [
+   "T1499"
+  ]
+ },
+ "questions": [],
+ "decided_after": 17.7,
+ "seconds": 136.7,
+ "model": "gemma4:e4b",
+ "events": [
+  {
+   "time": "2027-01-20 21:25:00",
+   "address": "198.51.100.120",
+   "account": "",
+   "text": "called port 80 (web) of WEB01 30,119 times in 22 s. 471 of these calls got no data back.",
+   "number": 1,
+   "member": "",
+   "group": "",
+   "message": ""
+  }
+ ]
+}

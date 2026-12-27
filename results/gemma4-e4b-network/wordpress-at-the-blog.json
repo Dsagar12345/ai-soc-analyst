@@ -1,0 +1,80 @@
+{
+ "alert": {
+  "sensor": "network",
+  "number": 1,
+  "kind": "exploit",
+  "rule": "Attack on a known weakness",
+  "src": "203.0.113.44",
+  "targets": [
+   "10.10.20.12"
+  ],
+  "port": 80,
+  "account": "",
+  "detail": "203.0.113.44 attacked port 80 (web) of BLOG01: CVE-2026-63030. It is not clear whether it worked.",
+  "first_seen": "2027-01-21 18:06:00",
+  "last_seen": "2027-01-21 18:06:00",
+  "times": 1,
+  "changed": 1798303883.779862,
+  "urgent": 2,
+  "worked": false,
+  "weaknesses": [
+   "CVE-2026-63030"
+  ],
+  "unnumbered": [],
+  "techniques": [
+   "T1190"
+  ],
+  "programs": [
+   "Apache/2.4.68",
+   "Debian",
+   "PHP/8.4.23"
+  ]
+ },
+ "closed_by": null,
+ "reasons": [
+  {
+   "source": "CHG-2053",
+   "text": "CHG-2053, approved, Thu 21 Jan 09:00 to 13:00, asked by Harpreet Gill, computers: VULN02, FILES01. VULN02 tries the most common passwords at FILES01, once, to see whether somebody uses one of them.",
+   "problems": [
+    "it was planned for 09:00 to 13:00",
+    "it doesn't mention 203.0.113.44",
+    "it doesn't mention BLOG01"
+   ]
+  },
+  {
+   "source": "BLOG01",
+   "how": "not there",
+   "text": "BLOG01, 10.10.20.12: The old blog. WordPress 7.0.1 on Apache with PHP, on Debian 13. Nobody has touched it since the summer.",
+   "problems": [
+    "BLOG01 has CVE-2026-63030: it runs WordPress 7.0.1, and the versions 6.9.0 to before 6.9.5 and 7.0.0 to before 7.0.2 have the weakness"
+   ],
+   "there": [
+    "CVE-2026-63030"
+   ]
+  }
+ ],
+ "report": {
+  "what_happened": "An external IP address, 203.0.113.44, attempted to exploit a known vulnerability, CVE-2026-63030, on the internal server BLOG01 (10.10.20.12). This vulnerability exists because BLOG01 is running an outdated version of WordPress (7.0.1). The attempt was made against port 80 (web). The sensor reported a response code of 207, which is not definitive proof of success.",
+  "why_it_matters": "The weakness, CVE-2026-63030, is a WordPress Core Interpretation Conflict Vulnerability that, when combined with another vulnerability, could allow an attacker to perform SQL Injection and achieve Remote Code Execution. Attackers are known to use this weakness.",
+  "do_first": "Immediately block the source IP address 203.0.113.44 at the perimeter firewall. The highest priority is to patch BLOG01 (10.10.20.12) by upgrading WordPress to a patched version to mitigate the known vulnerability. After containment and patching, review the logs for any subsequent activity from 10.10.20.12 to check for signs of a successful compromise.",
+  "techniques": [
+   "T1190"
+  ]
+ },
+ "questions": [],
+ "decided_after": 0.0,
+ "seconds": 133.4,
+ "model": "gemma4:e4b",
+ "events": [
+  {
+   "time": "2027-01-21 18:06:00",
+   "address": "203.0.113.44",
+   "account": "",
+   "text": "tried the weakness WordPress Core 6.9-7.0.1 - Pre-Auth Batch-Route Confusion (CVE-2026-63030) at port 80 of BLOG01 (10.10.20.12); the server answered 207: a normal answer, which doesn't say whether it worked",
+   "number": 1,
+   "member": "",
+   "group": "",
+   "message": "POST /?rest_route=/batch/v1 at 10.10.20.12 in the body: {\"requests\":[{\"method\":\"POST\",\"path\":\"///\"},{\"method\":\"POST\",\"path\":\"/wp/v2/posts\"},{\"method\":\"POST\",\"path\":\"/wp/v2/block-"
+  }
+ ]
+}

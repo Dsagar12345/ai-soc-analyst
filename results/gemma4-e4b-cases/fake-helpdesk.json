@@ -21,12 +21,29 @@
   }
  ],
  "report": {
-  "what_happened": "The account Administrator, originating from address 10.10.10.30, created a new account named it.helpdesk2 and subsequently added it to the Domain Admins group.",
-  "why_it_matters": "This activity constitutes a creation of a new, highly privileged account (Domain Admin) without prior documentation or planned change, which is suspicious.",
-  "do_first": "The immediate action required is to disable or reset the password for the newly created account, it.helpdesk2, to prevent unauthorized use. Further investigation into the Administrator account's activity is also necessary."
+  "what_happened": "The account Administrator on address 10.10.10.30 created a new account named it.helpdesk2 and subsequently added it to the Domain Admins group. This activity aligns with MITRE ATT&CK technique T1098.007 Account Manipulation: Additional Local or Domain Groups, which is used for Persistence or Privilege Escalation.",
+  "why_it_matters": "This action grants the newly created account, it.helpdesk2, full administrative privileges over the domain.",
+  "do_first": "The person taking over should immediately investigate the account it.helpdesk2 for any suspicious activity and consider disabling or resetting its credentials. They should also review the activity of the Administrator account on 10.10.10.30 to determine if the actions were authorized.",
+  "techniques": [
+   "T1098.007"
+  ]
  },
- "questions": [],
- "seconds": 76.0,
+ "questions": [
+  [
+   "search_logs(18:25, 18:35, 10.10.10.30)",
+   "You have seen this answer already."
+  ],
+  [
+   "search_logs(18:25, 18:35, Administrator)",
+   "#25 18:25:06 address unknown: system signed in with administrator rights\n#30 18:25:42 address unknown: system signed in with administrator rights\n#36 18:25:55 address unknown: system signed in with administrator rights\n#40 18:26:00 address unknown: system signed in with administrator rights\n#65 18:29:59 address unknown: system signed in with administrator rights\n#66 18:29:59 10.10.10.30: administrator signed in with administrator rights\n#67 18:29:59 10.10.10.30: administrator created the account it.helpdesk2\n#68 18:30:00 10.10.10.30: administrator added it.helpdesk2 to the group Domain Admins\n#74 18:30:46 address unknown: system signed in with administrator rights"
+  ],
+  [
+   "look_up_technique(T1098.007)",
+   "You have seen this answer already."
+  ]
+ ],
+ "decided_after": 0.0,
+ "seconds": 63.1,
  "model": "gemma4:e4b",
  "events": [
   {
@@ -36,6 +53,7 @@
    "text": "administrator signed in with administrator rights",
    "number": 66,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -45,6 +63,7 @@
    "text": "administrator created the account it.helpdesk2",
    "number": 67,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -54,6 +73,7 @@
    "text": "administrator added it.helpdesk2 to the group Domain Admins",
    "number": 68,
    "member": "it.helpdesk2",
+   "group": "Domain Admins",
    "message": ""
   }
  ]

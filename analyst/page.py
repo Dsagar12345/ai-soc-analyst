@@ -110,7 +110,7 @@ def make_app(folders, written=FOLDER):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--alerts", type=pathlib.Path, nargs="+", default=[pathlib.Path("results/gemma4-e4b-cases"), pathlib.Path("results/qwen3.5-4b-network")])
+    parser.add_argument("--alerts", type=pathlib.Path, nargs="+", default=[pathlib.Path("results/gemma4-e4b-cases"), pathlib.Path("results/gemma4-e4b-network")])
     parser.add_argument("--company", type=pathlib.Path, default=FOLDER, help="the folder with what your company has written down")
     parser.add_argument("--export", type=pathlib.Path, help="write the pages into this folder instead")
     args = parser.parse_args()

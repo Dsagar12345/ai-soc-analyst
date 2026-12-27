@@ -23,6 +23,7 @@
    "problems": [
     "it was planned for 15:00 to 17:00",
     "it is about other computers",
+    "it doesn't mention Backup Operators",
     "it doesn't mention svc_backup"
    ]
   },
@@ -39,7 +40,8 @@
    }
   }
  ],
- "seconds": 17.7,
+ "decided_after": 17.2,
+ "seconds": 17.2,
  "model": "gemma4:e4b",
  "events": [
   {
@@ -49,6 +51,7 @@
    "text": "labadmin signed in with administrator rights",
    "number": 66,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -58,6 +61,7 @@
    "text": "labadmin added svc_backup to the group Backup Operators",
    "number": 67,
    "member": "svc_backup",
+   "group": "Backup Operators",
    "message": ""
   },
   {
@@ -67,6 +71,7 @@
    "text": "harpreet.gill signed in",
    "number": 82,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -76,6 +81,7 @@
    "text": "harpreet.gill asked for a ticket to DC01$",
    "number": 83,
    "member": "",
+   "group": "",
    "message": ""
   },
   {
@@ -85,6 +91,7 @@
    "text": "harpreet.gill asked for a ticket to svc_web",
    "number": 84,
    "member": "",
+   "group": "",
    "message": ""
   }
  ]
