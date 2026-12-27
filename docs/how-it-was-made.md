@@ -114,14 +114,14 @@ A list can be poisoned too. If an AI writes into its own memory, an attacker [on
 
 ## What is the same?
 
-At first, I wanted to ask the AI whether a new alert is like an old one. But this is a comparison of computers, accounts, ports and weaknesses, and code does that better. The question is only how much has to be the same. If it is too much, the program learns nothing. If it is too little, it closes attacks.
+One could ask the AI whether a new alert is like an old one. But this is a comparison of computers, accounts, ports and weaknesses, and code does that better. The question is only how much has to be the same. If it is too much, the program learns nothing. If it is too little, it closes attacks.
 
-17 made-up stories can't answer that, so I looked for real decisions, and Microsoft has published a million of them. The names are replaced by numbers there, but one can still see whether it is the same computer. I tried one rule after the other, and most of my ideas were wrong:
+17 made-up stories can't answer that, so I looked for real decisions, and Microsoft has published a million of them. The names are replaced by numbers there, but one can still see whether it is the same computer. I tried one rule after the other, and the results were often not what one would expect:
 
-- **The kind of alert and the computer aren't enough.** I had thought that they are. In 330 of 2,054 companies, that would have closed an attack.
+- **The kind of alert, the computer and the account aren't enough.** In 330 of 2,054 companies, that would have closed an attack.
 - **Old decisions aren't worse than new ones**, at least not within two weeks. So there is no reason to forget after a few days. They still end after three months, because two weeks say nothing about a year.
-- **Other open alerts of the same computer say nothing.** I wanted to be more careful with a computer that has some. But it closed as many attacks as before, and fewer harmless alerts.
-- **A service that is harmless for one computer is as harmless for the others.** I hadn't expected that. An attack hid behind it in 0.42% of all cases, and it was 0.53% for the same computer. So for calls to a service on the internet, one decision counts for all PCs. A server is something else, because nobody sits there and looks at the weather.
+- **Other open alerts of the same computer say nothing.** It sounds right to be more careful with a computer that has some. But the program closed as many attacks as before, and fewer harmless alerts.
+- **A service that is harmless for one computer is as harmless for the others.** An attack hid behind it in 0.42% of all cases, and it was 0.53% for the same computer. So for calls to a service on the internet, one decision counts for all PCs. A server is something else, because nobody sits there and looks at the weather.
 
 What helped most is simple. If one alert of a computer turns out to be an attack, nothing explains its alerts anymore.
 

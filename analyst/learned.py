@@ -5,6 +5,7 @@ anymore. It only gets less careful if a person wants that, and only for the same
 The decisions of the AI never count here, and neither does anything that an attacker has written.
 """
 import pathlib
+import re
 import secrets
 import threading
 from calendar import day_name
@@ -66,8 +67,10 @@ class Learned:
         """What happened, in one sentence that also says who it was."""
         if alert.get("sensor") == "network":
             return self.names(alert["detail"])
-        name = self.company.computers.get(alert["src"], (alert["src"],))[0] if self.company else alert["src"]
-        return f"{name}{', as ' + alert['account'] if alert['account'] and ',' not in alert['account'] else ''}: {alert['detail'][:1].lower()}{alert['detail'][1:]}"
+        name, detail = self.company.computers.get(alert["src"], (alert["src"],))[0] if self.company else alert["src"], alert["detail"]
+        if not re.match(r"[A-Z]\w* [A-Z]", detail):         # "Asked for tickets", but not "Nikhil Kulkarni was added"
+            detail = detail[:1].lower() + detail[1:]
+        return f"{name}{', as ' + alert['account'] if alert['account'] and ',' not in alert['account'] else ''}: {detail}"
 
     # What a person says
 

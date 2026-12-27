@@ -374,3 +374,9 @@ def test_a_scan_with_one_more_computer_is_something_else():
         alert, events = network.take(raw | {"targets": targets}, company=company)
         (reason,) = learned.reasons(alert, events)
         assert len(reason["problems"]) == problems and alert["targets"] == sorted(targets)
+
+
+def test_names_stay_names():
+    says = {name: Learned(company).what(cases.load(name)[0]) for name in ("stand-in", "all-tickets-from-unknown-device")}
+    assert says["stand-in"] == "IT-PC-07, as labadmin: Nikhil Kulkarni was added to Domain Admins."
+    assert says["all-tickets-from-unknown-device"].startswith("10.10.10.30, as rohan.mehta: asked for tickets to svc_backup")
