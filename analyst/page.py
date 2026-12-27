@@ -8,6 +8,7 @@ import argparse
 import pathlib
 import re
 import shutil
+import tempfile
 import threading
 from calendar import day_name
 from collections import Counter
@@ -20,14 +21,14 @@ from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import files, model, network, notes
+from . import files, model, network, notes, stories
 from .cases import CASES, NETWORK
 from .company import FOLDER, Company
 from .knowledge import Knowledge
 from .learned import AGAIN, YEAR, Learned, the_day
 from .work import closing, look_again
 
-WEB = pathlib.Path(__file__).parent / "web"
+WEB, RESULTS = pathlib.Path(__file__).parent / "web", pathlib.Path("results")
 # The page needs nothing from anywhere else, so the browser doesn't have to allow it. What an attacker wrote into a log can't run then
 SAFE = {"Content-Security-Policy": "default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
         "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer"}
@@ -46,7 +47,7 @@ def read(folders, company):
         address, targets = alert["alert"]["src"], alert["alert"].get("targets", [])
         name = company.computers.get(address, (None,))[0]
         computer = f"{name} ({address})" if name else network.who(address, company) if targets else f"{address}, an unknown computer"
-        alerts[file.stem] = alert | {"id": file.stem, "title": case.get("title"), "truth": case.get("truth"), "why": case.get("why"), "first": datetime.fromisoformat(alert["alert"]["first_seen"]),
+        alerts[file.stem] = alert | {"id": file.stem, "title": case.get("title"), "truth": case.get("truth"), "why": case.get("why", alert.get("why")), "first": datetime.fromisoformat(alert["alert"]["first_seen"]),
                                      "computer": computer, "target": f"{len(targets)} computers" if len(targets) > 2 else " and ".join(network.who(one, company) for one in targets)}
     return dict(sorted(alerts.items(), key=lambda item: item[1]["first"]))
 
@@ -60,7 +61,7 @@ def related(this, alerts):
 
 def draw(alerts, this=None, learned=None, link="/alert/{}".format, page="page.html", **look):
     learned = learned or Learned()
-    look = {"home": "/", "static": "/static", "learned": "/learned"} | look
+    look = {"home": "/", "static": "/static", "learned_page": "/learned", "only_shown": False} | look
     decided = [alert for alert in alerts.values() if alert.get("person")]
     waiting = [alert for alert in alerts.values() if not alert["closed_by"] and not alert.get("person")]
     closed = [alert for alert in alerts.values() if alert["closed_by"] and not alert.get("person")]
@@ -88,12 +89,33 @@ def conflict(this, learned):
     return next((decision for name, decision in learned.decisions.items() if name != this["id"] and decision["says"] == "attack" and learned.like(decision, alert) and not learned.new(decision, alert, events)), None)
 
 
-def export(folders, to, company):
+def export(folders, to, company, learned=None, **more):
     """The same pages as plain files, for a website that only shows them."""
-    alerts, look = read(folders, company), {"link": "{}.html".format, "home": "index.html", "static": "static", "learned": ""}
+    alerts, look = read(folders, company), {"link": "{}.html".format, "home": "index.html", "static": "static", "learned_page": "learned.html" if learned else "", "only_shown": True} | more
     shutil.copytree(WEB / "static", to / "static", dirs_exist_ok=True)
     for name, alert in {"index": None, **alerts}.items():
-        (to / f"{name}.html").write_text(draw(alerts, alert, **look), encoding="utf-8")
+        (to / f"{name}.html").write_text(draw(alerts, alert, learned, **look), encoding="utf-8")
+    if learned:
+        (to / "learned.html").write_text(draw_learned(alerts, learned, **look), encoding="utf-8")
+
+
+def export_stories(to, company):
+    """Some examples of what the program learns from people, next to the recorded alerts. The AI's part comes from the measurement."""
+    results = [file for model in ("gemma4-e4b", "qwen3.5-4b") if (file := RESULTS / f"{model}-learning.json").exists()]
+    if results:
+        readings = {one["note"]: one["understood"] for one in files.read(results[0])["stories"] if one.get("understood")}
+        with tempfile.TemporaryDirectory() as folder:
+            learned = stories.write(folder, readings)
+            export([pathlib.Path(folder)], to / "learning", company, learned, up="../index.html")
+    return bool(results)
+
+
+def draw_learned(alerts, learned, **look):
+    """The page with everything that the program has learned from people."""
+    closings = Counter(reason["decision"] for alert in alerts.values() if alert["closed_by"] and (reason := closing(alert)) and reason.get("how") == "the same")
+    kinds = {(one["rule"], one["outside"]): learned.share({"rule": one["rule"], "sensor": "network", "src": one["src"], "first_seen": one["when"]}) for one in learned.decisions.values()}
+    lessons = {name: one for name, one in learned.decisions.items() if one["again"]}
+    return draw(alerts, learned=learned, page="learned.html", lessons=lessons, trouble=learned.trouble(), closings=closings, kinds=kinds, **look)
 
 
 def make_app(folders, written=FOLDER, chat=model.chat):
@@ -135,10 +157,7 @@ def make_app(folders, written=FOLDER, chat=model.chat):
 
     @app.get("/learned", response_class=HTMLResponse)
     def all_decisions():
-        learned, alerts = what_people_said(), read(folders, company)
-        closings = Counter(reason["decision"] for alert in alerts.values() if alert["closed_by"] and (reason := closing(alert)) and reason.get("how") == "the same")
-        kinds = {(one["rule"], one["outside"]): learned.share({"rule": one["rule"], "sensor": "network", "src": one["src"], "first_seen": one["when"]}) for one in learned.decisions.values()}
-        return draw(alerts, learned=learned, page="learned.html", lessons={name: one for name, one in learned.decisions.items() if one["again"]}, trouble=learned.trouble(), closings=closings, kinds=kinds)
+        return draw_learned(read(folders, company), what_people_said())
 
     @app.get("/alert/{name}", response_class=HTMLResponse)
     def one(name: str):
@@ -204,11 +223,12 @@ def make_app(folders, written=FOLDER, chat=model.chat):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--alerts", type=pathlib.Path, nargs="+", default=[pathlib.Path("results/gemma4-e4b-cases"), pathlib.Path("results/gemma4-e4b-network")])
+    parser.add_argument("--alerts", type=pathlib.Path, nargs="+", default=[RESULTS / "gemma4-e4b-cases", RESULTS / "gemma4-e4b-network"])
     parser.add_argument("--company", type=pathlib.Path, default=FOLDER, help="the folder with what your company has written down")
     parser.add_argument("--export", type=pathlib.Path, help="write the pages into this folder instead")
     args = parser.parse_args()
     if args.export:
-        export(args.alerts, args.export, Company(args.company))
+        examples = export_stories(args.export, Company(args.company))
+        export(args.alerts, args.export, Company(args.company), examples="learning/learned.html" if examples else "")
     else:
         uvicorn.run(make_app(args.alerts, args.company), host="127.0.0.1", port=8080, use_colors=False)     # Command Prompt shows colours as odd characters

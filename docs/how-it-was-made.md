@@ -97,3 +97,42 @@ So I wrote 13 new practice texts with 24 things that could have happened, and tr
 Only one question still tells it something: whether the time in the text fits. It comes last, and only if the rest fits.
 
 The names mattered too. When the AI could choose "looks which ports are open", it chose that for "people look at the pictures". When one choice was called "passwords", it chose that for people who sign in with their own.
+
+# Learning from people
+
+## Why the model itself doesn't learn
+
+The obvious way is to train the AI on what people decide. I didn't do that, for three reasons:
+
+- **Nobody can take it back.** Somebody will decide something wrong one day. Then it should be enough to change this one answer. But a model can't forget one example out of a thousand.
+- **It can't say why.** "It is the same as on 19 January, and Asha wrote that this is the backup" is a reason that a person can check. "The model has learned that" isn't.
+- **An attacker can teach it too.** [About 250 texts were enough](https://arxiv.org/abs/2510.07192) to plant a hidden behaviour in models of any size. And an attacker can cause as many alerts as he likes.
+
+So the program keeps a list of decisions, and the AI stays as it is. Every decision has a name and a date, and one click switches it off.
+
+A list can be poisoned too. If an AI writes into its own memory, one sentence from an attacker is enough, and [it still works weeks later](https://arxiv.org/abs/2503.03704). So here, only a click of a person writes into it. What an attacker has written never gets into the list, and neither does what the AI thinks about an alert.
+
+## What is the same?
+
+At first, I wanted to ask the AI whether a new alert is like an old one. But this is a comparison of computers, accounts, ports and weaknesses, and code does that better. The question is only how much has to be the same. If it is too much, the program learns nothing. If it is too little, it closes attacks.
+
+17 made-up stories can't answer that, so I looked for real decisions, and Microsoft has published a million of them. The names are replaced by numbers there, but one can still see whether it is the same computer. I tried one rule after the other, and most of my ideas were wrong:
+
+- **The kind of alert and the computer aren't enough.** I had thought that they are. In 330 of 2,054 companies, that would have closed an attack.
+- **Old decisions aren't worse than new ones**, at least not within two weeks. So there is no reason to forget after a few days. They still end after three months, because two weeks say nothing about a year.
+- **Other open alerts of the same computer say nothing.** I wanted to be more careful with a computer that has some. But it closed as many attacks as before, and fewer harmless alerts.
+- **A service that is harmless for one computer is as harmless for the others.** I hadn't expected that. An attack hid behind it in 0.42% of all cases, and it was 0.53% for the same computer. So for calls to a service on the internet, one decision counts for all PCs. A server is something else, because nobody sits there and looks at the weather.
+
+What helped most is simple. If one alert of a computer turns out to be an attack, nothing explains its alerts anymore.
+
+## Reading the note
+
+People write "It runs every night at 01:00" or "SecureOps again, until Friday". The program shouldn't close the same at noon, or on Saturday.
+
+First, the AI got a form with six fields: whether it happens again, until when, on which days, at which times, and so on. `qwen3.5:4b` filled in all of them, also those that the note says nothing about. It isn't good with calendars either. In a note from January, it took "until the end of the month" for 31 March.
+
+Now it gets one question with five answers. Does the note speak of something that is over, that ends, that goes on, that depends on something else, or doesn't it say? The AI also copies the words that say so. Code finds the days and the times, because "until the end of next week" is only arithmetic.
+
+And code doubts. If there is a number in the note that it hasn't understood, or a word like "only", "except" or "unless", the program doesn't suggest anything, and the person has to choose. That happens too often, but a wrong suggestion would be worse.
+
+I wrote 60 notes, and used 30 of them to find this out. Of the other 30, it understood 24, and for the other six, it asked the person although the note was clear. It never closed more than the note says. After that, I found some more mistakes in the code for days and times. In one of them, the address 10.10.10.42 became a time. So the 30 notes weren't completely new anymore when I measured them for the last time.

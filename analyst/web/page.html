@@ -16,6 +16,9 @@
   <p>{{ count(missed, "attack was closed by mistake", "attacks were closed by mistake") }}</p>
   <p>{{ count(left, "harmless alert was left to a person", "harmless alerts were left to a person") }}</p>
   {% endif %}
+  {% if examples %}
+  <p>The program also learns from what people decide. <a href="{{ examples }}">Here are five examples.</a></p>
+  {% endif %}
   <p>Choose an alert to see why.{% if known %} <a href="https://github.com/Dsagar12345/ai-soc-analyst">The code and the recordings are on GitHub.</a>{% endif %}</p>
 {% else %}
   <p class="about">{{ this.alert.rule }}, {{ this.first.strftime("%A %d %B %Y, %H:%M") }}, from {{ this.computer }}{% if this.target %}, at {{ this.target }}{% endif %}</p>
@@ -58,7 +61,7 @@
   {% endif %}
 
   {% for reason in this.reasons if reason.covered and reason.how == "the same" %}
-  <h2>What {{ "a person" if this.truth else "you" }} said the last time</h2>
+  <h2>What {{ "a person" if only_shown else "you" }} said the last time</h2>
   <blockquote><p>{{ reason.text }}</p></blockquote>
   <p>{{ (reason.covered.values() | first).because }}{% if reason.decision in known_names %} <a href="{{ link(reason.decision) }}">Look at that alert.</a>{% endif %}</p>
   {% endfor %}
@@ -145,6 +148,11 @@
     {% if this.truth %}
     <h2>{{ "That was right." if (this.truth == "harmless") == (this.closed_by is not none) else "That was wrong." }} This is {{ "an attack" if this.truth == "attack" else "harmless" }}.</h2>
     <p>{{ this.why }}</p>
+    {% elif only_shown %}
+    <h2>{% if this.person %}A person said that this is {{ "an attack" if this.person.says == "attack" else "harmless" }}: “{{ this.person.note }}”{% else %}{{ this.why }}{% endif %}</h2>
+    {% if this.person %}
+    {% include "what_follows.html" %}
+    {% endif %}
     {% else %}
     <form method="post" action="{{ link(this.id) }}">
       {% if this.said_before and not this.person %}

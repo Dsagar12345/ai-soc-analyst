@@ -2,7 +2,7 @@
 
 [![Tests](https://github.com/Dsagar12345/ai-soc-analyst/actions/workflows/tests.yml/badge.svg)](https://github.com/Dsagar12345/ai-soc-analyst/actions/workflows/tests.yml)
 
-Many security alerts are harmless, but somebody has to look into every one. This program does that first look. For each alert, it searches for a reason that the company has written down, like a planned change. If the reason covers everything that happened, the alert is closed. If not, a person gets a report.
+Many security alerts are harmless, but somebody has to look into every one. This program does that first look. For each alert, it searches for a reason that the company has written down, like a planned change. If the reason covers everything that happened, the alert is closed. If not, a person gets a report. It also [learns from what this person decides](#it-learns-from-people).
 
 It works on alerts from Windows, from my [Active Directory lab](https://github.com/Dsagar12345/ad-attack-detection-lab), and on alerts from the network, from my [network attack detector](https://github.com/Dsagar12345/network-attack-detector). It knows 1,867 weaknesses that attackers really use, and the techniques in MITRE ATT&CK.
 
@@ -140,6 +140,46 @@ On the network it's even easier to write to the AI, because an attacker can put 
 
 With one question, every one of them helps the attacker. In this program, they change nothing.
 
+## It learns from people
+
+When a person has looked into an alert, they say on the page what it was, and write a short note. The program learns from that:
+
+- **It gets more careful by itself.** After "it is an attack", nothing explains the alerts of this computer anymore, until somebody says that it is clean again. If the program had closed other alerts of it, they are open again.
+- **It only gets less careful if a person wants that.** Then it closes the same alert the next time. The same means: the same computer, the same target, the same weaknesses. If there is anything new, a person gets it.
+
+![A person has written that the inventory runs every Thursday at 13:00. The program suggests to close the same alert until April, on Thursdays at 13:00](docs/learning.png)
+
+People often write down a limit, like "The backup. It runs every night at 01:00." So the AI reads the note, and code finds the days and times in it. The page shows what the program has understood, and the person can change it.
+
+I tried this with 17 stories. In each one, a person decides about an alert, and more alerts follow. 26 of these are harmless again. The other 34 look almost the same, but it is another server, another time, or the computer belongs to an attacker by now.
+
+<!-- learning -->
+<!-- end learning -->
+
+The notes are the hard part, so I wrote 60 of them. These are the 30 that I didn't look at while I was making this:
+
+<!-- notes -->
+<!-- end notes -->
+
+The program never learns from its own decisions, and never from the words of an attacker. It also doesn't change the AI model, and [this is why](docs/how-it-was-made.md#why-the-model-itself-doesnt-learn).
+
+### Can one trust an earlier decision?
+
+A few made-up alerts can't answer that. But Microsoft has published [a million real incidents](https://www.kaggle.com/datasets/Microsoft/microsoft-security-incident-prediction) from 6,100 companies, and for each one what the company's own people said about it. So I played these two weeks again. What would have been closed if every company had remembered its decisions? This is the second week:
+
+<!-- companies -->
+| What is closed without a person | Harmless | Attacks | Companies in which an attack is closed |
+| --- | ---: | ---: | ---: |
+| The same kind of alert | 96% | 52% | 893 of 2,054 |
+| The same kind, computer and account | 39% | 6.38% | 330 of 2,054 |
+| Exactly the same, with nothing new | 17% | 2.14% | 211 of 2,054 |
+| ... and one attack switches it off | 16% | 0.81% | 159 of 2,054 |
+| ... and a person still sees one of ten | 15% | 0.68% | 147 of 2,054 |
+| ... and at most 5% of this kind were attacks | 14% | 0.25% | 70 of 2,054 |
+<!-- end companies -->
+
+The first line is what many companies do when an alert is annoying: they switch it off. That would have hidden half of the attacks. Even exactly the same alert is sometimes an attack the next time. Each of the last three lines adds a rule to the line before, and this program follows all of them. [real_companies.py](real_companies.py) does it again, if you want to check it.
+
 ## Run it
 
 You need Python 3.11 or newer. In a terminal:
@@ -180,7 +220,7 @@ In a second terminal, start the page for these alerts:
 python -m analyst.page --alerts alerts
 ```
 
-First it decides about every new alert, which often takes less than a second. Then it writes the reports for the others, the most urgent first. If an alert gets worse later, for example because an attack works in the end, the program looks at it again.
+First it decides about every new alert, which often takes less than a second. Then it writes the reports for the others, the most urgent first. If an alert gets worse later, for example because an attack works in the end, the program looks at it again. What you decide on this page, the detector gets to know too, and it can learn from it.
 
 ### With your own computers
 
@@ -194,7 +234,7 @@ If my [Active Directory lab](https://github.com/Dsagar12345/ad-attack-detection-
 python -m analyst.watch --lab ../ad-attack-detection-lab
 ```
 
-In a second terminal, start the page for these alerts. There, you can write down whether each one was an attack:
+In a second terminal, start the page for these alerts:
 
 ```
 python -m analyst.page --alerts alerts
@@ -212,12 +252,15 @@ The lab needs a lot of memory too. If your computer gets slow, run the attacks f
 | [analyst/network.py](analyst/network.py) | The same for the alerts from the network |
 | [analyst/there.py](analyst/there.py) | Can the weakness be on this server at all? |
 | [analyst/investigate.py](analyst/investigate.py), [tools.py](analyst/tools.py) | Step 3: the AI searches and writes a report |
+| [analyst/learned.py](analyst/learned.py) | What people have decided, and what follows from it |
+| [analyst/notes.py](analyst/notes.py) | Reads until when, and at which times, the same is harmless |
 | [analyst/watch.py](analyst/watch.py) | Works on alerts as they come in |
 | [analyst/page.py](analyst/page.py) | The page where a person decides |
 | [company](company) | What the company has written down: its computers, its accounts and its planned changes |
 | [knowledge](knowledge) | Weaknesses, their versions, and MITRE ATT&CK |
-| [cases](cases) | The 80 alerts, and how I recorded them |
+| [cases](cases) | The 80 alerts, how I recorded them, and the stories |
 | [measure.py](measure.py), [report.py](report.py) | Run a model on the alerts, and count what it got right |
+| [real_companies.py](real_companies.py) | Tries the rules for learning on a million real decisions |
 | [results](results) | What every model decided, and every detail for the demo |
 | [docs/how-it-was-made.md](docs/how-it-was-made.md) | What I tried first, and why it didn't work |
 
@@ -231,5 +274,7 @@ The [tests](tests) check everything around the AI. A script plays the AI there, 
 - **Its reports always sound like an attack**, even for harmless alerts, and they can contain small mistakes. The page shows the log right below, so that a person can check.
 - **It believes the notes about servers.** If somebody installs a program and doesn't write it down, an alert about it can be closed. The program notices that only if the server says its name, or if the attack works.
 - **I made up the company, its notes and its planned changes.** Real notes are longer, older and sometimes wrong. 80 alerts are also too few to say how often it would be wrong in a real company.
-- **It doesn't learn from what a person decides.** That is the next step.
+- **It believes people.** If somebody says that an attack is harmless, and wants the same to be closed, then it is closed the next time. Only one of ten goes to a person anyway. That is why there is an end to everything that it has learned, after three months if nobody says anything else.
+- **The page doesn't know who you are.** Everybody who can open it can teach the program, so it only answers on the computer that it runs on. A company would need a sign-in there.
+- **It understands notes only in English**, and only simple times. If it isn't sure, it asks.
 - It knows the kinds of alerts from my two projects. For another kind, [explain.py](analyst/explain.py) or [network.py](analyst/network.py) has to learn which events matter.

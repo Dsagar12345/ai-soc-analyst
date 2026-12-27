@@ -18,7 +18,7 @@ import sys
 import time
 from datetime import date, datetime, timedelta
 
-from analyst import cases, model, network, notes, there
+from analyst import cases, model, network, notes, stories, there
 from analyst.company import Company
 from analyst.explain import read
 from analyst.knowledge import Knowledge, describe
@@ -131,11 +131,11 @@ def learning(to, **options):
             answers[question] = model.chat(*messages, **more)
         return answers[question]
     options |= {"chat": chat}
-    for story, alerts in json.loads((cases.FOLDER / "learning.json").read_text(encoding="utf-8")).items():
+    for story, alerts in stories.STORIES.items():
         learned, ignores_the_note, muted = Learned(company), Learned(company), set()
         learned.sample = ignores_the_note.sample = lambda: False                 # every alert counts here, so none goes to a person by chance
         for number, one in enumerate(alerts):
-            alert, events = cases.load(one["like"], start=one["start"], change=one.get("change"))
+            alert, events = stories.load(one)
             now, name, kind = datetime.fromisoformat(one["start"]), f"{story}-{number}", (alert["rule"], alert["src"])
             for who in one.get("clean", []):
                 learned.is_clean(who)

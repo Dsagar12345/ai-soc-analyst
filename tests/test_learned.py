@@ -1,6 +1,7 @@
 """Tests what the program learns from the decisions of people, and what an attacker can't teach it. A script plays the AI."""
 import html
 import json
+import re
 import shutil
 import time
 from datetime import date, datetime
@@ -8,22 +9,19 @@ from datetime import date, datetime
 import pytest
 from fastapi.testclient import TestClient
 
-from analyst import cases, files, notes, watch
+from analyst import cases, files, notes, stories, watch
 from analyst.company import FOLDER, Company
 from analyst.knowledge import Knowledge
 from analyst.learned import AGAIN, Learned, not_then
-from analyst.page import make_app
+from analyst.page import export, make_app
+from analyst.stories import load
 from analyst.work import decide, look_again
 from test_network import Detector, detector, now, says  # noqa: F401  "detector" is a fixture
 
 company, knowledge = Company(), Knowledge(ask=None)
-STORIES = json.loads((cases.FOLDER / "learning.json").read_text(encoding="utf-8"))
+STORIES = stories.STORIES
 NOTES = json.loads((cases.FOLDER / "notes.json").read_text(encoding="utf-8"))
 WIDGET = STORIES["weather-widget"]
-
-
-def load(one):
-    return cases.load(one["like"], start=one["start"], change=one.get("change"))
 
 
 def taught(one, name="first", sample=False, **limits):
@@ -66,7 +64,7 @@ def test_nothing_is_closed_before_a_person_wants_it():
     learned.close_the_same("first", "2027-02-01")
     learned.sample = lambda: False
     result = look(WIDGET[1], learned)
-    assert result["closed_by"] == "your decision of 18 January"
+    assert result["closed_by"] == "the decision of 18 January"
     (answer,) = next(reason["covered"] for reason in result["reasons"] if reason.get("how") == "the same").values()
     assert answer == {"quote": "That is fine.", "because": "It is the same as in the alert of 18 January, and nothing is new.", "covered": True}
     learned.forget("first", datetime(2027, 1, 19))
@@ -344,3 +342,21 @@ def test_an_alert_that_is_open_again_gets_a_report(tmp_path):
     waiting["old"] = waiting[tmp_path / "scan.json"] = result, events
     watch.opened_again(tmp_path, waiting)
     assert list(waiting) == ["old"], "nobody needs a report about an alert that a person has dealt with"
+
+
+# On the website
+
+def test_the_examples_on_the_website(tmp_path):
+    readings = {one["note"]: {"kind": "goes on", "words": "", "close": True, "until": one["means"].get("until", "2027-04-18"), "weekdays": one["means"].get("weekdays", []), "hours": one["means"].get("hours", []), "unsure": ""}
+                for story in STORIES.values() for one in story if one.get("means") not in (None, "ask")}
+    learned = stories.write(tmp_path / "alerts", readings)
+    steps = {f"{story}-{number + 1}": one for story in stories.SHOWN for number, one in enumerate(STORIES[story])}
+    for file in (tmp_path / "alerts").glob("*.json"):
+        assert (files.read(file)["closed_by"] is not None) == (steps[file.stem]["right"] == "closed"), file.stem
+    export([tmp_path / "alerts"], tmp_path / "site", company, learned, up="../index.html")
+    pages = {file.stem: html.unescape(file.read_text(encoding="utf-8")) for file in (tmp_path / "site").glob("*.html")}
+    assert len(pages) == 27 and not any("<form" in page or "<button" in page for page in pages.values()), "nobody can decide anything there"
+    assert "Closed if it happens again: 4" in pages["learned"] and "Not trusted anymore: 2" in pages["learned"]
+    assert "Closed, because the same was harmless before." in pages["weather-widget-2"] and "this is new: 198.51.100.66" in pages["weather-widget-4"]
+    links = {link for page in pages.values() for link in re.findall(r'href="([\w.-]+)\.html', page)}
+    assert links <= set(pages), "and every link leads somewhere"

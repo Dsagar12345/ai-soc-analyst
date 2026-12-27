@@ -62,6 +62,13 @@ class Learned:
             return "a server" if self.company.computers[alert["src"]][0] in self.company.machines else "a PC"
         return alert["src"]
 
+    def what(self, alert):
+        """What happened, in one sentence that also says who it was."""
+        if alert.get("sensor") == "network":
+            return self.names(alert["detail"])
+        name = self.company.computers.get(alert["src"], (alert["src"],))[0] if self.company else alert["src"]
+        return f"{name}{', as ' + alert['account'] if alert['account'] and ',' not in alert['account'] else ''}: {alert['detail'][:1].lower()}{alert['detail'][1:]}"
+
     # What a person says
 
     def change(self, name, **more):
@@ -79,7 +86,7 @@ class Learned:
             for other, decision in self.decisions.items():
                 if decision["again"] and other != name and self.like(decision, alert) and not self.new(decision, alert, events):
                     self.change(other, again=None, over=f"On {the_day(now)}, the same was an attack.")
-        return self.change(name, at=f"{now:%Y-%m-%d %H:%M}", when=alert["first_seen"], says=says, note=note, rule=alert["rule"], outside=from_outside(alert), src=alert["src"], who=self.who(alert), what=self.names(alert["detail"]),
+        return self.change(name, at=f"{now:%Y-%m-%d %H:%M}", when=alert["first_seen"], says=says, note=note, rule=alert["rule"], outside=from_outside(alert), src=alert["src"], who=self.who(alert), what=self.what(alert),
                            things=things(alert, events), times=alert.get("times", 1), urgent=alert.get("urgent", 0), taken_over=taken_over(alert, events) if says == "attack" else [], clean=[],
                            again=None, over=None, understood=None)
 
@@ -128,7 +135,7 @@ class Learned:
                 problems.append("the attack worked, whatever the reason was")
             if attacks > RARE * every:
                 problems.append(f"{attacks} of {every} alerts of this kind were attacks, so it isn't enough that the same was harmless before")
-            found.append({"source": f"your decision of {the_day(decision['at'])}", "text": decision["note"] or "It is harmless.", "problems": problems, "how": "the same", "decision": name})
+            found.append({"source": f"the decision of {the_day(decision['at'])}", "text": decision["note"] or "It is harmless.", "problems": problems, "how": "the same", "decision": name})
         return found
 
     def share(self, alert):

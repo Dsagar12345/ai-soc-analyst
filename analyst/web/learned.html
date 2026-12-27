@@ -3,18 +3,23 @@
 {% block main %}
   <h1>What it has learned from people</h1>
   <p>The program gets more careful by itself: after one attack, it doesn't trust that computer anymore. It only gets less careful if somebody says so.</p>
+  {% if only_shown %}
+  <p>These are five examples. In each one, a person decides about an alert, and then more alerts follow. The company and its people are made up.</p>
+  {% endif %}
 
   <h2>Closed if it happens again: {{ lessons | length }}</h2>
   {% if lessons %}
   <table class="wide">
-    <tr><th scope="col">What</th><th scope="col">Why</th><th scope="col">When</th><th scope="col">Closed so far</th><th scope="col"></th></tr>
+    <tr><th scope="col">What</th><th scope="col">Why</th><th scope="col">When</th><th scope="col">Closed so far</th>{% if not only_shown %}<th scope="col"></th>{% endif %}</tr>
     {% for name, one in lessons.items() %}
     <tr>
       <td>{% if name in known_names %}<a href="{{ link(name) }}">{{ one.what }}</a>{% else %}{{ one.what }}{% endif %}</td>
       <td>{{ "“" ~ one.note ~ "”" if one.note else "Nobody has written down why." }}</td>
       <td>until {{ one.again.until | the_day }}{% for hours in one.again.hours %}, {{ hours[0] if hours[0] == hours[1] else hours | join("-") }}{% endfor %}{% for day in one.again.weekdays %}, {{ day }}{% endfor %}</td>
       <td>{{ closings[name] }}</td>
+      {% if not only_shown %}
       <td><form method="post" action="{{ link(name) }}/ask"><button class="small">Ask me again</button></form></td>
+      {% endif %}
     </tr>
     {% endfor %}
   </table>
@@ -26,9 +31,9 @@
   {% if trouble %}
   <p>These computers and accounts took part in an attack. Nothing explains their alerts anymore.</p>
   <table class="wide">
-    <tr><th scope="col">Who</th><th scope="col">Since</th><th scope="col"></th></tr>
+    <tr><th scope="col">Who</th><th scope="col">Since</th>{% if not only_shown %}<th scope="col"></th>{% endif %}</tr>
     {% for who, since in trouble.items() %}
-    <tr><td>{{ name_of(who) }}</td><td>{{ since | the_day }}</td><td><form method="post" action="/clean"><button class="small" name="who" value="{{ who }}">It is clean again</button></form></td></tr>
+    <tr><td>{{ name_of(who) }}</td><td>{{ since | the_day }}</td>{% if not only_shown %}<td><form method="post" action="/clean"><button class="small" name="who" value="{{ who }}">It is clean again</button></form></td>{% endif %}</tr>
     {% endfor %}
   </table>
   {% else %}

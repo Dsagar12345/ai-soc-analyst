@@ -2,7 +2,7 @@
       <li><a href="{{ link(case.id) }}"{% if this and case.id == this.id %} aria-current="page"{% endif %}>
         <time datetime="{{ case.first.isoformat() }}">{{ case.first.strftime("%H:%M") }}</time>
         <span>{{ case.title or case.alert.rule }}</span>
-        <small>{{ case.first.strftime("%a %d %b") }}, {{ case.computer }}{% if case.person %}. <b>You said: {{ case.person.says }}</b>{% endif %}</small>
+        <small>{{ case.first.strftime("%a %d %b") }}, {{ case.computer }}{% if case.person %}. <b>{{ "They" if only_shown else "You" }} said: {{ case.person.says }}</b>{% endif %}</small>
       </a></li>
 {%- endmacro -%}
 <!doctype html>
@@ -21,8 +21,11 @@
 <body>
 <nav aria-label="Alerts"{% if this %} class="with-alert"{% endif %}>
   <p class="name"><a href="{{ home }}">AI SOC analyst</a></p>
-{% if learned %}
-  <p class="learned"><a href="{{ learned }}">What it has learned</a></p>
+{% if up %}
+  <p class="learned"><a href="{{ up }}">Back to the other alerts</a></p>
+{% endif %}
+{% if learned_page %}
+  <p class="learned"><a href="{{ learned_page }}">What it has learned</a></p>
 {% endif %}
   <h2>For a person: {{ waiting | length }}</h2>
   <ul>{% for case in waiting %}{{ entry(case) }}{% endfor %}

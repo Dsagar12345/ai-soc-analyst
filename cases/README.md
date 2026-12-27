@@ -34,8 +34,16 @@ An attacker can also leave a message for the AI in a web request, for example as
 
 [servers.json](servers.json) has 53 short notes about servers, and which weaknesses could be there. They are made up, and so is the company.
 
+## Stories and notes
+
+An alert in these stories follows an earlier one, so the program can learn from it. [learning.json](learning.json) has 17 of them. In the first alert, a person says what it was and writes a note. The others came later, and each one says whether it should be closed, and why. There are 26 to close and 34 for a person. They use the recordings from above, on other days and sometimes with other addresses.
+
+[notes.json](notes.json) has 60 notes that people could write, like "Customers. The sale has started, so it will be busy until Sunday." For each one, it says when the same is harmless again. I made them up too.
+
 ## Practice and test
 
 Of the alerts from Windows, 12 are marked `practice`. I used them, and the short made-up texts in [reading.json](reading.json), to [find out how to ask the AI](../docs/how-it-was-made.md). The other 31 are marked `test`. They had no part in that, but two of them [showed me weak spots](../docs/how-it-was-made.md#after-the-first-measurement) later.
 
 Of the alerts from the network, 9 are for practice and 28 for the test. Of the notes about servers, 26 are for practice and 27 for the test. I wrote all of them myself, so I knew the test cases when I wrote the program. But I chose the instructions for the AI only with the practice cases.
+
+Of the notes, 30 are for practice and 30 for the test. The stories are only there to check the program, so all of them were known.

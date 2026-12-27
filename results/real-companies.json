@@ -1,0 +1,50 @@
+{
+ "The same kind of alert": {
+  "companies": 2054,
+  "companies with a mistake": 893,
+  "harmless": 310682,
+  "harmless closed": 296780,
+  "attacks": 89645,
+  "attacks closed": 46700
+ },
+ "The same kind, computer and account": {
+  "companies": 2054,
+  "companies with a mistake": 330,
+  "harmless": 310682,
+  "harmless closed": 122390,
+  "attacks": 89645,
+  "attacks closed": 5721
+ },
+ "Exactly the same, with nothing new": {
+  "companies": 2054,
+  "companies with a mistake": 211,
+  "harmless": 310682,
+  "harmless closed": 52749,
+  "attacks": 89645,
+  "attacks closed": 1917
+ },
+ "... and one attack switches it off": {
+  "companies": 2054,
+  "companies with a mistake": 159,
+  "harmless": 310682,
+  "harmless closed": 51053,
+  "attacks": 89645,
+  "attacks closed": 727
+ },
+ "... and a person still sees one of ten": {
+  "companies": 2054,
+  "companies with a mistake": 147,
+  "harmless": 310682,
+  "harmless closed": 45886,
+  "attacks": 89645,
+  "attacks closed": 614
+ },
+ "... and at most 5% of this kind were attacks": {
+  "companies": 2054,
+  "companies with a mistake": 70,
+  "harmless": 310682,
+  "harmless closed": 42836,
+  "attacks": 89645,
+  "attacks closed": 224
+ }
+}

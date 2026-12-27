@@ -17,7 +17,7 @@ import zipfile
 import zlib
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta
-from multiprocessing import Pool
+from multiprocessing import get_context
 
 import polars as pl
 
@@ -126,7 +126,7 @@ if __name__ == "__main__":
     if not (args.data / f"alerts-{PARTS - 1}.parquet").exists():
         prepare(args.data)
     results = {}
-    with Pool(2) as pool:
+    with get_context("spawn").Pool(2) as pool:             # polars has threads, and these don't survive a fork
         for way in WAYS:
             counted = sum(pool.imap_unordered(play_part, [(args.data, part, way) for part in range(PARTS)]), Counter())
             results[way] = {"companies": counted["companies"], "companies with a mistake": counted["companies with a mistake"], "harmless": counted[False, "all"], "harmless closed": counted[False, "unseen"], "attacks": counted[True, "all"], "attacks closed": counted[True, "unseen"]}

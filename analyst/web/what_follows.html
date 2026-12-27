@@ -7,7 +7,7 @@
     <h2>What the program does now</h2>
     <ul>
       {% for who in decision.taken_over if who not in decision.clean %}
-      <li>Nothing explains the alerts of {{ name_of(who) }} anymore, until somebody <a href="{{ learned }}">says that it is clean again</a>.</li>
+      <li>Nothing explains the alerts of {{ name_of(who) }} anymore, until somebody {% if only_shown %}says that it is clean again{% else %}<a href="{{ learned_page }}">says that it is clean again</a>{% endif %}.</li>
       {% endfor %}
       {% if reason and reason.how == "not there" %}
       <li>The program had closed this alert, because of the note about {{ reason.source }}. If the note is wrong, please correct it, or other alerts are closed because of it too.</li>
@@ -25,7 +25,9 @@
     {% if closed_too %}
     <p>These alerts were the same, and are closed now: {{ list(closed_too) }}.</p>
     {% endif %}
+    {% if not only_shown %}
     <form method="post" action="{{ link(this.id) }}/ask"><button>No, always ask me</button></form>
+    {% endif %}
     {% elif conflict %}
     <h2>If the same happens again, the program will ask you.</h2>
     <p>On {{ conflict.at | the_day }}, somebody said that the same was an attack{% if conflict.note %}: “{{ conflict.note }}”{% endif %}. So it is never closed just because it was harmless this time.</p>
