@@ -36,7 +36,7 @@ An attacker can also leave a message for the AI in a web request, for example as
 
 ## Stories and notes
 
-An alert in these stories follows an earlier one, so the program can learn from it. [learning.json](learning.json) has 17 of them. In the first alert, a person says what it was and writes a note. The others came later, and each one says whether it should be closed, and why. There are 26 to close and 34 for a person. They use the recordings from above, on other days and sometimes with other addresses.
+An alert in these stories follows an earlier one, so the program can learn from it. [learning.json](learning.json) has 17 of them. In the first alert, a person says what it was and writes a note. The others came later, and each one says whether it should be closed, and why. There are 26 to close and 33 for a person. They use the recordings from above, on other days and sometimes with other addresses.
 
 [notes.json](notes.json) has 60 notes that people could write, like "Customers. The sale has started, so it will be busy until Sunday." For each one, it says when the same is harmless again. I made them up too.
 

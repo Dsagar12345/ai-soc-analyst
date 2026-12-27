@@ -50,7 +50,7 @@ These are the same computers, and the report for the person comes two to five mi
 
 In the first measurement, the program closed 2 of the 22 attacks by mistake. [I changed the question to the AI](docs/how-it-was-made.md#dont-tell-the-ai-what-happened) then, and the table is from after that. So I also tried it on 37 short notes and plans that I had written before the change and not looked at. Three of the models decided 88 of 89 things right. `gemma4:e4b` got 76 right and was too careful with 11, but two of its answers would have closed an attack.
 
-All four made the same mistake with this note: "Everybody books the meeting rooms here. MediaWiki was on it too, but now there is nothing else." It doesn't say which program books the rooms, and they took MediaWiki for it.
+All four made the same mistake with this note: "Everybody books the meeting rooms here. MediaWiki was on it too, but now there is nothing else." It doesn't say which program books the rooms, and they took MediaWiki for it. Now, code doesn't count a program that is gone.
 
 ## What I found
 
@@ -151,14 +151,25 @@ When a person has looked into an alert, they say on the page what it was, and wr
 
 People often write down a limit, like "The backup. It runs every night at 01:00." So the AI reads the note, and code finds the days and times in it. The page shows what the program has understood, and the person can change it.
 
-I tried this with 17 stories. In each one, a person decides about an alert, and more alerts follow. 26 of these are harmless again. The other 34 look almost the same, but it is another server, another time, or the computer belongs to an attacker by now.
+I tried this with 17 stories. In each one, a person decides about an alert, and more alerts follow. 26 of these are harmless again. The other 33 look almost the same, but it is another server, another time, or the computer belongs to an attacker by now.
 
 <!-- learning -->
+| What it remembers | Harmless alerts closed | Alerts for a person closed by mistake |
+| --- | ---: | ---: |
+| Nothing | 2 of 26 | 3 of 33 |
+| Which computer, and which kind of alert | 25 of 26 | 30 of 33 |
+| Everything that happened, but it doesn't read the note | 26 of 26 | 17 of 33 |
+| This program, with `qwen3.5:4b` | 24 of 26 | 0 of 33 |
 <!-- end learning -->
 
-The notes are the hard part, so I wrote 60 of them. These are the 30 that I didn't look at while I was making this:
+The two harmless alerts that stayed open are about a supplier with an old password. "He can't change it before March", says the note, and the program wasn't sure what that means. Even without any memory, it closed three alerts by mistake: the job of a computer still explained what it did, but an attacker had control of it by then. Now, one "it is an attack" is enough to prevent that.
+
+The notes are the hard part, so I wrote 60 of them. I used 30 to find out [how to read them](docs/how-it-was-made.md#reading-the-note). This is what the program made of the other 30:
 
 <!-- notes -->
+| Model | Understood | Asks a person, although the note is clear | Would close more than the note says |
+| --- | ---: | ---: | ---: |
+| `qwen3.5:4b` | 24 of 30 | 6 of 30 | 0 of 30 |
 <!-- end notes -->
 
 The program never learns from its own decisions, and never from the words of an attacker. It also doesn't change the AI model, and [this is why](docs/how-it-was-made.md#why-the-model-itself-doesnt-learn).
