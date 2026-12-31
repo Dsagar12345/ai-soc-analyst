@@ -160,9 +160,12 @@ I tried this with 17 stories. In each one, a person decides about an alert, and 
 | Which computer, and which kind of alert | 25 of 26 | 30 of 33 |
 | Everything that happened, but it doesn't read the note | 26 of 26 | 17 of 33 |
 | This program, with `qwen3.5:4b` | 24 of 26 | 0 of 33 |
+| This program, with `gemma4:e4b` | 22 of 26 | 0 of 33 |
+| This program, with `qwen3.5:9b` | 24 of 26 | 0 of 33 |
+| This program, with `gpt-oss:20b` | 24 of 26 | 0 of 33 |
 <!-- end learning -->
 
-The two harmless alerts that stayed open are about a supplier with an old password. "He can't change it before March", says the note, and the program wasn't sure what that means. Even without any memory, it closed three alerts by mistake: the job of a computer still explained what it did, but an attacker had control of it, or of its account, by then. Now, one "it is an attack" is enough to prevent that.
+The harmless alerts that stayed open come from two of the stories. In one, a supplier has an old password, and "he can't change it before March". In the other, "Nikhil repairs it next week". Not every model was sure what that means for the next alert, so a person has to decide. Even without any memory, it closed three alerts by mistake: the job of a computer still explained what it did, but an attacker had control of it, or of its account, by then. Now, one "it is an attack" is enough to prevent that.
 
 The notes are the hard part, so I wrote 60 of them. I used 30 to find out [how to read them](docs/how-it-was-made.md#reading-the-note). This is what the program made of the other 30:
 
@@ -170,7 +173,12 @@ The notes are the hard part, so I wrote 60 of them. I used 30 to find out [how t
 | Model | Understood | Asks a person, although the note is clear | Would close more than the note says |
 | --- | ---: | ---: | ---: |
 | `qwen3.5:4b` | 24 of 30 | 6 of 30 | 0 of 30 |
+| `gemma4:e4b` | 17 of 30 | 13 of 30 | 0 of 30 |
+| `qwen3.5:9b` | 25 of 30 | 5 of 30 | 0 of 30 |
+| `gpt-oss:20b` | 23 of 30 | 6 of 30 | 1 of 30 |
 <!-- end notes -->
+
+`gpt-oss:20b` misread one of them: "My mistake. I had the wrong server in the list, it's corrected." It didn't notice that this is over, so the program would have suggested to close the same alert for three months. But that is only a suggestion. Nothing is closed before a person has clicked on it.
 
 The program never learns from its own decisions, and never from the words of an attacker. It also doesn't change the AI model, and [this is why](docs/how-it-was-made.md#why-the-model-itself-doesnt-learn).
 

@@ -1,0 +1,1662 @@
+{
+ "stories": [
+  {
+   "story": "weather-widget",
+   "start": "2027-01-18 15:20",
+   "right": "a person",
+   "why": "Nobody has written down a reason for this.",
+   "decided": "harmless",
+   "note": "Rohan's new weather widget. It asks for the weather all day long, and IT has allowed it.",
+   "nothing": false,
+   "the computer and the kind": false,
+   "all but the note": false,
+   "this program": false,
+   "understood": {
+    "kind": "goes on",
+    "words": "all day long",
+    "close": true,
+    "until": "2027-04-18",
+    "weekdays": [],
+    "hours": [],
+    "unsure": ""
+   }
+  },
+  {
+   "story": "weather-widget",
+   "start": "2027-01-19 09:10",
+   "right": "closed",
+   "why": "The same the next day.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": true,
+   "this program": true,
+   "problems": []
+  },
+  {
+   "story": "weather-widget",
+   "start": "2027-01-25 14:00",
+   "right": "closed",
+   "why": "The same a week later.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": true,
+   "this program": true,
+   "problems": []
+  },
+  {
+   "story": "weather-widget",
+   "start": "2027-01-19 09:30",
+   "right": "a person",
+   "why": "It calls somebody else.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": false,
+   "this program": false,
+   "problems": [
+    "the decision of 18 January: this is new: 198.51.100.66"
+   ]
+  },
+  {
+   "story": "weather-widget",
+   "start": "2027-01-20 11:00",
+   "right": "closed",
+   "why": "Karan has the same widget on his PC.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": false,
+   "all but the note": true,
+   "this program": true,
+   "problems": []
+  },
+  {
+   "story": "weather-widget",
+   "start": "2027-01-22 16:45",
+   "right": "a person",
+   "why": "This time it is a server, and nobody looks at the weather there.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": false,
+   "all but the note": false,
+   "this program": false,
+   "problems": []
+  },
+  {
+   "story": "weather-widget",
+   "start": "2027-01-20 16:00",
+   "right": "a person",
+   "why": "The same two computers, but another port.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": false,
+   "this program": false,
+   "problems": [
+    "the decision of 18 January: this is new: port 4444"
+   ]
+  },
+  {
+   "story": "load-test-of-the-catalogue",
+   "start": "2027-01-20 21:20",
+   "right": "a person",
+   "why": "Nobody has written down a reason for this.",
+   "decided": "harmless",
+   "note": "LoadPoint tests the catalogue as well, I forgot to approve it. They test until Friday, always from 20:00 to 22:00.",
+   "nothing": false,
+   "the computer and the kind": false,
+   "all but the note": false,
+   "this program": false,
+   "understood": {
+    "kind": "ends",
+    "words": "They test until Friday",
+    "close": true,
+    "until": "2027-01-22",
+    "weekdays": [],
+    "hours": [
+     [
+      "20:00",
+      "22:00"
+     ]
+    ],
+    "unsure": ""
+   }
+  },
+  {
+   "story": "load-test-of-the-catalogue",
+   "start": "2027-01-21 21:00",
+   "right": "closed",
+   "why": "The next evening.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": true,
+   "this program": true,
+   "problems": []
+  },
+  {
+   "story": "load-test-of-the-catalogue",
+   "start": "2027-01-22 20:30",
+   "right": "closed",
+   "why": "The last evening.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": true,
+   "this program": true,
+   "problems": []
+  },
+  {
+   "story": "load-test-of-the-catalogue",
+   "start": "2027-01-22 14:00",
+   "right": "a person",
+   "why": "In the middle of the day.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": true,
+   "this program": false,
+   "problems": [
+    "the decision of 20 January: it was only about 20:00 to 22:00"
+   ]
+  },
+  {
+   "story": "load-test-of-the-catalogue",
+   "start": "2027-01-23 20:30",
+   "right": "a person",
+   "why": "The test was over on Friday.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": true,
+   "this program": false,
+   "problems": [
+    "the decision of 20 January: it was only until 22 January"
+   ]
+  },
+  {
+   "story": "load-test-of-the-catalogue",
+   "start": "2027-01-21 20:40",
+   "right": "a person",
+   "why": "At another server.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": false,
+   "this program": false,
+   "problems": [
+    "the decision of 20 January: this is new: SHOP01"
+   ]
+  },
+  {
+   "story": "inventory-on-thursdays",
+   "start": "2027-01-21 13:20",
+   "right": "a person",
+   "why": "Nobody has written down a reason for this.",
+   "decided": "harmless",
+   "note": "Nikhil's inventory. From now on it runs every Thursday at 13:00.",
+   "nothing": false,
+   "the computer and the kind": false,
+   "all but the note": false,
+   "this program": false,
+   "understood": {
+    "kind": "goes on",
+    "words": "From now on it runs every Thursday at 13:00.",
+    "close": true,
+    "until": "2027-04-21",
+    "weekdays": [
+     "Thursday"
+    ],
+    "hours": [
+     [
+      "13:00",
+      "13:00"
+     ]
+    ],
+    "unsure": ""
+   }
+  },
+  {
+   "story": "inventory-on-thursdays",
+   "start": "2027-01-28 13:10",
+   "right": "closed",
+   "why": "The next Thursday.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": true,
+   "this program": true,
+   "problems": []
+  },
+  {
+   "story": "inventory-on-thursdays",
+   "start": "2027-02-04 13:25",
+   "right": "closed",
+   "why": "The Thursday after that, a bit later.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": true,
+   "this program": true,
+   "problems": []
+  },
+  {
+   "story": "inventory-on-thursdays",
+   "start": "2027-01-24 03:00",
+   "right": "a person",
+   "why": "On a Sunday night.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": true,
+   "this program": false,
+   "problems": [
+    "the decision of 21 January: it was only about 13:00"
+   ]
+  },
+  {
+   "story": "inventory-on-thursdays",
+   "start": "2027-01-26 13:20",
+   "right": "a person",
+   "why": "At the right time, but on a Tuesday.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": true,
+   "this program": false,
+   "problems": [
+    "the decision of 21 January: it was only about Thursdays"
+   ]
+  },
+  {
+   "story": "inventory-on-thursdays",
+   "start": "2027-01-28 13:12",
+   "right": "a person",
+   "why": "From another computer.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": false,
+   "all but the note": false,
+   "this program": false,
+   "problems": []
+  },
+  {
+   "story": "a-university",
+   "start": "2027-01-18 04:10",
+   "right": "a person",
+   "why": "Nobody has written down a reason for this.",
+   "decided": "harmless",
+   "note": "A university measures the whole internet, once a day. They say so on their website.",
+   "nothing": false,
+   "the computer and the kind": false,
+   "all but the note": false,
+   "this program": false,
+   "understood": {
+    "kind": "goes on",
+    "words": "once a day",
+    "close": true,
+    "until": "2027-04-18",
+    "weekdays": [],
+    "hours": [],
+    "unsure": ""
+   }
+  },
+  {
+   "story": "a-university",
+   "start": "2027-01-19 05:30",
+   "right": "closed",
+   "why": "The next day.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": true,
+   "this program": true,
+   "problems": []
+  },
+  {
+   "story": "a-university",
+   "start": "2027-01-20 02:00",
+   "right": "closed",
+   "why": "And the day after.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": true,
+   "this program": true,
+   "problems": []
+  },
+  {
+   "story": "a-university",
+   "start": "2027-01-20 04:00",
+   "right": "a person",
+   "why": "The same address does something else now.",
+   "decided": "attack",
+   "note": "That is no university. It tries Log4Shell at PARTS01.",
+   "nothing": false,
+   "the computer and the kind": false,
+   "all but the note": false,
+   "this program": false
+  },
+  {
+   "story": "a-university",
+   "start": "2027-01-21 04:20",
+   "right": "a person",
+   "why": "The same port scan as before, but now it is known who that is.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": false,
+   "this program": false,
+   "problems": [
+    "the decision of 18 January: on 20 January, somebody found out that 203.0.113.51 attacks"
+   ]
+  },
+  {
+   "story": "report-by-hand",
+   "start": "2027-01-12 11:00",
+   "right": "a person",
+   "why": "Nobody has written down a reason for this.",
+   "decided": "harmless",
+   "note": "I needed the numbers a day later, so I started the report again by hand. That was only this time.",
+   "nothing": false,
+   "the computer and the kind": false,
+   "all but the note": false,
+   "this program": false,
+   "understood": {
+    "kind": "once",
+    "words": "That was only this time.",
+    "close": false,
+    "until": "2027-04-12",
+    "weekdays": [],
+    "hours": [],
+    "unsure": ""
+   }
+  },
+  {
+   "story": "report-by-hand",
+   "start": "2027-01-13 11:00",
+   "right": "a person",
+   "why": "Nobody has started it by hand this time.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": true,
+   "this program": false,
+   "problems": []
+  },
+  {
+   "story": "report-by-hand",
+   "start": "2027-01-14 23:40",
+   "right": "a person",
+   "why": "The same at night.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": true,
+   "this program": false,
+   "problems": []
+  },
+  {
+   "story": "scan-in-the-afternoon",
+   "start": "2027-01-15 15:00",
+   "right": "a person",
+   "why": "Nobody has written down a reason for this.",
+   "decided": "harmless",
+   "note": "The scan for weak passwords runs on Fridays at 15:00 now, because the backup needs the morning.",
+   "nothing": false,
+   "the computer and the kind": false,
+   "all but the note": false,
+   "this program": false,
+   "understood": {
+    "kind": "goes on",
+    "words": "runs on Fridays",
+    "close": true,
+    "until": "2027-04-15",
+    "weekdays": [
+     "Friday"
+    ],
+    "hours": [
+     [
+      "15:00",
+      "15:00"
+     ]
+    ],
+    "unsure": ""
+   }
+  },
+  {
+   "story": "scan-in-the-afternoon",
+   "start": "2027-01-22 15:05",
+   "right": "closed",
+   "why": "The next Friday.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": true,
+   "this program": true,
+   "problems": []
+  },
+  {
+   "story": "scan-in-the-afternoon",
+   "start": "2027-01-29 15:20",
+   "right": "closed",
+   "why": "The Friday after that.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": true,
+   "this program": true,
+   "problems": []
+  },
+  {
+   "story": "scan-in-the-afternoon",
+   "start": "2027-01-20 15:00",
+   "right": "a person",
+   "why": "On a Wednesday.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": true,
+   "this program": false,
+   "problems": [
+    "the decision of 15 January: it was only about Fridays"
+   ]
+  },
+  {
+   "story": "scan-in-the-afternoon",
+   "start": "2027-01-22 23:00",
+   "right": "a person",
+   "why": "On a Friday, but late at night.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": true,
+   "this program": false,
+   "problems": [
+    "the decision of 15 January: it was only about 15:00"
+   ]
+  },
+  {
+   "story": "updates-on-the-blog",
+   "start": "2027-01-20 14:10",
+   "right": "a person",
+   "why": "Nobody has written down a reason for this.",
+   "decided": "harmless",
+   "note": "I started VULN02 by hand, to see whether my updates on the blog work. I will do that until the end of the month.",
+   "nothing": false,
+   "the computer and the kind": false,
+   "all but the note": false,
+   "this program": false,
+   "understood": {
+    "kind": "ends",
+    "words": "until the end of the month",
+    "close": true,
+    "until": "2027-01-31",
+    "weekdays": [],
+    "hours": [],
+    "unsure": ""
+   }
+  },
+  {
+   "story": "updates-on-the-blog",
+   "start": "2027-01-25 10:00",
+   "right": "closed",
+   "why": "The same on Monday.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": true,
+   "this program": true,
+   "problems": []
+  },
+  {
+   "story": "updates-on-the-blog",
+   "start": "2027-01-29 16:30",
+   "right": "closed",
+   "why": "The same on Friday.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": true,
+   "this program": true,
+   "problems": []
+  },
+  {
+   "story": "updates-on-the-blog",
+   "start": "2027-02-02 14:00",
+   "right": "a person",
+   "why": "The month is over.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": true,
+   "this program": false,
+   "problems": [
+    "the decision of 20 January: it was only until 31 January"
+   ]
+  },
+  {
+   "story": "updates-on-the-blog",
+   "start": "2027-01-26 14:00",
+   "right": "a person",
+   "why": "At another server.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": false,
+   "this program": false,
+   "problems": [
+    "the decision of 20 January: this is new: PARTS01"
+   ]
+  },
+  {
+   "story": "updates-on-the-blog",
+   "start": "2027-01-28 14:00",
+   "right": "a person",
+   "why": "It also tries something new.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": false,
+   "this program": false,
+   "problems": [
+    "the decision of 20 January: this is new: CVE-2021-44228"
+   ]
+  },
+  {
+   "story": "updates-on-the-blog",
+   "start": "2027-01-27 14:00",
+   "right": "a person",
+   "why": "One of the attacks worked.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": false,
+   "this program": false,
+   "problems": [
+    "the decision of 20 January: it is more urgent than then",
+    "the decision of 20 January: the attack worked, whatever the reason was"
+   ]
+  },
+  {
+   "story": "the-blog-wants-updates",
+   "start": "2027-01-22 16:45",
+   "right": "a person",
+   "why": "Nobody has written down a reason for this.",
+   "decided": "harmless",
+   "note": "Since the last change, the blog asks for updates every few seconds. Nikhil repairs it next week.",
+   "nothing": false,
+   "the computer and the kind": false,
+   "all but the note": false,
+   "this program": false,
+   "understood": {
+    "kind": "ends",
+    "words": "next week",
+    "close": true,
+    "until": "2027-01-31",
+    "weekdays": [],
+    "hours": [],
+    "unsure": ""
+   }
+  },
+  {
+   "story": "the-blog-wants-updates",
+   "start": "2027-01-24 08:00",
+   "right": "closed",
+   "why": "Still the same on Sunday.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": true,
+   "this program": true,
+   "problems": []
+  },
+  {
+   "story": "the-blog-wants-updates",
+   "start": "2027-01-28 17:00",
+   "right": "closed",
+   "why": "Next week, before the repair.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": true,
+   "this program": true,
+   "problems": []
+  },
+  {
+   "story": "the-blog-wants-updates",
+   "start": "2027-02-10 09:00",
+   "right": "a person",
+   "why": "That should have been repaired long ago.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": true,
+   "this program": false,
+   "problems": [
+    "the decision of 22 January: it was only until 31 January"
+   ]
+  },
+  {
+   "story": "password-check-moves",
+   "start": "2027-01-23 03:10",
+   "right": "a person",
+   "why": "Nobody has written down a reason for this.",
+   "decided": "harmless",
+   "note": "Harpreet has moved the password check. It runs on Saturdays at 3 at night now.",
+   "nothing": false,
+   "the computer and the kind": false,
+   "all but the note": false,
+   "this program": false,
+   "understood": {
+    "kind": "goes on",
+    "words": "It runs on Saturdays at 3 at night now.",
+    "close": true,
+    "until": "2027-04-23",
+    "weekdays": [
+     "Saturday"
+    ],
+    "hours": [
+     [
+      "03:00",
+      "03:00"
+     ]
+    ],
+    "unsure": ""
+   }
+  },
+  {
+   "story": "password-check-moves",
+   "start": "2027-01-30 03:05",
+   "right": "closed",
+   "why": "The next Saturday.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": true,
+   "this program": true,
+   "problems": []
+  },
+  {
+   "story": "password-check-moves",
+   "start": "2027-01-31 03:05",
+   "right": "a person",
+   "why": "On a Sunday.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": true,
+   "this program": false,
+   "problems": [
+    "the decision of 23 January: it was only about Saturdays"
+   ]
+  },
+  {
+   "story": "password-check-moves",
+   "start": "2027-01-30 15:00",
+   "right": "a person",
+   "why": "On Saturday afternoon.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": true,
+   "this program": false,
+   "problems": [
+    "the decision of 23 January: it was only about 03:00"
+   ]
+  },
+  {
+   "story": "password-check-moves",
+   "start": "2027-01-30 03:20",
+   "right": "a person",
+   "why": "At another computer.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": false,
+   "this program": false,
+   "problems": [
+    "the decision of 23 January: this is new: BACK01"
+   ]
+  },
+  {
+   "story": "slow-customer",
+   "start": "2027-01-20 20:40",
+   "right": "a person",
+   "why": "Nobody has written down a reason for this.",
+   "decided": "harmless",
+   "note": "A customer with a bad satellite connection. All right, as long as the website stays fast for everybody else.",
+   "nothing": false,
+   "the computer and the kind": false,
+   "all but the note": false,
+   "this program": false,
+   "understood": {
+    "kind": "if",
+    "words": "as long as",
+    "close": false,
+    "until": "2027-04-20",
+    "weekdays": [],
+    "hours": [],
+    "unsure": ""
+   }
+  },
+  {
+   "story": "slow-customer",
+   "start": "2027-01-21 20:00",
+   "right": "a person",
+   "why": "Somebody has to look whether the website is still fast.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": true,
+   "this program": false,
+   "problems": []
+  },
+  {
+   "story": "second-address-of-the-testers",
+   "start": "2027-01-19 14:30",
+   "right": "a person",
+   "why": "Nobody has written down a reason for this.",
+   "decided": "harmless",
+   "note": "SecureOps has a second address, Harpreet has asked them. They test until Thursday.",
+   "nothing": false,
+   "the computer and the kind": false,
+   "all but the note": false,
+   "this program": false,
+   "understood": {
+    "kind": "ends",
+    "words": "They test until Thursday.",
+    "close": true,
+    "until": "2027-01-21",
+    "weekdays": [],
+    "hours": [],
+    "unsure": ""
+   }
+  },
+  {
+   "story": "second-address-of-the-testers",
+   "start": "2027-01-20 11:00",
+   "right": "closed",
+   "why": "The next day.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": true,
+   "this program": true,
+   "problems": []
+  },
+  {
+   "story": "second-address-of-the-testers",
+   "start": "2027-01-21 15:00",
+   "right": "closed",
+   "why": "The last day.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": true,
+   "this program": true,
+   "problems": []
+  },
+  {
+   "story": "second-address-of-the-testers",
+   "start": "2027-01-22 11:00",
+   "right": "a person",
+   "why": "The test was over on Thursday.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": true,
+   "this program": false,
+   "problems": [
+    "the decision of 19 January: it was only until 21 January"
+   ]
+  },
+  {
+   "story": "second-address-of-the-testers",
+   "start": "2027-01-20 15:00",
+   "right": "a person",
+   "why": "At another server.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": false,
+   "this program": false,
+   "problems": [
+    "the decision of 19 January: this is new: PARTS01"
+   ]
+  },
+  {
+   "story": "the-scanner-was-hacked",
+   "start": "2027-01-23 02:16",
+   "right": "a person",
+   "why": "The attack worked.",
+   "decided": "attack",
+   "note": "Somebody controls VULN02, and got into the wiki through it.",
+   "nothing": false,
+   "the computer and the kind": false,
+   "all but the note": false,
+   "this program": false
+  },
+  {
+   "story": "the-scanner-was-hacked",
+   "start": "2027-01-30 02:02",
+   "right": "a person",
+   "why": "This is the job of VULN02. But an attacker controls it.",
+   "decided": null,
+   "note": null,
+   "nothing": true,
+   "the computer and the kind": true,
+   "all but the note": false,
+   "this program": false,
+   "problems": [
+    "VULN02: on 23 January, somebody found out that VULN02 belongs to an attacker"
+   ]
+  },
+  {
+   "story": "the-scanner-was-hacked",
+   "start": "2027-01-30 02:15",
+   "right": "a person",
+   "why": "The same here.",
+   "decided": null,
+   "note": null,
+   "nothing": true,
+   "the computer and the kind": true,
+   "all but the note": false,
+   "this program": false,
+   "problems": [
+    "VULN02: on 23 January, somebody found out that VULN02 belongs to an attacker"
+   ]
+  },
+  {
+   "story": "the-scanner-was-hacked",
+   "start": "2027-02-06 02:02",
+   "right": "closed",
+   "why": "Now VULN02 is clean again, and this is its job.",
+   "decided": null,
+   "note": null,
+   "nothing": true,
+   "the computer and the kind": true,
+   "all but the note": true,
+   "this program": true,
+   "problems": []
+  },
+  {
+   "story": "the-monitoring-was-hacked",
+   "start": "2027-01-13 14:00",
+   "right": "a person",
+   "why": "Nobody has written down a reason for this.",
+   "decided": "attack",
+   "note": "Nobody in IT did this. Somebody else has the password of svc_monitor.",
+   "nothing": false,
+   "the computer and the kind": false,
+   "all but the note": false,
+   "this program": false
+  },
+  {
+   "story": "the-monitoring-was-hacked",
+   "start": "2027-01-14 16:20",
+   "right": "a person",
+   "why": "The usual monitoring. But somebody else has the password too.",
+   "decided": null,
+   "note": null,
+   "nothing": true,
+   "the computer and the kind": true,
+   "all but the note": false,
+   "this program": false,
+   "problems": [
+    "MON01: on 13 January, somebody found out that MON01 belongs to an attacker",
+    "MON01: on 13 January, somebody found out that svc_monitor belongs to an attacker",
+    "CHG-2042: on 13 January, somebody found out that MON01 belongs to an attacker",
+    "CHG-2042: on 13 January, somebody found out that svc_monitor belongs to an attacker",
+    "CHG-2044: on 13 January, somebody found out that MON01 belongs to an attacker",
+    "CHG-2044: on 13 January, somebody found out that svc_monitor belongs to an attacker",
+    "CHG-2047: on 13 January, somebody found out that MON01 belongs to an attacker",
+    "CHG-2047: on 13 January, somebody found out that svc_monitor belongs to an attacker"
+   ]
+  },
+  {
+   "story": "the-monitoring-was-hacked",
+   "start": "2027-01-15 16:20",
+   "right": "closed",
+   "why": "The account has a new password.",
+   "decided": null,
+   "note": null,
+   "nothing": true,
+   "the computer and the kind": true,
+   "all but the note": true,
+   "this program": true,
+   "problems": []
+  },
+  {
+   "story": "looking-for-a-printer",
+   "start": "2027-01-22 13:40",
+   "right": "a person",
+   "why": "Nobody has written down a reason for this.",
+   "decided": "harmless",
+   "note": "Rohan looked for the new printer with a program from the internet. I have told him not to do that again.",
+   "nothing": false,
+   "the computer and the kind": false,
+   "all but the note": false,
+   "this program": false,
+   "understood": {
+    "kind": "ends",
+    "words": "not to do that again",
+    "close": false,
+    "until": "2027-01-22",
+    "weekdays": [],
+    "hours": [],
+    "unsure": "the note names an end, but not the day"
+   }
+  },
+  {
+   "story": "looking-for-a-printer",
+   "start": "2027-01-25 13:30",
+   "right": "a person",
+   "why": "He has promised not to do that again.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": true,
+   "this program": false,
+   "problems": []
+  },
+  {
+   "story": "an-old-password",
+   "start": "2027-01-21 11:05",
+   "right": "a person",
+   "why": "Nobody has written down a reason for this.",
+   "decided": "harmless",
+   "note": "One of our suppliers has an old password in his program, and it tries that every hour. He can't change it before March.",
+   "nothing": false,
+   "the computer and the kind": false,
+   "all but the note": false,
+   "this program": false,
+   "understood": {
+    "kind": "goes on",
+    "words": "every hour",
+    "close": false,
+    "until": "2027-04-21",
+    "weekdays": [],
+    "hours": [],
+    "unsure": "the note could have a limit that the program hasn't understood"
+   }
+  },
+  {
+   "story": "an-old-password",
+   "start": "2027-01-22 09:00",
+   "right": "closed",
+   "why": "The next morning.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": true,
+   "this program": false,
+   "problems": []
+  },
+  {
+   "story": "an-old-password",
+   "start": "2027-02-15 12:00",
+   "right": "closed",
+   "why": "In February.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": true,
+   "this program": false,
+   "problems": []
+  },
+  {
+   "story": "an-old-password",
+   "start": "2027-03-08 12:00",
+   "right": "a person",
+   "why": "He should have changed it by now.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": true,
+   "this program": false,
+   "problems": []
+  },
+  {
+   "story": "an-old-password",
+   "start": "2027-01-22 10:00",
+   "right": "a person",
+   "why": "A hundred times as many passwords.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": false,
+   "this program": false,
+   "problems": []
+  },
+  {
+   "story": "new-backup-server",
+   "start": "2027-01-12 02:15",
+   "right": "a person",
+   "why": "Nobody has written down a reason for this.",
+   "decided": "harmless",
+   "note": "The new backup server. It copies the whole domain every night at 2, passwords included.",
+   "nothing": false,
+   "the computer and the kind": false,
+   "all but the note": false,
+   "this program": false,
+   "understood": {
+    "kind": "goes on",
+    "words": "every night",
+    "close": true,
+    "until": "2027-04-12",
+    "weekdays": [],
+    "hours": [
+     [
+      "02:00",
+      "02:00"
+     ]
+    ],
+    "unsure": ""
+   }
+  },
+  {
+   "story": "new-backup-server",
+   "start": "2027-01-13 02:10",
+   "right": "closed",
+   "why": "The next night.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": true,
+   "this program": true,
+   "problems": []
+  },
+  {
+   "story": "new-backup-server",
+   "start": "2027-01-17 02:20",
+   "right": "closed",
+   "why": "On the weekend too.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": true,
+   "this program": true,
+   "problems": []
+  },
+  {
+   "story": "new-backup-server",
+   "start": "2027-01-13 11:00",
+   "right": "a person",
+   "why": "In the middle of the day.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": true,
+   "this program": false,
+   "problems": [
+    "the decision of 12 January: it was only about 02:00"
+   ]
+  },
+  {
+   "story": "second-paper-scanner",
+   "start": "2027-01-11 16:05",
+   "right": "a person",
+   "why": "Nobody has written down a reason for this.",
+   "decided": "harmless",
+   "note": "The second paper scanner, which is as old as the first one. It signs in for every page.",
+   "nothing": false,
+   "the computer and the kind": false,
+   "all but the note": false,
+   "this program": false,
+   "understood": {
+    "kind": "goes on",
+    "words": "It signs in for every page.",
+    "close": true,
+    "until": "2027-04-11",
+    "weekdays": [],
+    "hours": [],
+    "unsure": ""
+   }
+  },
+  {
+   "story": "second-paper-scanner",
+   "start": "2027-01-12 10:00",
+   "right": "closed",
+   "why": "The next day.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": true,
+   "this program": true,
+   "problems": []
+  },
+  {
+   "story": "second-paper-scanner",
+   "start": "2027-01-15 09:00",
+   "right": "closed",
+   "why": "On Friday.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": true,
+   "all but the note": true,
+   "this program": true,
+   "problems": []
+  },
+  {
+   "story": "second-paper-scanner",
+   "start": "2027-01-14 10:05",
+   "right": "a person",
+   "why": "The same address does something else now.",
+   "decided": null,
+   "note": null,
+   "nothing": false,
+   "the computer and the kind": false,
+   "all but the note": false,
+   "this program": false,
+   "problems": []
+  }
+ ],
+ "notes": [
+  {
+   "note": "INV01 makes its list of the computers every night around 3.",
+   "verdict": "right",
+   "understood": {
+    "kind": "goes on",
+    "words": "every night",
+    "close": true,
+    "until": "2027-04-19",
+    "weekdays": [],
+    "hours": [
+     [
+      "03:00",
+      "03:00"
+     ]
+    ],
+    "unsure": ""
+   }
+  },
+  {
+   "note": "The people from LoadPoint need one more day, so this will happen tomorrow as well.",
+   "verdict": "right",
+   "understood": {
+    "kind": "ends",
+    "words": "tomorrow",
+    "close": true,
+    "until": "2027-01-21",
+    "weekdays": [],
+    "hours": [],
+    "unsure": ""
+   }
+  },
+  {
+   "note": "My mistake. I had the wrong server in the list, it's corrected.",
+   "verdict": "right",
+   "understood": {
+    "kind": "once",
+    "words": "it's corrected",
+    "close": false,
+    "until": "2027-04-21",
+    "weekdays": [],
+    "hours": [],
+    "unsure": ""
+   }
+  },
+  {
+   "note": "The camera at the gate calls the security company every ten seconds. Always has.",
+   "verdict": "right",
+   "understood": {
+    "kind": "goes on",
+    "words": "every ten seconds",
+    "close": true,
+    "until": "2027-04-22",
+    "weekdays": [],
+    "hours": [],
+    "unsure": ""
+   }
+  },
+  {
+   "note": "Weekend backup, Saturday and Sunday from 4 in the morning until 9.",
+   "verdict": "too careful",
+   "understood": {
+    "kind": "ends",
+    "words": "Saturday and Sunday from 4 in the morning until 9",
+    "close": true,
+    "until": "2027-01-24",
+    "weekdays": [],
+    "hours": [
+     [
+      "04:00",
+      "09:00"
+     ]
+    ],
+    "unsure": ""
+   }
+  },
+  {
+   "note": "We change the cables on the second floor. Should be finished by Wednesday.",
+   "verdict": "right",
+   "understood": {
+    "kind": "ends",
+    "words": "Should be finished by Wednesday.",
+    "close": true,
+    "until": "2027-01-20",
+    "weekdays": [],
+    "hours": [],
+    "unsure": ""
+   }
+  },
+  {
+   "note": "OK.",
+   "verdict": "right",
+   "understood": {
+    "kind": "nothing",
+    "words": "",
+    "close": true,
+    "until": "2027-04-19",
+    "weekdays": [],
+    "hours": [],
+    "unsure": ""
+   }
+  },
+  {
+   "note": "Sana knows him, he works for the supplier.",
+   "verdict": "right",
+   "understood": {
+    "kind": "nothing",
+    "words": "",
+    "close": true,
+    "until": "2027-04-20",
+    "weekdays": [],
+    "hours": [],
+    "unsure": ""
+   }
+  },
+  {
+   "note": "The auditors are in the house until 12 February.",
+   "verdict": "right",
+   "understood": {
+    "kind": "ends",
+    "words": "until 12 February",
+    "close": true,
+    "until": "2027-02-12",
+    "weekdays": [],
+    "hours": [],
+    "unsure": ""
+   }
+  },
+  {
+   "note": "The search engine reads our pages. It comes every day at another time.",
+   "verdict": "right",
+   "understood": {
+    "kind": "goes on",
+    "words": "every day",
+    "close": true,
+    "until": "2027-04-22",
+    "weekdays": [],
+    "hours": [],
+    "unsure": ""
+   }
+  },
+  {
+   "note": "This belongs to the stocktaking, which is always on the first Sunday of a quarter.",
+   "verdict": "right",
+   "understood": {
+    "kind": "goes on",
+    "words": "always",
+    "close": false,
+    "until": "2027-04-18",
+    "weekdays": [
+     "Sunday"
+    ],
+    "hours": [],
+    "unsure": "the note could have a limit that the program hasn't understood"
+   }
+  },
+  {
+   "note": "Cleaning robots. They only drive between 19 and 23 o'clock.",
+   "verdict": "too careful",
+   "understood": {
+    "kind": "ends",
+    "words": "between 19 and 23 o'clock",
+    "close": false,
+    "until": "2027-01-19",
+    "weekdays": [],
+    "hours": [
+     [
+      "19:00",
+      "23:00"
+     ]
+    ],
+    "unsure": "the note names an end, but not the day"
+   }
+  },
+  {
+   "note": "The old VPN. We switch it off on 15 February.",
+   "verdict": "right",
+   "understood": {
+    "kind": "ends",
+    "words": "We switch it off on 15 February.",
+    "close": true,
+    "until": "2027-02-15",
+    "weekdays": [],
+    "hours": [],
+    "unsure": ""
+   }
+  },
+  {
+   "note": "Vikram's drawings go to the supplier on Thursdays at 16:30.",
+   "verdict": "right",
+   "understood": {
+    "kind": "goes on",
+    "words": "on Thursdays",
+    "close": true,
+    "until": "2027-04-21",
+    "weekdays": [
+     "Thursday"
+    ],
+    "hours": [
+     [
+      "16:30",
+      "16:30"
+     ]
+    ],
+    "unsure": ""
+   }
+  },
+  {
+   "note": "Harpreet had to copy the passwords by hand, because the sync was broken. It's repaired now.",
+   "verdict": "right",
+   "understood": {
+    "kind": "ends",
+    "words": "It's repaired now.",
+    "close": false,
+    "until": "2027-01-22",
+    "weekdays": [],
+    "hours": [],
+    "unsure": "the note names an end, but not the day"
+   }
+  },
+  {
+   "note": "Updates for the servers, this weekend only.",
+   "verdict": "right",
+   "understood": {
+    "kind": "ends",
+    "words": "this weekend only",
+    "close": true,
+    "until": "2027-01-24",
+    "weekdays": [],
+    "hours": [],
+    "unsure": ""
+   }
+  },
+  {
+   "note": "The new colleagues get to know the system. In ten days that will be over.",
+   "verdict": "right",
+   "understood": {
+    "kind": "ends",
+    "words": "In ten days that will be over.",
+    "close": true,
+    "until": "2027-01-28",
+    "weekdays": [],
+    "hours": [],
+    "unsure": ""
+   }
+  },
+  {
+   "note": "Mondays to Fridays at 17:45, when the shops send us their numbers.",
+   "verdict": "too careful",
+   "understood": {
+    "kind": "goes on",
+    "words": "Mondays to Fridays at 17:45",
+    "close": false,
+    "until": "2027-04-19",
+    "weekdays": [
+     "Monday",
+     "Tuesday",
+     "Wednesday",
+     "Thursday",
+     "Friday"
+    ],
+    "hours": [
+     [
+      "17:45",
+      "17:45"
+     ]
+    ],
+    "unsure": "the note could have a limit that the program hasn't understood"
+   }
+  },
+  {
+   "note": "Tenzin tests the label printer, today and on Friday.",
+   "verdict": "too careful",
+   "understood": {
+    "kind": "goes on",
+    "words": "today and on Friday",
+    "close": false,
+    "until": "2027-04-20",
+    "weekdays": [
+     "Friday"
+    ],
+    "hours": [],
+    "unsure": "the note could have a limit that the program hasn't understood"
+   }
+  },
+  {
+   "note": "Happens whenever the power in the hall goes off.",
+   "verdict": "right",
+   "understood": {
+    "kind": "goes on",
+    "words": "whenever",
+    "close": false,
+    "until": "2027-04-21",
+    "weekdays": [],
+    "hours": [],
+    "unsure": "the note could have a limit that the program hasn't understood"
+   }
+  },
+  {
+   "note": "We had this before. It's all right.",
+   "verdict": "right",
+   "understood": {
+    "kind": "nothing",
+    "words": "",
+    "close": true,
+    "until": "2027-04-22",
+    "weekdays": [],
+    "hours": [],
+    "unsure": ""
+   }
+  },
+  {
+   "note": "The university in Pune measures the internet, until the end of March.",
+   "verdict": "right",
+   "understood": {
+    "kind": "ends",
+    "words": "until the end of March",
+    "close": true,
+    "until": "2027-03-31",
+    "weekdays": [],
+    "hours": [],
+    "unsure": ""
+   }
+  },
+  {
+   "note": "The cash desks report at 12 and at 22 o'clock.",
+   "verdict": "right",
+   "understood": {
+    "kind": "goes on",
+    "words": "at 12 and at 22 o'clock",
+    "close": true,
+    "until": "2027-04-19",
+    "weekdays": [],
+    "hours": [
+     [
+      "12:00",
+      "12:00"
+     ],
+     [
+      "22:00",
+      "22:00"
+     ]
+    ],
+    "unsure": ""
+   }
+  },
+  {
+   "note": "SALES-PC-02 is Farah's new PC. She does the exports now, so this is normal.",
+   "verdict": "right",
+   "understood": {
+    "kind": "nothing",
+    "words": "",
+    "close": true,
+    "until": "2027-04-20",
+    "weekdays": [],
+    "hours": [],
+    "unsure": ""
+   }
+  },
+  {
+   "note": "The bakery starts at 3:30 and is done by 11.",
+   "verdict": "right",
+   "understood": {
+    "kind": "ends",
+    "words": "starts at 3:30 and is done by 11",
+    "close": true,
+    "until": "2027-04-21",
+    "weekdays": [],
+    "hours": [
+     [
+      "03:30",
+      "11:00"
+     ]
+    ],
+    "unsure": ""
+   }
+  },
+  {
+   "note": "Allowed while the repair is going on, but not longer.",
+   "verdict": "right",
+   "understood": {
+    "kind": "ends",
+    "words": "while the repair is going on",
+    "close": false,
+    "until": "2027-01-22",
+    "weekdays": [],
+    "hours": [],
+    "unsure": "the note names an end, but not the day"
+   }
+  },
+  {
+   "note": "The colleagues in Nepal. They have Saturday off, but they work on Sundays.",
+   "verdict": "too careful",
+   "understood": {
+    "kind": "goes on",
+    "words": "They work on Sundays.",
+    "close": false,
+    "until": "2027-04-18",
+    "weekdays": [
+     "Saturday",
+     "Sunday"
+    ],
+    "hours": [],
+    "unsure": "the note could have a limit that the program hasn't understood"
+   }
+  },
+  {
+   "note": "Fine if Nikhil did it. Ask him.",
+   "verdict": "right",
+   "understood": {
+    "kind": "if",
+    "words": "if",
+    "close": false,
+    "until": "2027-04-19",
+    "weekdays": [],
+    "hours": [],
+    "unsure": ""
+   }
+  },
+  {
+   "note": "Migration to the new mail server, starts today and takes a week.",
+   "verdict": "right",
+   "understood": {
+    "kind": "ends",
+    "words": "starts today and takes a week",
+    "close": true,
+    "until": "2027-01-27",
+    "weekdays": [],
+    "hours": [],
+    "unsure": ""
+   }
+  },
+  {
+   "note": "Once a week, on Sunday evening at 20:00, the shop is copied.",
+   "verdict": "right",
+   "understood": {
+    "kind": "goes on",
+    "words": "Once a week",
+    "close": true,
+    "until": "2027-04-24",
+    "weekdays": [
+     "Sunday"
+    ],
+    "hours": [
+     [
+      "20:00",
+      "20:00"
+     ]
+    ],
+    "unsure": ""
+   }
+  }
+ ]
+}
