@@ -32,6 +32,8 @@ END = r"(?![\w:]|\.\d)"             # 10 is a time, but not in 10.10.10.42
 # Words that limit something. If the AI hasn't seen a limit, but one of these is in the note, a person has to check it
 LIMITS = r"\b(until|till|by|over|done|finish\w*|ends?|ended|stops?|last|only|just|once(?! (?:a|an|every|per)\b)|as long as|while|if|when|whenever|unless|except|without|not|never|but|off|this (?:week|month|weekend)|today|tonight|tomorrow)\b"
 
+# Words that say that it is over. A note like "My mistake, it's corrected" names no time, but it isn't a reason for the next time either
+OVER = r"\b(correct(?:ed|ion)|fix(?:ed)?|repaired|removed|replaced|deleted|solved|mistakes?|mistaken(?:ly)?|errors?|accident(?:s|ally)?|wrong|sorry|no longer|again,? (?:won't|will not))\b"
 RARELY = rf"\b(month\w*|quarter\w*|year\w*|every other|every second|{MONTH})\b"          # not on every day, and code can't say on which
 PART_OF_THE_DAY = r"\b(nights?|nightly|overnight|mornings?|afternoons?|evenings?|lunch\w*|daytime|by day|(?:office|working|business) hours)\b"
 ENGLISH = set("a about again all always an and are as at be by day do does every for from has have he her his i in is it its keep my new no not of off ok on our she so that the their them they this to was we what when which will with yes you your".split())
@@ -63,6 +65,8 @@ def put_together(note, today, kind, words="nothing"):
         found["weekdays"], clear = weekdays(rest)
         if not clear or limited(rest) or last_day(re.sub(DAY, " ", rest, flags=re.I), today) or re.search(RARELY, rest, re.I) or (not found["weekdays"] and re.search(r"\bweek(ly)?\b", rest, re.I)):
             doubts.append("the note could have a limit that the program hasn't understood")
+    if kind == "nothing" and re.search(OVER, note, re.I):
+        doubts.append("the note sounds as if that was the last time")
     if not hours and re.search(PART_OF_THE_DAY, re.sub(r"\b(this (morning|afternoon|evening)|day and night|night and day)\b", " ", note, flags=re.I), re.I):
         doubts.append("the note names a part of the day, but not when it begins and ends")
     if re.search(r"\d", leftover(rest)):

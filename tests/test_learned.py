@@ -186,6 +186,15 @@ def test_the_last_day_in_a_note(text, day):
     assert str(notes.last_day(text, date(2027, 1, 20))) == str(day)
 
 
+@pytest.mark.parametrize("note, over", [
+    ("My mistake. I had the wrong server in the list, it's corrected.", True), ("The old password was still in the script. Fixed.", True), ("Sorry, that was me.", True),
+    ("Rohan knows about it.", False), ("No problem.", False), ("That is the new weather widget.", False),
+])
+def test_a_mistake_is_no_reason_for_the_next_time(note, over):
+    """The AI is right that these notes name no time. But the first ones say that it won't happen again."""
+    assert bool(notes.put_together(note, date(2027, 1, 21), "nothing")["unsure"]) is over
+
+
 def test_notes_in_another_language_are_for_a_person():
     assert notes.put_together("Das macht der Drucker immer nachts", date(2027, 1, 20), "goes on")["unsure"]
 

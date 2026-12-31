@@ -178,7 +178,7 @@ The notes are the hard part, so I wrote 60 of them. I used 30 to find out [how t
 | `gpt-oss:20b` | 23 of 30 | 6 of 30 | 1 of 30 |
 <!-- end notes -->
 
-`gpt-oss:20b` misread one of them: "My mistake. I had the wrong server in the list, it's corrected." It didn't notice that this is over, so the program would have suggested to close the same alert for three months. But that is only a suggestion. Nothing is closed before a person has clicked on it.
+`gpt-oss:20b` misread one of them: "My mistake. I had the wrong server in the list, it's corrected." It didn't notice that this is over, so the program would have suggested to close the same alert for three months. But that is only a suggestion. Nothing is closed before a person has clicked on it. Code looks for words like "mistake" and "corrected" now, and then the program asks. I did that after I had seen this answer, so the table still shows what came out before.
 
 The program never learns from its own decisions, and never from the words of an attacker. It also doesn't change the AI model, and [this is why](docs/how-it-was-made.md#why-the-model-itself-doesnt-learn).
 
@@ -240,6 +240,8 @@ python -m analyst.page --alerts alerts
 ```
 
 First it decides about every new alert, which often takes less than a second. Then it writes the reports for the others, the most urgent first. If an alert gets worse later, for example because an attack works in the end, the program looks at it again. What you decide on this page, the detector gets to know too, and it can learn from it.
+
+The detector also has alerts about attackers who take hours or days. For a slow port scan, slow password guessing or regular calls, the program looks for a written reason as always. An unusual upload, or sign-ins at many new computers, always go to a person. These alerts are new, and none of the 37 above is one of them, so I can't say yet how good the AI is with them.
 
 ### With your own computers
 
