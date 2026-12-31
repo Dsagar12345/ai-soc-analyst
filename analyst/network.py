@@ -13,7 +13,9 @@ from .logs import Event
 from .tools import mentions
 
 KINDS = {"exploit": "Attack on a known weakness", "malware": "Known malware", "phishing": "Phishing", "trap": "Dangerous website", "listed": "Known bad address",
-         "scan": "Port scan", "web": "Attack on a website", "guessing": "Password guessing", "control": "Remote control", "dos": "Denial of service"}      # as the detector calls them
+         "scan": "Port scan", "web": "Attack on a website", "guessing": "Password guessing", "control": "Remote control", "dos": "Denial of service",
+         "slow scan": "Slow port scan", "slow guessing": "Slow password guessing", "beacon": "Regular calls to a stranger", "upload": "Unusual upload", "spread": "Sign-ins at many new computers"}      # as the detector calls them
+SEVERAL = "scan", "slow scan", "slow guessing", "beacon", "upload", "spread"           # these can be about many computers
 ANSWERS = {"2": "a normal answer, which doesn't say whether it worked", "3": "try another address", "400": "I don't understand this", "401": "not without a password", "403": "forbidden",
            "404": "there is no such page", "4": "no", "5": "an error"}
 PROGRAM = re.compile(r"(?:[A-Za-z][\w.+-]{1,30})/v?\d[\w.]{0,20}|\b(?:nginx|Apache|cloudflare|Debian|Ubuntu|Unix|Win32|Win64|Red Hat|CentOS)\b")        # what can be the name of a program
@@ -23,6 +25,7 @@ NEAR = timedelta(hours=12)
 
 # What each kind of alert is called in the answer of the AI. The other kinds, like malware, can't be explained by what somebody has written down
 ACTIVITIES = {"scan": ("ports", "ports and attacks"), "exploit": ("attacks", "ports and attacks"), "guessing": ("guessing passwords",), "dos": ("load test",), "control": ("regular calls",), "web": ("all pages",)}
+ACTIVITIES |= {"slow scan": ACTIVITIES["scan"], "slow guessing": ACTIVITIES["guessing"], "beacon": ACTIVITIES["control"]}
 CHOICES = [*dict.fromkeys(name for names in ACTIVITIES.values() for name in names), "ordinary use", "something else"]
 READER = """You read what a company has written down about its computers and its plans, and sort it. You are asked about one side and one computer. For each thing that the text says this side does with this computer, copy the whole sentence, say in your own words what this side does there, and choose one of these:
 - ports: looks which ports or services are open
@@ -65,7 +68,7 @@ def take(raw, others=(), company=None, shift=timedelta()):
         return (datetime.fromtimestamp(seconds) + shift).replace(microsecond=0)
     findings = raw.get("findings", [])
     scanned = raw.get("targets") or [row["target"] for row in raw.get("evidence", [])]          # the second is only some of them, but older detectors know no more
-    targets = sorted({raw["target"], *(scanned if raw["kind"] == "scan" else [])}, key=ipaddress.ip_address)
+    targets = sorted({raw["target"], *(scanned if raw["kind"] in SEVERAL else [])}, key=ipaddress.ip_address)
     alert = {"sensor": "network", "number": raw["id"], "kind": raw["kind"], "rule": KINDS.get(raw["kind"], raw["kind"]), "src": raw["source"], "targets": targets, "port": raw["port"],
              "account": "", "detail": called(raw["detail"], company), "first_seen": str(when(raw["first_seen"])), "last_seen": str(when(raw["last_seen"])), "times": raw["connections"], "changed": raw["last_seen"],
              "urgent": raw["urgent"], "worked": raw["kind"] == "exploit" and raw["urgent"] == 3,
@@ -88,7 +91,8 @@ def take(raw, others=(), company=None, shift=timedelta()):
         seen[key] = Event(when(one["time"]), one["source"], "", text, message=words)
         events.append(seen[key])
     if not findings:
-        events.append(Event(when(raw["first_seen"]), raw["source"], "", alert["detail"].removeprefix(company.computers.get(raw["source"], (raw["source"],))[0]).strip()))
+        why = " ".join(called(one, company) for one in raw["reasons"].get("why", []))       # what the detector has counted over hours and days
+        events.append(Event(when(raw["first_seen"]), raw["source"], "", f"{alert['detail'].removeprefix(company.computers.get(raw['source'], (raw['source'],))[0])} {why}".strip()))
     for other in others:
         if other["id"] != raw["id"] and {other["source"], other["target"]} & {raw["source"], *targets} and abs(other["first_seen"] - raw["first_seen"]) < NEAR.total_seconds():
             events.append(Event(when(other["first_seen"]), other["source"], "", f"(another alert) {KINDS.get(other['kind'], other['kind'])}: {called(other['detail'], company)}"))
@@ -123,14 +127,18 @@ def statement(alert, company, text=""):
     """What happened, in one sentence."""
     (source, target), (first, last) = sides(alert, company, text), times(alert)
     seconds = max(round((last - first).total_seconds()), 1)
-    took, often = f"{seconds} seconds" if seconds < 120 else f"{seconds // 60} minutes", max(round(seconds / max(alert["times"] - 1, 1)), 1)
-    every = f"{often} seconds" if often < 100 else f"{round(often / 60)} minutes"
+    took = f"{seconds} seconds" if seconds < 120 else f"{seconds // 60} minutes" if seconds < 7200 else f"{seconds // 3600} hours" if seconds < 172800 else f"{seconds // 86400} days"
+    often = max(round(seconds / max(alert["times"] - 1, 1)), 1)
+    every = f"{often} seconds" if often < 100 else f"{round(often / 60)} minutes" if often < 5400 else f"{round(often / 3600)} hours"
     return {"exploit": f"{source} tried {'known attacks' if len(alert['weaknesses']) + len(alert['unnumbered']) > 1 else 'a known attack'} at {target}",
             "scan": f"{source} went through the ports of {target}, to see which ones are open",
             "guessing": f"{source} tried {many_words(alert['times'])} passwords at {target}, one after the other, and none was right",
             "dos": f"{source} flooded {target} with {alert['times']:,} calls in {took}",
             "web": f"{source} asked for a lot of pages, one after the other, at {target}",
-            "control": f"{source} called port {alert['port']} of {target}. It did so every {every} for {took}, as regularly as a clock"}.get(alert["kind"], alert["detail"])
+            "control": f"{source} called port {alert['port']} of {target}. It did so every {every} for {took}, as regularly as a clock",
+            "slow scan": f"{source} went through the ports of {target}, to see which ones are open, and took {took} for it",
+            "slow guessing": f"{source} tried {many_words(alert['times'])} passwords at {target}, one after the other, in {took}, and none was right",
+            "beacon": f"{source} called port {alert['port']} of {target}. It did so for {took}, as regularly as a clock"}.get(alert["kind"], alert["detail"])
 
 
 def many_words(number):

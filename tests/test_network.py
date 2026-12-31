@@ -335,6 +335,50 @@ def test_no_job_explains_malware(kind):
     assert result["closed_by"] is None and f"no job and no plan explains {network.KINDS[kind].lower()}" in result["reasons"][0]["problems"]
 
 
+# Attackers who take their time
+
+NOON = datetime(2027, 1, 19, 12).timestamp()
+PATIENT = {        # as the detector says it
+    "slow scan": ("10.10.10.42", ["10.10.20.10", "10.10.20.21"], 0, "10.10.10.42 tried 60 ports of 2 computers in 5 h. None of them ever answered it."),
+    "slow guessing": ("10.10.10.42", ["10.10.20.10"], 22, "10.10.10.42 called port 22 (SSH) of 10.10.20.10 60 times in 20 h."),
+    "beacon": ("10.10.10.42", ["203.0.113.9"], 443, "10.10.10.42 calls 203.0.113.9, port 443 (web), about every 30 minutes. It did so in 16 different hours."),
+    "upload": ("10.10.10.42", ["203.0.113.9"], 0, "10.10.10.42 sent 618 MB out of the network in one day. 600 MB of it went to 203.0.113.9."),
+    "spread": ("10.10.10.42", ["10.10.20.10", "10.10.20.21"], 3389, "10.10.10.42 signed in at 12 computers in 20 h, and it had never called them before."),
+}
+
+
+def patient(kind, **changes):
+    source, targets, port, detail = PATIENT[kind]
+    return {"id": 900, "kind": kind, "source": source, "target": targets[0], "targets": targets, "port": port, "first_seen": NOON - 72000, "last_seen": NOON, "connections": 60, "urgent": 2, "detail": detail,
+            "reasons": {"why": ["Of 40 computers here, only this one has ever called 203.0.113.9."]}, "evidence": [], "findings": []} | changes
+
+
+@pytest.mark.parametrize("kind", PATIENT)
+def test_attackers_who_take_their_time(kind):
+    alert, events = network.take(patient(kind), company=company)
+    assert alert["rule"] == network.KINDS[kind] and len(alert["targets"]) == len(PATIENT[kind][1])
+    assert "only this one has ever called" in events[0].text and not events[0].text.startswith("SALES-PC-03")
+    assert "20 hours" in network.statement(alert, company) or kind in ("upload", "spread")
+    if kind in ("upload", "spread"):
+        result = handle(alert, events, Company(), knowledge=knowledge, chat=says(True), report=False)
+        assert result["closed_by"] is None and f"no job and no plan explains {network.KINDS[kind].lower()}" in str(result["reasons"]), "whatever the AI says"
+
+
+def test_what_a_person_says_about_regular_calls():
+    """A service on the internet is harmless for every PC, or for none. But a server has no business there."""
+    learned = Learned(company)
+    learned.sample = lambda: False
+    learned.decide("first", *network.take(patient("beacon"), company=company), "harmless", "The weather", datetime(2027, 1, 19, 13))
+    learned.close_the_same("first", "2099-01-01")
+
+    def problems(**changes):
+        (reason,) = learned.reasons(*network.take(patient("beacon", **changes), company=company)) or [{"problems": ["somebody else"]}]
+        return reason["problems"]
+
+    assert not problems(connections=6000) and not problems(source="10.10.10.43"), "regular calls only add up"
+    assert problems(targets=["198.51.100.7", "203.0.113.9"]) and problems(source="10.10.20.10") == ["somebody else"]
+
+
 @pytest.mark.parametrize("when, about", [("07:01", "07:00"), ("02:02", "02:00"), ("23:58", "00:00"), ("09:03", "09:05"), ("10:30", "10:30")])
 def test_a_few_minutes_do_not_matter(when, about):
     chat = says(True)

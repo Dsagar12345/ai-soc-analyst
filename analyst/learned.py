@@ -31,7 +31,7 @@ def things(alert, events):
     """Everything that a person has judged. If there is more the next time, they have to judge it again."""
     if alert.get("sensor") != "network":
         return [*filter(None, alert["account"].lower().split(", ")), *explain.statements(alert, events)]
-    return [*alert["targets"], *([] if alert["kind"] == "scan" else [f"port {alert['port']}"]), *alert["weaknesses"], *alert["unnumbered"]]
+    return [*alert["targets"], *([] if alert["kind"] in ("scan", "slow scan", "spread", "upload") else [f"port {alert['port']}"]), *alert["weaknesses"], *alert["unnumbered"]]
 
 
 def from_outside(alert):
@@ -59,7 +59,7 @@ class Learned:
 
     def who(self, alert):
         """Who has to do it again. A service on the internet is harmless for every PC, or for none, but a server has no business there."""
-        if alert.get("kind") == "control" and self.company and alert["src"] in self.company.computers:
+        if alert.get("kind") in ("control", "beacon") and self.company and alert["src"] in self.company.computers:
             return "a server" if self.company.computers[alert["src"]][0] in self.company.machines else "a PC"
         return alert["src"]
 
@@ -120,7 +120,7 @@ class Learned:
         more = [thing for thing in things(alert, events) if thing not in decision["things"]]
         found = [f"this is new: {self.names(', '.join(more[:3]))}{f' and {len(more) - 3} more' if len(more) > 3 else ''}"] if more else []
         times = alert.get("times", 1)
-        if alert.get("kind") != "control" and times >= 10 * decision["times"]:          # regular calls only add up
+        if alert.get("kind") not in ("control", "beacon") and times >= 10 * decision["times"]:          # regular calls only add up
             found.append(f"it was {decision['times']:,} times then, and {times:,} times now")
         if alert.get("urgent", 0) > decision["urgent"]:
             found.append("it is more urgent than then")

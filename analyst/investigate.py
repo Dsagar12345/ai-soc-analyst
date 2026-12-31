@@ -18,7 +18,8 @@ Look things up with the tools. The logs only show what {sensor} saw. When you kn
 
 # The five alerts of the Active Directory lab, and what the network detector calls its own, in MITRE ATT&CK
 TECHNIQUES = {"Password spraying": "T1110.003", "AS-REP roasting": "T1558.004", "Kerberoasting": "T1558.003", "DCSync": "T1003.006", "New domain admin": "T1098.007",
-              "scan": "T1046", "guessing": "T1110", "dos": "T1499", "web": "T1190", "control": "T1071", "exploit": "T1190", "malware": "T1071", "phishing": "T1566", "trap": "T1189", "listed": "T1071"}
+              "scan": "T1046", "guessing": "T1110", "dos": "T1499", "web": "T1190", "control": "T1071", "exploit": "T1190", "malware": "T1071", "phishing": "T1566", "trap": "T1189", "listed": "T1071",
+              "slow scan": "T1046", "slow guessing": "T1110", "beacon": "T1071", "upload": "T1048", "spread": "T1021"}
 
 WARNING = """
 
