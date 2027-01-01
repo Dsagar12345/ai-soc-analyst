@@ -25,6 +25,7 @@ from .learned import Learned
 from .work import decide, reasons, with_report
 
 SPLUNK = "https://127.0.0.1:8089"
+WEEK = 7 * 86400          # so that nothing gets lost if this program was off over the weekend
 
 # Splunk makes its own certificate, which nobody can check. It never leaves this computer.
 context = ssl.create_default_context()
@@ -97,8 +98,8 @@ def pass_on(address, folder):
 
 
 def from_the_detector(address, folder, company, knowledge, learned, waiting=()):
-    """The alerts of the network attack detector from the last day. If one goes on, it comes again, but only if it has got worse."""
-    rows = [row for row in ask(address, "alerts") if not row["verdict"] and row["last_seen"] > time.time() - 86400]          # nobody has decided it there yet
+    """The alerts of the network attack detector from the last week. If one goes on, it comes again, but only if it has got worse."""
+    rows = [row for row in ask(address, "alerts") if not row["verdict"] and max(row["last_seen"], row["raised"]) > time.time() - WEEK]          # nobody has decided it there yet
     for row in sorted(rows, key=lambda row: row["last_seen"]):
         file = folder / (re.sub(r"[^a-z0-9.]+", "-", f"{datetime.fromtimestamp(row['first_seen']):%Y-%m-%d-%H%M%S}-{row['kind']}-{row['source']}-{row['id']}".lower()) + ".json")
         before = known(file, waiting)

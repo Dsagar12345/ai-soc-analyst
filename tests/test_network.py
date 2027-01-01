@@ -506,6 +506,14 @@ def test_an_alert_that_gets_worse_is_judged_again(detector, tmp_path):
     assert look_at(detector, tmp_path, ours, chat) == [], "a person has decided it there"
 
 
+@pytest.mark.parametrize("seen, raised, taken", [(3, 3, True), (30, 30, False), (30, 0.1, True)])
+def test_it_was_off_over_the_weekend(detector, tmp_path, seen, raised, taken):
+    """Or the sensor was off, and only says now what happened before."""
+    alert = now("old-apache-at-the-wiki-works")
+    Detector.alerts = [alert | {"last_seen": time.time() - seen * 86400, "raised": time.time() - raised * 86400}]
+    assert len(look_at(detector, tmp_path, Company(), says(True))) == taken
+
+
 def test_first_all_decisions_then_the_reports(detector, tmp_path):
     ours, waiting, chat = Company(), {}, says(True)
     scan, hole, shop = now("port-scan-from-an-office-pc", id=1, urgent=2), now("old-apache-at-the-wiki-works", id=2), now("old-apache-at-the-shop", id=3)
