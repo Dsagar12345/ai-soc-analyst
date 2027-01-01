@@ -31,7 +31,7 @@ from .work import closing, look_again
 WEB, RESULTS = pathlib.Path(__file__).parent / "web", pathlib.Path("results")
 # The page needs nothing from anywhere else, so the browser doesn't have to allow it. What an attacker wrote into a log can't run then
 SAFE = {"Content-Security-Policy": "default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
-        "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer"}
+        "X-Content-Type-Options": "nosniff", "Referrer-Policy": "same-origin"}         # with "no-referrer", a browser doesn't even tell this page where a click comes from
 TEMPLATES = jinja2.Environment(loader=jinja2.FileSystemLoader(WEB), autoescape=True, trim_blocks=True, lstrip_blocks=True)
 TEMPLATES.filters["the_day"] = the_day
 KNOWLEDGE = Knowledge()
@@ -120,7 +120,7 @@ def draw_learned(alerts, learned, **look):
 
 def make_app(folders, written=FOLDER, chat=model.chat):
     company, reading = Company(written), {}                   # which notes the AI is reading right now
-    app = FastAPI(title="AI SOC analyst")
+    app = FastAPI(title="AI SOC analyst", docs_url=None, redoc_url=None)
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])        # not for other websites
     app.mount("/static", StaticFiles(directory=WEB / "static"), name="static")
 
@@ -130,8 +130,9 @@ def make_app(folders, written=FOLDER, chat=model.chat):
         answer.headers.update(SAFE)
         return answer
 
-    def from_this_page(sec_fetch_site: str = Header("same-origin"), origin: str = Header(""), host: str = Header("")):
-        if sec_fetch_site != "same-origin" or (origin and origin.partition("://")[2] != host):          # old browsers only say the second
+    def from_this_page(sec_fetch_site: str = Header(""), origin: str = Header(""), host: str = Header("")):
+        """A browser says where a click comes from, and no website can change that. Old browsers only say the origin, and other programs nothing."""
+        if not (sec_fetch_site == "same-origin" if sec_fetch_site else not origin or origin.partition("://")[2] == host):
             raise HTTPException(403, "Only this page can save a decision.")
 
     def what_people_said():

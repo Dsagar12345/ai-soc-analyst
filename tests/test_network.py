@@ -586,7 +586,8 @@ def test_what_an_attacker_has_sent_is_only_text_on_the_page(page):
     assert "default-src 'none'" in answer.headers["Content-Security-Policy"], "and if one got through, the browser wouldn't run it"
 
 
-@pytest.mark.parametrize("headers, code", [({}, 200), ({"Origin": "http://localhost"}, 200), ({"Origin": "https://attacker.example"}, 403), ({"Origin": "null"}, 403), ({"Sec-Fetch-Site": "cross-site"}, 403), ({"Sec-Fetch-Site": "same-site"}, 403)])
+@pytest.mark.parametrize("headers, code", [({}, 200), ({"Origin": "http://localhost"}, 200), ({"Origin": "https://attacker.example"}, 403), ({"Origin": "null"}, 403), ({"Sec-Fetch-Site": "cross-site"}, 403), ({"Sec-Fetch-Site": "same-site"}, 403),
+                                           ({"Sec-Fetch-Site": "same-origin", "Origin": "null"}, 200), ({"Sec-Fetch-Site": "cross-site", "Origin": "null"}, 403)])          # some browsers keep their origin to themselves
 def test_only_this_page_can_save_a_decision(page, headers, code):
     assert page.post("/alert/live-log4shell-at-the-dealers", data={"says": "harmless"}, headers=headers).status_code == code
 
